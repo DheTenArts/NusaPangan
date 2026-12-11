@@ -1,0 +1,7 @@
+.git/
+*.csv
+*.pdf
+.env*
+.~lock.*
+__pycache__/
+dist/

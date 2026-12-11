@@ -1,0 +1,73 @@
+"""Regenerate offline dashboard analysis from build_data.py output (pandas, sklearn, statsmodels)."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+from statsmodels.tsa.seasonal import STL
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+DATA = Path(__file__).resolve().parent / "data"
+
+
+def groups(panel, prices):
+    ratios = panel.div(prices, axis=0)
+    features = pd.DataFrame({"relative": ratios.mean(), "spread": ratios.std()})
+    features = features.loc[ratios.count() >= 12]
+    x = StandardScaler().fit_transform(features)
+    scores, labels = [], {}
+    for k in range(2, min(7, len(x))):
+        model = KMeans(n_clusters=k, n_init=20, random_state=42).fit(x)
+        scores.append(dict(k=k, inertia=round(model.inertia_, 2),
+                           silhouette=round(silhouette_score(x, model.labels_), 4)))
+        labels[k] = model.labels_
+    k = max(scores, key=lambda score: score["silhouette"])["k"]
+    result = []
+    for label in range(k):
+        members = features[labels[k] == label]
+        result.append(dict(provinces=list(members.index), relative=round(members.relative.mean(), 3)))
+    return dict(scores=scores, groups=sorted(result, key=lambda g: g["relative"]))
+
+
+def forecast(values, steps):
+    # Seasonal AR term plus first differencing; no model selection on the test set.
+    model = SARIMAX(np.log(values), order=(0, 1, 0), seasonal_order=(1, 0, 0, 12))
+    fit = model.fit(disp=False, maxiter=200)
+    if not fit.mle_retvals["converged"]:
+        raise ValueError("SARIMA fit did not converge")
+    return np.exp(fit.forecast(steps))
+
+
+def analyze(frame):
+    panel = frame.pivot(index="month", columns="province", values="wfp_price").dropna(how="all")
+    prices = panel.median(axis=1)
+    months = pd.PeriodIndex(prices.index, freq="M")
+    if not np.all(np.diff(months.asi8) == 1):
+        raise ValueError("Discontinuous monthly series")
+    y = prices.to_numpy()
+    stl = STL(y, period=12, robust=True).fit()
+    cv = panel.std(axis=1, ddof=0) / panel.mean(axis=1) * 100
+    ratio = panel.max(axis=1) / panel.min(axis=1)
+    train, test = y[:-12], y[-12:]
+    predicted = forecast(train, len(test))
+    baseline = train[-12:]
+    def mape(p):
+        return round(float(np.mean(abs(test-p)/test)*100), 2)
+    def values(a):
+        return np.round(np.asarray(a), 2).tolist()
+    return dict(months=list(panel.index), observed=values(y), coverage=panel.count(axis=1).tolist(),
+                trend=values(stl.trend), seasonal=values(stl.seasonal), residual=values(stl.resid),
+                cv=values(cv), ratio=values(ratio), volatility=round(float(np.std(np.diff(np.log(y)),ddof=1)*100),2),
+                predicted=values(predicted), baseline=values(baseline), mape=mape(predicted), baselineMape=mape(baseline),
+                futureMonths=[str(months[-1]+i) for i in (1,2,3)], future=values(forecast(y,3)), **groups(panel,prices))
+
+
+if __name__ == "__main__":
+    frame = pd.read_csv(DATA/"monthly_comparison.csv")
+    result = {name: analyze(rows) for name, rows in frame.groupby("commodity")}
+    raw = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    (DATA/"analysis.json").write_text(raw, encoding="utf-8")
+    (DATA/"analysis_data.js").write_text("const historicalAnalysis="+raw+";\n", encoding="utf-8")

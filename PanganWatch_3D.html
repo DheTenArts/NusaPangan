@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PanganWatch — Peta Harga Pangan</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="data/land.js"></script>
+  <script defer src="data/points.js"></script>
+  <script defer src="data/prices.js"></script>
+  <script defer src="data/map_prices.js"></script>
+  <script defer src="relief_idn.js"></script>
+  <script defer src="terrain_gl.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="dashboard.js"></script>
+  <script defer src="data/analysis_data.js"></script>
+  <script defer src="analysis.js"></script>
+</head>
+<body>
+  <header class="page-header wrap">
+    <a class="brand" href="./PanganWatch_3D.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Pangan<span>Watch</span></a>
+    <nav class="site-nav" aria-label="Bagian dashboard"><a href="#map-title">Peta</a><a href="#analysis-title">Analisis</a><a href="#tentang-data">Data</a></nav>
+  </header>
+  <main class="wrap">
+    <div data-page="map-title">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Peta harga pangan<span>.</span></h1>
+      <p>Jelajahi perbedaan harga eceran antarprovinsi dari Januari 2020 hingga Desember 2025.</p>
+    </section>
+    <div class="workspace">
+      <section class="map-card" aria-labelledby="map-title">
+        <div class="map-header">
+          <div class="map-heading">
+            <h2 id="map-title">Peta 3D Indonesia</h2>
+            <label for="source">Sumber <select id="source"></select></label>
+          </div>
+          <div class="filters">
+            <label for="commodity">Komoditas<select id="commodity"></select></label>
+            <label for="province">Provinsi<select id="province"></select></label>
+            <div class="period-filter">
+              <div class="period-heading">
+                <label for="month">Bulan</label>
+                <div class="year-controls">
+                  <button type="button" id="year-prev" aria-label="Tahun sebelumnya">‹</button>
+                  <span id="period-label"></span>
+                  <button type="button" id="year-next" aria-label="Tahun berikutnya">›</button>
+                </div>
+              </div>
+              <input id="month" type="range" min="0" max="0" value="0" step="1">
+            </div>
+          </div>
+        </div>
+        <div class="view-controls">
+          <button type="button" id="home-view">Lihat seluruh Indonesia</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi" aria-describedby="map-help">
+            Gunakan filter provinsi untuk membaca harga.
+          </canvas>
+          <div class="map-tools" aria-label="Kontrol peta">
+            <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
+            <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
+            <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
+          </div>
+          <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+        <div class="legend" aria-label="Skala harga">
+            <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
+            <span class="legend-title" id="map-scale-label">Harga di peta</span>
+            <span class="legend-scale"><span id="scale-min">—</span><i></i><span id="scale-max">—</span></span>
+            
+          </div>
+        <details class="map-guide"><summary>Panduan membaca dan menggerakkan peta</summary><p id="map-help">Peta menampilkan seluruh provinsi dalam cakupan sumber. Nomor 1–5 menandai provinsi pada grafik harga tertinggi. Relief pulau menunjukkan elevasi dengan skala vertikal diperbesar. Tinggi pilar dari permukaan tanah menunjukkan harga. PIHPS memakai satu hari pengamatan per bulan. Seret dengan mouse atau satu jari untuk menggeser peta. Tahan Shift sambil menyeret untuk memutar. Gunakan roda mouse untuk zoom. Pilih pilar untuk melihat harga. Tombol panah juga bisa memutar peta.</p></details>
+      </section>
+      <aside>
+        <section class="detail card" aria-labelledby="detail-title">
+          <h2 id="detail-title">Harga provinsi</h2>
+          <div id="detail" aria-live="polite">
+            <p class="detail-caption" id="detail-caption"></p>
+            <h3 id="detail-name"></h3>
+            <p class="metric" id="detail-price"></p>
+            <p class="detail-note" id="detail-note"></p>
+          </div>
+        </section>
+        <section class="card ranking">
+          <h2>5 provinsi dengan harga tertinggi</h2>
+          <p id="ranking-period"></p>
+          <ol id="ranking" aria-label="Grafik harga lima provinsi tertinggi"></ol>
+        </section>
+      </aside>
+    </div>
+    </div>
+    <section data-page="analysis-title" hidden class="analysis-panel" aria-labelledby="analysis-title">
+      <div class="analysis-head">
+        <div><h2 id="analysis-title">Analisis harga historis</h2><p id="analysis-scope"></p></div>
+        <label for="analysis-crop">Komoditas WFP<select id="analysis-crop"></select></label>
+      </div>
+      <nav class="view-switch" aria-label="Tampilan analisis">
+        <button type="button" aria-controls="overview" aria-pressed="true">Tren harga</button>
+        <button type="button" aria-controls="patterns" aria-pressed="false">Wilayah &amp; musim</button>
+        <button type="button" aria-controls="outlook" aria-pressed="false">Ramalan</button>
+        <button type="button" aria-controls="findings" aria-pressed="false">Temuan</button>
+      </nav>
+      <div id="overview" class="analysis-view">
+        <article class="price-story">
+          <div class="price-reading"><h3>Harga median terakhir</h3><strong id="last-price"></strong><p id="last-period"></p><p id="price-change"></p></div>
+          <div class="plot"><h3>Tren harga bulanan</h3><div id="trend-chart"></div></div>
+        </article>
+        <details class="reveal"><summary>Bandingkan fluktuasi enam komoditas</summary>
+          <p>Volatilitas komoditas terpilih sebesar <strong id="crop-vol"></strong>. Angka dihitung dari perubahan log harga bulanan selama periode tiap seri.</p><div id="vol-chart"></div>
+        </details>
+      </div>
+      <div id="findings" class="analysis-view" hidden>
+        <div class="analysis-grid">
+          <article><h3>Temuan utama</h3><ul id="insights"></ul></article>
+          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul></article>
+        </div>
+      </div>
+      <div id="patterns" class="analysis-view" hidden>
+        <div class="analysis-grid">
+          <article><h3>Kesenjangan antarprovinsi</h3><p><strong id="peak-cv"></strong> tertinggi · <span id="peak-period"></span></p><p>CV lebih tinggi berarti harga antarprovinsi lebih beragam.</p><div id="cv-chart"></div></article>
+          <article><h3>Pola musiman</h3><p>Selisih musiman terhadap tren, dalam Rp/kg. Nilai positif berarti di atas tren.</p><div id="season-chart"></div></article>
+          <details class="reveal wide"><summary>Lihat kesenjangan per bulan</summary><p>Warna lebih gelap menunjukkan CV lebih tinggi (%). Tanda — berarti belum ada pengamatan.</p><div id="heatmap" tabindex="0" aria-label="Tabel CV bulanan, dapat digeser"></div></details>
+          <details class="reveal"><summary>Kelompok provinsi</summary><p>Buka kelompok untuk melihat anggotanya dan rasio harga terhadap median.</p><div id="clusters"></div></details>
+          <details class="reveal"><summary>Metode pengelompokan</summary><p>K-Means memakai rata-rata dan simpangan baku rasio harga yang distandardisasi. Cakupannya minimal 12 bulan per provinsi. Skor silhouette tertinggi menentukan jumlah kelompok. Perubahan inersia menunjukkan pola elbow.</p><div id="cluster-scores"></div></details>
+        </div>
+      </div>
+      <div id="outlook" class="analysis-view" hidden>
+        <div class="analysis-grid">
+          <article class="wide"><h3 id="forecast-title">Ramalan tiga bulan</h3><p>Proyeksi SARIMA setelah pengamatan terakhir, dalam Rp/kg.</p><div id="forecast-chart"></div><div id="future-values"></div></article>
+          <details class="reveal wide"><summary>Bandingkan akurasi ramalan</summary><h3>Uji ramalan</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><div id="test-chart"></div><p id="forecast-score"></p></details>
+        </div>
+      </div>
+
+    </section>
+    <section data-page="tentang-data" hidden id="tentang-data">
+    <section class="card">
+      <h2>Tentang data</h2>
+      <p class="data-intro">PanganWatch membantu pembaca menemukan kesenjangan harga pangan antarprovinsi, mengenali pola musiman, dan menilai ketepatan ramalan.</p>
+      <p class="data-intro">Validasi enam komoditas menggunakan 347.002 baris WFP dan 35.322 baris Bapanas.</p>
+      <details class="validation reveal"><summary>Hasil validasi WFP dan Bapanas</summary>
+          <p>Seluruh periode 2021–2025 · WFP dan Bapanas</p>
+          <dl>
+            <div><dt>Pasangan data</dt><dd id="pairs"></dd></div>
+            <div><dt>Selisih rata-rata (WFP − Bapanas)</dt><dd id="mean-difference"></dd></div>
+            <div><dt>Selisih absolut rata-rata</dt><dd id="absolute-difference"></dd></div>
+          </dl>
+        </details>
+      <details class="method-note"><summary>Pengolahan dan keterbatasan data</summary>
+      <p>Setiap catatan memuat bulan, provinsi, komoditas, satuan, sumber, dan harga. Tanggal diseragamkan per bulan, provinsi dipadankan ke kode, dan duplikat identik diperiksa. Perhitungan mengecualikan harga kosong. Harga eceran WFP dalam IDR/kg diringkas menggunakan median per provinsi. Terdapat 14.688 kombinasi bulan, komoditas, dan provinsi, termasuk yang tanpa observasi.</p>
+      <h3 class="limits-title">Keterbatasan data</h3>
+      <ul class="data-notes">
+        <li>WFP mencakup pasar eceran yang memiliki pengamatan. Jumlah pasar dan pengamatan dapat berbeda antarprovinsi dan bulan.</li>
+        <li>Harga WFP adalah median pengamatan pasar per provinsi, komoditas, dan bulan. Bapanas menyediakan rata-rata harga konsumen bulanan mulai Januari 2021.</li>
+        <li>Peringkat memakai harga pada bulan aktif dari sumber yang dipilih. Jika harga bulan itu kosong, panel provinsi menampilkan observasi terdekat dari seri yang sama bila tersedia. Tanggalnya ditampilkan dan nilai itu tidak masuk peta atau peringkat bulan aktif.</li>
+        <li>WFP dan PIHPS memakai cakupan 34 provinsi. Mulai Januari 2024, seri Bapanas menampilkan 38 provinsi; titik Papua mengikuti seri Bapanas pada periode itu. Daratan adalah bentuk geografis prototipe. Validasi historis mengecualikan wilayah Papua karena perubahan cakupan.</li>
+      </ul>
+      </details>
+      <div class="sources"><a href="data/analysis.json" download>Unduh hasil analisis · JSON ↓</a><a href="https://registry.opendata.aws/terrain-tiles/">Elevasi · Terrain Tiles ↗</a><a href="https://data.humdata.org/dataset/wfp-food-prices-for-indonesia">WFP melalui HDX ↗</a><a href="https://data.badanpangan.go.id/datasetpublications/5up/rata-rata-harga-pangan-bulanan-konsumen-provinsi">Data Bapanas ↗</a><a href="https://refnusa.dev/data/harga-pangan/">PIHPS melalui Refnusa ↗</a></div>
+    </section>
+    </section>
+  </main>
+</body>
+</html>

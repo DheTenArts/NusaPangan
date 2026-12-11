@@ -1,0 +1,18 @@
+{
+  "wfp_rows": 347002,
+  "wfp_duplicates": 0,
+  "national_excluded": 3,
+  "wfp_unknown_province": 0,
+  "wfp_missing": 0,
+  "bapanas_rows": 35322,
+  "bapanas_duplicates": 0,
+  "bapanas_missing_all": 1118,
+  "bapanas_papua_excluded": 1146,
+  "bapanas_unknown_province": 0,
+  "pairs": 7193,
+  "mean_difference": 354.06,
+  "median_difference": 90.55999999999949,
+  "mean_absolute_difference": 2240.24,
+  "wfp_unpaired_2021_2025": 1513,
+  "bapanas_unpaired": 2714
+}
