@@ -1,5 +1,6 @@
 """Regenerate offline dashboard analysis from build_data.py output (pandas, sklearn, statsmodels)."""
 import json
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -41,6 +42,17 @@ def forecast(values, steps):
     return np.exp(fit.forecast(steps))
 
 
+def outlook(y, last_month, year):
+    end = pd.Period(f"{year + 1}-12", freq="M")
+    steps = end.ordinal - last_month.ordinal
+    if steps <= 0:
+        return dict(futureMonths=[], future=[])
+    months = pd.period_range(last_month + 1, end, freq="M")
+    keep = months.year >= year
+    estimates = forecast(y, steps)
+    return dict(futureMonths=months[keep].astype(str).tolist(), future=np.round(estimates[keep], 2).tolist())
+
+
 def analyze(frame):
     panel = frame.pivot(index="month", columns="province", values="wfp_price").dropna(how="all")
     prices = panel.median(axis=1)
@@ -62,7 +74,7 @@ def analyze(frame):
                 trend=values(stl.trend), seasonal=values(stl.seasonal), residual=values(stl.resid),
                 cv=values(cv), ratio=values(ratio), volatility=round(float(np.std(np.diff(np.log(y)),ddof=1)*100),2),
                 predicted=values(predicted), baseline=values(baseline), mape=mape(predicted), baselineMape=mape(baseline),
-                futureMonths=[str(months[-1]+i) for i in (1,2,3)], future=values(forecast(y,3)), **groups(panel,prices))
+                **outlook(y, months[-1], date.today().year), **groups(panel,prices))
 
 
 if __name__ == "__main__":

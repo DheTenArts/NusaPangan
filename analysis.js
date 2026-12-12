@@ -24,10 +24,12 @@
       return el;
     }
     const all=series.flatMap(s=>s.values.filter(Number.isFinite));
-    const low=Math.min(...all), high=Math.max(...all);
+    const min=Math.min(...all), max=Math.max(...all);
+    const padding=min===max ? Math.max(Math.abs(min)*0.01,1) : 0;
+    const low=min-padding, high=max+padding;
     const chartWidth=window.matchMedia('(max-width:600px)').matches ? 372 : 508;
     const left=77, right=chartWidth-16;
-    const x=i=>left+i*(right-left)/(periods.length-1);
+    const x=i=>left+i*(right-left)/Math.max(1,periods.length-1);
     const y=v=>132-(v-low)*108/(high-low||1);
     const svg=node('svg',{viewBox:'0 0 '+chartWidth+' 162',role:'img','aria-label':root.parentElement.querySelector('h3').textContent+' · '+periods[0]+' – '+periods.at(-1)});
     for(let i=0;i<3;i++){
@@ -46,9 +48,9 @@
         path+=(start?'M':'L')+x(i)+' '+y(v)+' ';
         start=false;
       });
-      svg.append(node('path',{d:path,fill:'none',stroke:colors[k],'stroke-width':2.4,'stroke-dasharray':k?'6 3':'none'}));
+      svg.append(node('path',{d:path,fill:'none',stroke:s.forecast?colors[1]:colors[k],'stroke-width':2.4,'stroke-dasharray':k||s.forecast?'6 3':'none'}));
       const label=document.createElement('span');
-      label.style.color=colors[k];
+      label.style.color=s.forecast?colors[1]:colors[k];
       label.textContent=s.name;
       legend.append(label);
     });
@@ -99,18 +101,33 @@
     const monthly=Array.from({length:12},(_,i)=>a.seasonal.filter((_,j)=>Number(a.months[j].slice(5))===i+1));
     chart('season-chart',Array.from({length:12},(_,i)=>idMonth('2020-'+String(i+1).padStart(2,'0')).split(' ')[0]),
       [{name:'Komponen musiman STL, periode 12 bulan',values:monthly.map(values=>values.reduce((x,y)=>x+y)/values.length)}]);
-    const history=a.observed.slice(-12);
-    byId('forecast-title').textContent='Ramalan '+idMonth(a.futureMonths[0])+' – '+idMonth(a.futureMonths.at(-1));
-    chart('forecast-chart',periods.slice(-12).concat(a.futureMonths.map(idMonth)),[
-      {name:'Teramati',values:history},{name:'Ramalan',values:Array(11).fill(null).concat(history.at(-1),a.future)}]);
-    byId('future-values').replaceChildren(...a.futureMonths.map((m,i)=>{
-      const cell=document.createElement('div'), amount=document.createElement('strong');
-      amount.textContent='Rp'+fmt(Math.round(a.future[i]));
-      cell.append(idMonth(m),amount);
-      return cell;
-    }));
-    chart('test-chart',periods.slice(-12),[{name:'Teramati',values:history},{name:'SARIMA',values:a.predicted},{name:'Baseline musiman',values:a.baseline}]);
-    byId('forecast-score').textContent='Model SARIMA (0,1,0)(1,0,0)₁₂ pada log harga dilatih hingga '+periods[last-12]+'. MAPE selama 12 bulan berikutnya sebesar '+fmt(a.mape)+'%, dibanding '+fmt(a.baselineMape)+'% bila memakai harga bulan yang sama tahun sebelumnya. Proyeksi tiga bulan memakai seluruh riwayat.';
+    const year=new Date().getFullYear();
+    const outlook=a.futureMonths.map((month,i)=>({month,value:a.future[i]}))
+      .filter(({month,value})=>Number(month.slice(0,4))>=year && Number(month.slice(0,4))<=year+1 && Number.isFinite(value));
+    byId('forecast-title').textContent='Ramalan harga '+crop+' · '+year+'–'+(year+1);
+    byId('forecast-context').textContent='Estimasi SARIMA untuk median harga WFP antarprovinsi (Rp/kg). Pengamatan terakhir '+periods[last]+'. Semakin jauh dari bulan tersebut, semakin tidak pasti proyeksinya.';
+    byId('forecast-chart').replaceChildren();
+    const forecastValues=byId('future-values');
+    forecastValues.replaceChildren();
+    if(outlook.length){
+      chart('forecast-chart',outlook.map(row=>idMonth(row.month)),[{name:'Ramalan SARIMA · Rp/kg',values:outlook.map(row=>row.value),forecast:true}]);
+    }
+    for(const target of [year,year+1]){
+      const block=document.createElement('section'), title=document.createElement('h4');
+      title.textContent='Proyeksi '+target;
+      block.append(title);
+      const rows=outlook.filter(row=>row.month.startsWith(String(target)));
+      if(!rows.length) block.append('Proyeksi tahun ini belum tersedia.');
+      for(const row of rows){
+        const cell=document.createElement('div'), amount=document.createElement('strong');
+        amount.textContent='Rp'+fmt(Math.round(row.value));
+        cell.append(idMonth(row.month),amount);
+        block.append(cell);
+      }
+      forecastValues.append(block);
+    }
+    byId('test-score-values').textContent='Galat SARIMA '+fmt(a.mape)+'% · Galat pembanding musiman '+fmt(a.baselineMape)+'%';
+    byId('forecast-score').textContent='Model SARIMA (0,1,0)(1,0,0)₁₂ pada log harga dilatih hingga '+periods[last-12]+'. MAPE selama 12 bulan berikutnya sebesar '+fmt(a.mape)+'%, dibanding '+fmt(a.baselineMape)+'% bila memakai harga bulan yang sama tahun sebelumnya.';
     list('insights',[
       'Disparitas tertinggi terjadi pada '+periods[peak]+'. CV mencapai '+fmt(a.cv[peak])+'% dan harga termahal '+fmt(a.ratio[peak])+' kali harga termurah di antara '+a.coverage[peak]+' provinsi teramati.',
       'Pada '+periods[last]+', median '+crop+' mencapai Rp'+fmt(a.observed[last])+'/kg. Volatilitas bulanan sepanjang seri sebesar '+fmt(a.volatility)+'%.',

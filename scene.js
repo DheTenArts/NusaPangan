@@ -71,9 +71,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         cap.push([x+radius*.88*dx,top,z+radius*.88*dz]);
       }
       const faces=[];
-      const targetHue = entry.value==null ? (from?.hue ?? 205) : 205+55*(lo===hi ? .5 : (entry.value-lo)/(hi-lo));
+      const targetHue = entry.value==null ? (from?.hue ?? 205) : 197+68*(lo===hi ? .5 : (entry.value-lo)/(hi-lo));
       const hue = mix(from?.hue ?? targetHue,targetHue);
-      const targetSat = entry.value==null ? 0 : .59;
+      const targetSat = entry.value==null ? 0 : .96;
       const saturation = mix(from?.saturation ?? targetSat,targetSat);
       function face(points,light){
         const rgb=[0,8,4].map(offset=>{
@@ -88,11 +88,11 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       profile.forEach(([a,b],i)=>{
         const j=(i+1)%profile.length;
         const dx=profile[j][0]-a,dz=profile[j][1]-b;
-        const light=.44+.11*(.5*dx-.86*dz)/Math.hypot(dx,dz);
+        const light=.69+.085*(.5*dx-.86*dz)/Math.hypot(dx,dz);
         face([body[i],body[j],shoulder[j],shoulder[i]],light);
-        face([shoulder[i],shoulder[j],cap[j],cap[i]],light+.16);
+        face([shoulder[i],shoulder[j],cap[j],cap[i]],light+.12);
       });
-      face(cap,.72);
+      face(cap,.92);
       return {entry,x,z,ground,top,faces,height,hue,saturation};
     });
     pillarBuffer=new Float32Array(mesh);
