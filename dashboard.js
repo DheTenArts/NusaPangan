@@ -142,6 +142,11 @@ function refresh(periodChanged = false) {
   const values = entries.flatMap(entry => entry.value == null ? [] : [entry.value]);
   const leaders = entries.filter(entry => Number.isFinite(entry.value))
     .sort((a, b) => b.value - a.value || a.point.name.localeCompare(b.point.name, 'id')).slice(0, 5);
+  const peak=leaders[0];
+  $('atlas-price').textContent=peak ? formatPrice(peak.value,unit) : '—';
+  const tied=peak ? entries.filter(entry=>entry.value===peak.value).length : 0;
+  const place=peak ? peak.point.name+(tied>1?' dan '+(tied-1)+' provinsi lain':'') : 'Belum ada pengamatan';
+  $('atlas-location').textContent=place+' · '+crop+' · '+formatMonth(activeMonth)+' · '+source.value;
   $('ranking-period').textContent = `${crop} · ${formatMonth(activeMonth)} · ${source.value}`;
   $('scale-min').textContent = values.length ? amount(Math.min(...values)) : '—';
   $('scale-max').textContent = values.length ? amount(Math.max(...values)) : '—';
