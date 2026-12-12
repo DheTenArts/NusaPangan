@@ -161,7 +161,7 @@ body .map-guide #map-help p{margin:0;max-width:76ch}
 .workspace aside{background:#efeaf9;display:flex;flex-direction:column;gap:0}
 .workspace .ranking,.workspace .detail{background:transparent;padding:clamp(18px,2.2vw,32px)}
 .workspace .detail{border-top:1px solid #c4bbd7}
-body .ranking h2,body .detail h2{font:500 28px/1.12 Georgia,serif;letter-spacing:-.025em}
+body .ranking h2,body .detail h2{font:600 24px/1.22 var(--numeric);letter-spacing:-.025em}
 #ranking{margin-top:16px}
 #ranking li+li{border-top:1px solid #d4cde3}
 #ranking button{padding:14px 3px}
@@ -206,9 +206,26 @@ body .view-switch button[aria-pressed=true]{background:#dfd9f4;color:#362257}
  body .view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 12px}
  #tentang-data>.card{display:block}#tentang-data .card>section{margin-top:18px}
 }
-body #page-title,body #analysis-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+body #page-title,body #analysis-title{font-family:var(--numeric);font-weight:650;letter-spacing:-.04em}
 @media(min-width:1050px){
  body .page-header .brand,body .page-header .brand>span:last-child{font-size:23px;letter-spacing:0}
  .page-header .brand-mark{margin-right:5px}
 }
 .map-tools #home-view{display:grid;place-items:center}
+
+.workspace .map-card{container-type:inline-size;min-width:0}
+.map-card>.filters{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;background:#f2f4fa}
+.map-card .filters>label{grid-column:auto;gap:8px}
+.map-card .filters select{width:100%;min-width:0;height:44px}
+.map-card .period-filter{grid-column:1/-1;min-width:0;padding-top:10px;border-top:1px solid #ccd5e0}
+.map-card .period-heading{justify-content:space-between}
+.map-card .year-controls{flex-wrap:wrap}
+@container(min-width:900px){.map-card>.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(300px,1fr)}.map-card .period-filter{grid-column:auto;border:0;padding:0}}
+.map-guide #map-help dl{margin:0}
+.map-guide #map-help dl>div{display:grid;grid-template-columns:minmax(5em,17%) 1fr;gap:14px;padding:10px 0;border-bottom:1px solid #d9dfeb}
+.map-guide #map-help dt{font:600 16px/1.55 var(--numeric)}
+.map-guide #map-help dd{margin:0;font:400 16px/1.55 var(--numeric);color:#42526b}
+.map-guide #map-help small{margin-top:8px}
+body .workspace .ranking #ranking button{min-height:50px;align-items:baseline}
+body .workspace .detail{background:#e5edf8}
+body .workspace .ranking{background:#f7f5fb}
