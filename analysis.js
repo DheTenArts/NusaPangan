@@ -4,7 +4,7 @@
   const byId = id => document.getElementById(id);
   const fmt = value => value.toLocaleString('id-ID', {maximumFractionDigits:2});
   const idMonth = key => new Date(key+'-01T00:00:00Z').toLocaleDateString('id-ID', {month:'short',year:'numeric',timeZone:'UTC'});
-  const colors = ['#1b7066','#a64d21','#595c9b'];
+  const colors = ['#0D3E7C','#6C44D9','#1579E6'];
 
   function list(id, lines) {
     byId(id).replaceChildren(...lines.map(line => {
@@ -32,7 +32,7 @@
     const svg=node('svg',{viewBox:'0 0 '+chartWidth+' 162',role:'img','aria-label':root.parentElement.querySelector('h3').textContent+' · '+periods[0]+' – '+periods.at(-1)});
     for(let i=0;i<3;i++){
       const v=low+(high-low)*i/2;
-      svg.append(node('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#d9e5df'}),node('text',{x:left-7,y:y(v)+4,'text-anchor':'end'},fmt(Math.round(v*10)/10)));
+      svg.append(node('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#dadff0'}),node('text',{x:left-7,y:y(v)+4,'text-anchor':'end'},fmt(Math.round(v*10)/10)));
     }
     for(const i of [0,Math.floor(periods.length/2),periods.length-1]){
       svg.append(node('text',{x:x(i),y:154,'text-anchor':i===0?'start':i===periods.length-1?'end':'middle'},periods[i]));
@@ -89,7 +89,9 @@
         const i=a.months.indexOf(year+'-'+String(m).padStart(2,'0')),td=tr.insertCell();
         td.textContent=i<0?'—':fmt(a.cv[i]);
         if(i<0) continue;
-        td.style.backgroundColor='hsl(162 38% '+(97-53*a.cv[i]/maximum)+'%)';
+        const intensity=a.cv[i]/maximum;
+        td.style.backgroundColor='hsl('+(210+44*intensity)+' 62% '+(96-62*intensity)+'%)';
+        td.style.color=intensity>.68?'white':'#0A1F44';
         td.title=periods[i]+' · CV '+fmt(a.cv[i])+'% · rasio maks/min '+fmt(a.ratio[i])+'×';
       }
     });
@@ -127,7 +129,7 @@
       'Untuk perencanaan jangka pendek '+crop+', gunakan '+(a.mape<a.baselineMape?'SARIMA':'baseline musiman')+' sebagai pembanding awal, lalu evaluasi ulang saat data bulan berikutnya tersedia.'
     ]);
     byId('clusters').replaceChildren(...a.groups.map((g,i)=>{
-      const box=document.createElement('details'), title=document.createElement('summary'), names=document.createElement('p');
+      const box=document.createElement('section'), title=document.createElement('h4'), names=document.createElement('p');
       title.textContent='Kelompok '+(i+1)+' · '+g.provinces.length+' provinsi · '+fmt(g.relative)+'× median';
       names.textContent=g.provinces.map(name=>name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Dki ','DKI ')).join(', ');
       box.append(title,names);

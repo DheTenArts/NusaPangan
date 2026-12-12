@@ -71,7 +71,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         cap.push([x+radius*.88*dx,top,z+radius*.88*dz]);
       }
       const faces=[];
-      const targetHue = entry.value==null ? (from?.hue ?? 174) : 174-138*(lo===hi ? .5 : (entry.value-lo)/(hi-lo));
+      const targetHue = entry.value==null ? (from?.hue ?? 205) : 205+55*(lo===hi ? .5 : (entry.value-lo)/(hi-lo));
       const hue = mix(from?.hue ?? targetHue,targetHue);
       const targetSat = entry.value==null ? 0 : .59;
       const saturation = mix(from?.saturation ?? targetSat,targetSat);
@@ -218,13 +218,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     const sea = ctx.createRadialGradient(width * .48, height * .46, 5, width * .48, height * .46, width * .63);
-    sea.addColorStop(0, '#215b60');
-    sea.addColorStop(.58, '#123f48');
-    sea.addColorStop(1, '#092a36');
+    sea.addColorStop(0, '#244a79');
+    sea.addColorStop(.58, '#172d57');
+    sea.addColorStop(1, '#0a1f44');
     ctx.fillStyle = sea;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = '#b1ddd10c';
+    ctx.strokeStyle = '#b9deff12';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let grid = -45; grid <= 45; grid += 5) {
@@ -254,14 +254,14 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         ctx.quadraticCurveTo(b.x,b.y,c.x,c.y);
       }
     }
-    ctx.strokeStyle = 'rgba(149,220,215,.20)';
+    ctx.strokeStyle = 'rgba(185,222,255,.20)';
     ctx.stroke();
 
     // Labels use sea coordinates so they follow the camera with the islands.
     ctx.font = 'italic 12px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#acd2ca';
+    ctx.fillStyle = '#b9deff';
     for (const [name, lon, lat] of [['Samudra Hindia', 104, -9], ['Laut Banda', 129, -5.5]]) {
       const pos = project([lon - 117.6, -.3, (-lat - 2.3) * 1.13]);
       const margin = ctx.measureText(name).width / 2 + 6;
@@ -299,14 +299,14 @@ function createPriceMap(canvas, onSelect, formatPrice) {
           face.closePath();
         }
       }
-      fill(rim, '#25483f');
-      fill(facesInSun, '#57765b');
+      fill(rim, '#394675');
+      fill(facesInSun, '#607ba3');
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#c4d4a9';
+      ctx.strokeStyle = '#ddd0ff';
       ctx.lineWidth = .7;
       const grass = ctx.createLinearGradient(0, height * .25, width, height * .7);
-      grass.addColorStop(0, '#98ac78');
-      grass.addColorStop(1, '#688b65');
+      grass.addColorStop(0, '#9eb6cd');
+      grass.addColorStop(1, '#829ac6');
       for (const shape of landTops) {
         fill(shape, grass);
         ctx.stroke(shape);
@@ -331,8 +331,8 @@ function createPriceMap(canvas, onSelect, formatPrice) {
           ring.push(project([x+Math.cos(angle)*(1+pulse),ground,z+Math.sin(angle)*(1+pulse)]));
         }
         const halo=path(ring);
-        fill(halo,'rgba(255,216,141,.18)');
-        ctx.strokeStyle='#f9dfa2';
+        fill(halo,'rgba(221,208,255,.18)');
+        ctx.strokeStyle='#ddd0ff';
         ctx.lineWidth=1.5;
         ctx.stroke(halo);
       }
@@ -361,12 +361,12 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(x, top);
-      ctx.strokeStyle = '#d8e9cb';
+      ctx.strokeStyle = '#b9deff';
       ctx.stroke();
       const badge = new Path2D();
       badge.arc(x, top, 10, 0, Math.PI * 2);
-      fill(badge, activeRank === entry.rank ? '#ffdb91' : '#f4f2dc');
-      ctx.fillStyle = '#173e39';
+      fill(badge, activeRank === entry.rank ? '#bca6ff' : '#eaf6ff');
+      ctx.fillStyle = '#0a1f44';
       ctx.fillText(String(entry.rank), x, top);
       labelHits.push({shape:badge, entry});
       if (activeRank === entry.rank) tourAnchor = { entry, x, top };
@@ -378,9 +378,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.translate(32, height - 32);
     ctx.beginPath();
     ctx.arc(0, 0, 24, 0, Math.PI * 2);
-    ctx.fillStyle = '#10363b';
+    ctx.fillStyle = '#0a1f44';
     ctx.fill();
-    ctx.strokeStyle = '#92c0be';
+    ctx.strokeStyle = '#b9deff';
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.save();
@@ -391,13 +391,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.lineTo(0, 4);
     ctx.lineTo(-4, 7);
     ctx.closePath();
-    ctx.fillStyle = '#f1dba3';
+    ctx.fillStyle = '#ddd0ff';
     ctx.fill();
     ctx.restore();
     ctx.font = 'bold 9px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#e4eadc';
+    ctx.fillStyle = '#eaf6ff';
     ctx.fillText('U', 17 * Math.sin(bearing), -17 * Math.cos(bearing));
     ctx.restore();
     hitAreas = labelHits.concat(polygons.reverse());
@@ -447,9 +447,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.moveTo(baseX - (side ? 0 : 7), baseY - (side ? 7 : 0));
     ctx.lineTo(tipX, tipY);
     ctx.lineTo(baseX + (side ? 0 : 7), baseY + (side ? 7 : 0));
-    ctx.fillStyle = '#102e2a';
+    ctx.fillStyle = '#182c55';
     ctx.fill();
-    ctx.strokeStyle = '#bdd7c8';
+    ctx.strokeStyle = '#bca6ff';
     ctx.lineWidth = 1.4;
     ctx.stroke();
   }

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23dbece4%22%2F%3E%3Cpath%20d%3D%22M7%2018h4v8H7zm7-6h4v14h-4zm7-7h4v21h-4z%22%20fill%3D%22%2317705c%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23DDD0FF%22%2F%3E%3Cpath%20d%3D%22M7%2018h4v8H7zm7-6h4v14h-4zm7-7h4v21h-4z%22%20fill%3D%22%234B2E83%22%2F%3E%3C%2Fsvg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PanganWatch — Kesenjangan Harga Pangan</title>
   <link rel="stylesheet" href="dashboard.css">
@@ -72,7 +72,7 @@
             <span class="legend-scale"><span id="scale-min">—</span><i></i><span id="scale-max">—</span></span>
             
           </div>
-        <details class="map-guide"><summary>Panduan membaca dan menggerakkan peta</summary><p id="map-help">Peta menampilkan seluruh provinsi dalam cakupan sumber. Nomor 1–5 menandai provinsi pada grafik harga tertinggi. Relief pulau menunjukkan elevasi dengan skala vertikal diperbesar. Tinggi pilar dari permukaan tanah menunjukkan harga. PIHPS memakai satu hari pengamatan per bulan. Seret dengan mouse atau satu jari untuk menggeser peta. Tahan Shift sambil menyeret untuk memutar. Gunakan roda mouse untuk zoom. Pilih pilar untuk melihat harga. Tombol panah juga bisa memutar peta.</p></details>
+        <section class="map-guide"><h3>Panduan membaca dan menggerakkan peta</h3><p id="map-help">Peta menampilkan seluruh provinsi dalam cakupan sumber. Nomor 1–5 menandai provinsi pada grafik harga tertinggi. Relief pulau menunjukkan elevasi dengan skala vertikal diperbesar. Tinggi pilar dari permukaan tanah menunjukkan harga. PIHPS memakai satu hari pengamatan per bulan. Seret dengan mouse atau satu jari untuk menggeser peta. Tahan Shift sambil menyeret untuk memutar. Gunakan roda mouse untuk zoom. Pilih pilar untuk melihat harga. Tombol panah juga bisa memutar peta.</p></section>
       </section>
       <aside>
         <section class="detail card" aria-labelledby="detail-title">
@@ -108,9 +108,9 @@
           <div class="price-reading"><h3>Harga median terakhir</h3><strong id="last-price"></strong><p id="last-period"></p><p id="price-change"></p></div>
           <div class="plot"><h3>Tren harga bulanan</h3><div id="trend-chart"></div></div>
         </article>
-        <details class="reveal"><summary>Bandingkan fluktuasi enam komoditas</summary>
+        <section class="reveal"><h3>Fluktuasi enam komoditas</h3>
           <p>Volatilitas komoditas terpilih sebesar <strong id="crop-vol"></strong>. Angka dihitung dari perubahan log harga bulanan selama periode tiap seri.</p><div id="vol-chart"></div>
-        </details>
+        </section>
       </div>
       <div id="findings" class="analysis-view" hidden>
         <div class="analysis-grid">
@@ -122,15 +122,15 @@
         <div class="analysis-grid">
           <article><h3>Kesenjangan antarprovinsi</h3><p><strong id="peak-cv"></strong> tertinggi · <span id="peak-period"></span></p><p>CV lebih tinggi berarti harga antarprovinsi lebih beragam.</p><div id="cv-chart"></div></article>
           <article><h3>Pola musiman</h3><p>Selisih musiman terhadap tren, dalam Rp/kg. Nilai positif berarti di atas tren.</p><div id="season-chart"></div></article>
-          <details class="reveal wide"><summary>Lihat kesenjangan per bulan</summary><p>Warna lebih gelap menunjukkan CV lebih tinggi (%). Tanda — berarti belum ada pengamatan.</p><div id="heatmap" tabindex="0" aria-label="Tabel CV bulanan, dapat digeser"></div></details>
-          <details class="reveal"><summary>Kelompok provinsi</summary><p>Buka kelompok untuk melihat anggotanya dan rasio harga terhadap median.</p><div id="clusters"></div></details>
-          <details class="reveal"><summary>Metode pengelompokan</summary><p>K-Means memakai rata-rata dan simpangan baku rasio harga yang distandardisasi. Cakupannya minimal 12 bulan per provinsi. Skor silhouette tertinggi menentukan jumlah kelompok. Perubahan inersia menunjukkan pola elbow.</p><div id="cluster-scores"></div></details>
+          <section class="reveal wide"><h3>Kesenjangan per bulan</h3><p>Warna lebih gelap menunjukkan CV lebih tinggi (%). Tanda — berarti belum ada pengamatan.</p><div id="heatmap" tabindex="0" aria-label="Tabel CV bulanan, dapat digeser"></div></section>
+          <section class="reveal"><h3>Kelompok provinsi</h3><p>Provinsi dikelompokkan berdasarkan rasio harga terhadap median.</p><div id="clusters"></div></section>
+          <section class="reveal"><h3>Metode pengelompokan</h3><p>K-Means memakai rata-rata dan simpangan baku rasio harga yang distandardisasi. Cakupannya minimal 12 bulan per provinsi. Skor silhouette tertinggi menentukan jumlah kelompok. Perubahan inersia menunjukkan pola elbow.</p><div id="cluster-scores"></div></section>
         </div>
       </div>
       <div id="outlook" class="analysis-view" hidden>
         <div class="analysis-grid">
           <article class="wide"><h3 id="forecast-title">Ramalan tiga bulan</h3><p>Proyeksi SARIMA setelah pengamatan terakhir, dalam Rp/kg.</p><div id="forecast-chart"></div><div id="future-values"></div></article>
-          <details class="reveal wide"><summary>Bandingkan akurasi ramalan</summary><h3>Uji ramalan</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><div id="test-chart"></div><p id="forecast-score"></p></details>
+          <section class="reveal wide"><h3>Akurasi ramalan</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><div id="test-chart"></div><p id="forecast-score"></p></section>
         </div>
       </div>
 
@@ -139,17 +139,17 @@
     <section class="card">
       <h2>Tentang data</h2>
       <p class="data-intro">PanganWatch membantu pembaca menemukan kesenjangan harga pangan antarprovinsi, mengenali pola musiman, dan menilai ketepatan ramalan.</p>
-      <details class="method-note"><summary>Cakupan tiap sumber pada peta</summary><p>Setiap nilai mewakili satu kombinasi bulan, provinsi, dan komoditas beserta satuannya. Jumlah berikut dihitung dari katalog harga yang tampil pada peta.</p><ul id="source-coverage"></ul></details>
+      <section class="method-note"><h3>Cakupan tiap sumber pada peta</h3><p>Setiap nilai mewakili satu kombinasi bulan, provinsi, dan komoditas beserta satuannya. Jumlah berikut dihitung dari katalog harga yang tampil pada peta.</p><ul id="source-coverage"></ul></section>
       <p class="data-intro">Validasi enam komoditas menggunakan 347.002 baris WFP dan 35.322 baris Bapanas.</p>
-      <details class="validation reveal"><summary>Hasil validasi WFP dan Bapanas</summary>
+      <section class="validation reveal"><h3>Hasil validasi WFP dan Bapanas</h3>
           <p>Seluruh periode 2021–2025 · WFP dan Bapanas</p>
           <dl>
             <div><dt>Pasangan data</dt><dd id="pairs"></dd></div>
             <div><dt>Selisih rata-rata (WFP − Bapanas)</dt><dd id="mean-difference"></dd></div>
             <div><dt>Selisih absolut rata-rata</dt><dd id="absolute-difference"></dd></div>
           </dl>
-        </details>
-      <details class="method-note"><summary>Pengolahan dan keterbatasan data</summary>
+        </section>
+      <section class="method-note"><h3>Pengolahan dan keterbatasan data</h3>
       <p>Setiap catatan memuat bulan, provinsi, komoditas, satuan, sumber, dan harga. Tanggal diseragamkan per bulan, provinsi dipadankan ke kode, dan duplikat identik diperiksa. Perhitungan mengecualikan harga kosong. Harga eceran WFP dalam IDR/kg diringkas menggunakan median per provinsi. Terdapat 14.688 kombinasi bulan, komoditas, dan provinsi, termasuk yang tanpa observasi.</p>
       <h3 class="limits-title">Keterbatasan data</h3>
       <ul class="data-notes">
@@ -158,7 +158,7 @@
         <li>Peringkat memakai harga pada bulan aktif dari sumber yang dipilih. Jika harga bulan itu kosong, panel provinsi menampilkan observasi terdekat dari seri yang sama bila tersedia. Tanggalnya ditampilkan dan nilai itu tidak masuk peta atau peringkat bulan aktif.</li>
         <li>WFP dan PIHPS memakai cakupan 34 provinsi. Mulai Januari 2024, seri Bapanas menampilkan 38 provinsi; titik Papua mengikuti seri Bapanas pada periode itu. Daratan adalah bentuk geografis prototipe. Validasi historis mengecualikan wilayah Papua karena perubahan cakupan.</li>
       </ul>
-      </details>
+      </section>
       <div class="sources"><a href="data/analysis.json" download>Unduh hasil analisis · JSON ↓</a><a href="https://registry.opendata.aws/terrain-tiles/">Elevasi · Terrain Tiles ↗</a><a href="https://data.humdata.org/dataset/wfp-food-prices-for-indonesia">WFP melalui HDX ↗</a><a href="https://data.badanpangan.go.id/datasetpublications/5up/rata-rata-harga-pangan-bulanan-konsumen-provinsi">Data Bapanas ↗</a><a href="https://refnusa.dev/data/harga-pangan/">PIHPS melalui Refnusa ↗</a></div>
     </section>
     </section>

@@ -31,7 +31,7 @@ function createIslandRelief() {
     const light=(.80*y-.48*x-.36*z)/(Math.hypot(x,y,z)||1);
     const high=Math.min(1,(point[1]-.36)/1.7);
     const shade=.77+.29*light;
-    colors.set(point,[(.44+.29*high)*shade,(.66+.10*high)*shade,(.54+.07*high)*shade]);
+    colors.set(point,[(.53+.27*high)*shade,(.65+.10*high)*shade,(.80+.13*high)*shade]);
   });
   for (const tri of triangles) {
     tri.colors=tri.points.map(p=>colors.get(p));
@@ -100,7 +100,7 @@ function createTerrainRenderer(rings, relief) {
       const light=.55+.38*winding*(dx*.8-dz*.6)/(Math.hypot(dx,dz)||1);
       for(const [a,y] of [[p,.36],[q,.36],[q,-.57],[p,.36],[q,-.57],[p,-.57]]){
         const t=light*(y>0?1:.62);
-        vertex(a,y,[.15+.21*t,.25+.23*t,.22+.17*t]);
+        vertex(a,y,[.16+.20*t,.22+.23*t,.35+.22*t]);
       }
     });
   });
@@ -108,8 +108,8 @@ function createTerrainRenderer(rings, relief) {
   // Trace the upper shoreline in the same depth buffer as the terrain.
   for (const ring of rings) {
     ring.forEach((point, index) => {
-      vertex(point,.38,[.74,.93,.84]);
-      vertex(ring[(index+1)%ring.length],.38,[.74,.93,.84]);
+      vertex(point,.38,[.80,.88,1]);
+      vertex(ring[(index+1)%ring.length],.38,[.80,.88,1]);
     });
   }
   const coastCount=data.length/6-count;
