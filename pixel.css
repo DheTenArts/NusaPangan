@@ -1,0 +1,27 @@
+@font-face{font-family:Pixelify;src:url("assets/pixelify.ttf") format("truetype");font-weight:400 700;font-display:swap}
+:root{--ink:#292a36;--muted:#555767;--paper:#f7f2e3;--border:#c6bdad;--accent:#275b50;--pixel:Pixelify,ui-monospace,monospace;--outline:#34343d;--cream:#fffdf4;--shadow:3px 3px 0 #bcb7a7}
+body{background-color:var(--paper);background-image:radial-gradient(#b6a28b54 .8px,transparent .8px);background-size:8px 8px;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.page-header{background:#292d38;color:var(--cream);height:auto;min-height:62px;padding:9px clamp(14px,3vw,40px);border:0;border-bottom:4px solid #eab45c;width:100%;gap:12px}
+.brand,.brand>span:last-child{color:#fff0ba;font:650 clamp(20px,2.3vw,29px)/1 var(--pixel);letter-spacing:-.035em}
+.brand-mark{background:#edd18d;border-radius:0;box-shadow:2px 2px #151a22}.brand-mark i{background:#315c4d;border-radius:0}
+.site-nav{gap:6px}.site-nav a{color:#f6efd9;font-size:14px;border-radius:0}.site-nav a[aria-current=page],.site-nav a:hover,.site-nav a:focus-visible{background:#f5c96d;color:#282937;box-shadow:2px 2px #101b24}
+.intro,.analysis-head{position:relative;isolation:isolate;overflow:hidden;background:#f9eac8;border:2px solid var(--outline);border-radius:2px;box-shadow:var(--shadow);margin:24px 0 20px;padding:clamp(18px,2.8vw,34px);min-height:140px}
+.intro::after,.analysis-head::after{content:"";position:absolute;inset:0 0 0 auto;width:40%;background:#bde1d3 url("assets/sawah.png") right bottom/cover no-repeat;image-rendering:pixelated;z-index:-1;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%,0 75%,3% 75%,3% 50%,6% 50%,6% 25%,10% 25%)}
+.intro h1,.intro p{max-width:59%}.intro h1,.analysis-head h2,#tentang-data h2{font:650 clamp(31px,3.8vw,56px)/1.04 var(--pixel);letter-spacing:-.04em;color:#30313a}
+.intro p,#analysis-scope{font-size:15px;line-height:1.55;color:#43484d}
+.analysis-panel{margin-top:24px}.analysis-head{display:block}.analysis-head>div{max-width:61%}.analysis-head label{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#384538;min-width:0}.analysis-head select{width:auto}
+.card,.map-card,.price-story,.analysis-grid article,.reveal,#tentang-data .card{border:2px solid var(--outline);border-radius:3px;background:var(--cream);box-shadow:var(--shadow)}
+.analysis-grid{align-items:start;gap:18px}.analysis-grid article,.price-story{border-top-width:5px}.analysis-grid h3,.map-heading h2,.card>h2,.plot h3,.price-reading h3{font:600 clamp(18px,1.7vw,24px)/1.18 var(--pixel);letter-spacing:-.025em;color:#31333e}
+.detail{background:#dfebce}.detail .metric,#last-price{color:#264e42;font-family:var(--pixel);font-weight:650;letter-spacing:-.04em}
+select,.year-controls button,.view-controls button,.map-tools button,.sources a,.download-link,.analysis-head select{border:1.5px solid var(--outline);border-radius:2px;box-shadow:2px 2px #c4bdaa}
+.view-switch{gap:6px;border:0;flex-wrap:wrap;margin:18px 0}.view-switch button{background:var(--cream);border:1.5px solid var(--outline);border-radius:2px;padding:8px 14px;color:#333544;box-shadow:2px 2px #bbb6a6}.view-switch button[aria-pressed=true]{background:#f4cd76;border:1.5px solid var(--outline);box-shadow:2px 2px var(--outline);color:#242a30}
+.analysis-grid svg,.plot svg{background:#f6f6ec;border:1px solid #d3d4c5;margin-block:12px}.series-key{font-size:13px}
+#vol-chart i,.bar-track i{border-radius:0;background:#558a74}.bar-track{border-radius:0;background:#e2e5d8}
+#heatmap td,#future-values div{border-radius:1px}#heatmap th,#cluster-scores th{color:#393840;background:#efe8d5}
+#future-values div{border-left:3px solid #af6639;background:#faf0dd}#peak-map,.download-link{background:#f5ce80;color:#322d35}
+.reveal summary,.map-guide summary,.method-note summary{color:#33394a}.sources a{background:#edf2e1}
+:where(a,button,summary,input,select):focus-visible{outline:3px solid #694a94!important;outline-offset:3px}
+@media(max-width:760px){.intro,.analysis-head{padding:20px 16px 88px;min-height:0}.intro::after,.analysis-head::after{width:100%;height:70px;inset:auto 0 0;background-size:auto 100%;background-repeat:repeat-x;clip-path:none;border-top:2px solid #566e5a}.intro h1,.intro p,.analysis-head>div{max-width:none}.analysis-head label{display:flex}.analysis-head select{flex:1;min-width:0}.view-switch{gap:5px}.view-switch button{padding:8px;font-size:13px}.page-header{padding:10px}.site-nav{gap:2px}.site-nav a{font-size:13px}.price-story{padding:20px}.analysis-grid{gap:13px}}
+#last-price,.detail .metric{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.intro::after,.analysis-head::after{background-size:cover;background-position:center 68%;background-repeat:no-repeat}}
+@media(max-width:540px){.view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}.view-switch button{min-height:38px}}
