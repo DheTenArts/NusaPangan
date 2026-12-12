@@ -16,46 +16,78 @@
 
   function chart(id, periods, series) {
     const root=byId(id);
-    const ns='http://www.w3.org/2000/svg';
-    function node(tag, attrs, content) {
-      const el=document.createElementNS(ns,tag);
-      Object.entries(attrs).forEach(([key,val])=>el.setAttribute(key,val));
-      if(content!=null) el.textContent=content;
-      return el;
-    }
-    const all=series.flatMap(s=>s.values.filter(Number.isFinite));
-    const min=Math.min(...all), max=Math.max(...all);
-    const padding=min===max ? Math.max(Math.abs(min)*0.01,1) : 0;
-    const low=min-padding, high=max+padding;
-    const chartWidth=window.matchMedia('(max-width:600px)').matches ? 372 : 508;
-    const left=77, right=chartWidth-16;
-    const x=i=>left+i*(right-left)/Math.max(1,periods.length-1);
-    const y=v=>132-(v-low)*108/(high-low||1);
-    const svg=node('svg',{viewBox:'0 0 '+chartWidth+' 162',role:'img','aria-label':root.parentElement.querySelector('h3').textContent+' · '+periods[0]+' – '+periods.at(-1)});
-    for(let i=0;i<3;i++){
-      const v=low+(high-low)*i/2;
-      svg.append(node('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#dadff0'}),node('text',{x:left-7,y:y(v)+4,'text-anchor':'end'},fmt(id==='forecast-chart'?Math.round(v):Math.round(v*10)/10)));
-    }
-    for(const i of [0,Math.floor(periods.length/2),periods.length-1]){
-      svg.append(node('text',{x:x(i),y:154,'text-anchor':i===0?'start':i===periods.length-1?'end':'middle'},periods[i]));
-    }
-    const legend=document.createElement('div');
-    legend.className='series-key';
-    series.forEach((s,k)=>{
-      let path='', start=true;
-      s.values.forEach((v,i)=>{
-        if(v==null){start=true; return;}
-        path+=(start?'M':'L')+x(i)+' '+y(v)+' ';
-        start=false;
-      });
-      svg.append(node('path',{d:path,fill:'none',stroke:s.forecast?colors[1]:colors[k],'stroke-width':2.4,'stroke-dasharray':k||s.forecast?'6 3':'none'}));
+    const previous=root.querySelector('canvas');
+    if(previous) Chart.getChart(previous)?.destroy();
+    const seasonal=id==='season-chart', percent=id==='cv-chart';
+    const unit=percent?'%':'Rp/kg';
+    const surface=document.createElement('div'), canvas=document.createElement('canvas');
+    surface.className='chart-surface';
+    surface.append(canvas);
+    canvas.tabIndex=0;
+    canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-label',root.parentElement.querySelector('h3').textContent+' · '+unit+'. Gunakan panah kiri dan kanan untuk membaca nilai bulanan.');
+    const legend=document.createElement('div'), reading=document.createElement('output');
+    legend.className='chart-legend';
+    reading.className='chart-reading';
+    root.replaceChildren(surface,legend,reading);
+    const blue='#1579e6', purple='#6c44d9';
+    const ink=(s,i)=>s.forecast||i?purple:blue;
+    function key(name,color,dashed=false){
       const label=document.createElement('span');
-      label.style.color=s.forecast?colors[1]:colors[k];
-      if(s.forecast) label.classList.add('forecast-key');
-      label.textContent=s.name;
+      label.style.setProperty('--series',color);
+      if(dashed) label.className='dashed';
+      label.textContent=name;
       legend.append(label);
+    }
+    if(seasonal){key('Di atas tren',blue);key('Di bawah tren',purple);}
+    else series.forEach((s,i)=>key(percent?'Koefisien variasi':s.name,ink(s,i),s.forecast||i>0));
+    const price=v=>percent?fmt(v)+'%':'Rp'+fmt(Math.round(v))+'/kg';
+    function read(i){
+      reading.textContent=periods[i]+' · '+series.flatMap(s=>Number.isFinite(s.values[i])?[((series.length>1||s.forecast)?s.name+' ':'')+price(s.values[i])]:[]).join('  /  ');
+      if(series.every(s=>!Number.isFinite(s.values[i]))) reading.textContent=periods[i]+' · Data belum tersedia';
+    }
+    const data=series.map((s,i)=>({
+      label:percent?'Koefisien variasi':s.name,data:s.values,
+      borderColor:ink(s,i),borderWidth:seasonal?0:2.6,
+      borderDash:s.forecast||i?[6,5]:[],borderRadius:seasonal?5:0,
+      backgroundColor:seasonal?s.values.map(v=>v>=0?blue:purple):context=>{
+        const {ctx,chartArea}=context.chart;
+        if(!chartArea) return 'transparent';
+        const gradient=ctx.createLinearGradient(0,chartArea.top,0,chartArea.bottom);
+        gradient.addColorStop(0,s.forecast?'#9671f63d':'#5baff956');
+        gradient.addColorStop(1,'#eaf6ff08');
+        return gradient;
+      },
+      fill:!seasonal&&(i===0||s.forecast),pointRadius:id==='forecast-chart'?2.5:0,
+      pointHoverRadius:5,pointBackgroundColor:ink(s,i),pointBorderColor:'#fff',
+      cubicInterpolationMode:'monotone',spanGaps:false,maxBarThickness:30
+    }));
+    const graph=new Chart(canvas,{type:seasonal?'bar':'line',data:{labels:periods,datasets:data},options:{
+      responsive:true,maintainAspectRatio:false,animation:false,locale:'id-ID',
+      interaction:{mode:'index',intersect:false},
+      layout:{padding:{top:8,right:8}},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0a1f44',padding:12,cornerRadius:9,
+        callbacks:{label:item=>item.dataset.label+' · '+price(item.parsed.y)}}},
+      scales:{
+        x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,maxTicksLimit:seasonal?6:5,color:'#455873'}},
+        y:{beginAtZero:seasonal,grace:'5%',border:{display:false},grid:{color:ctx=>ctx.tick.value===0?'#829ac6':'#dfe7f2'},
+          title:{display:true,text:unit,color:'#455873'},ticks:{maxTicksLimit:5,color:'#455873',callback:v=>fmt(v)}}
+      },
+      onHover:(event,items)=>{if(items.length) read(items[0].index);}
+    }});
+    let cursor=periods.length-1;
+    read(cursor);
+    canvas.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      if(event.key==='Home') cursor=0;
+      else if(event.key==='End') cursor=periods.length-1;
+      else cursor=Math.max(0,Math.min(periods.length-1,cursor+(event.key==='ArrowLeft'?-1:1)));
+      const active=series.flatMap((s,i)=>Number.isFinite(s.values[cursor])?[{datasetIndex:i,index:cursor}]:[]);
+      graph.setActiveElements(active);
+      graph.update('none');
+      read(cursor);
     });
-    root.replaceChildren(svg,legend);
   }
 
   function renderOutlook(crop, a) {

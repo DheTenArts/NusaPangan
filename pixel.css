@@ -43,3 +43,11 @@ select,.year-controls button,.view-controls button,.sources a,.download-link,.an
 .analysis-grid article.outlook-card{border-top:4px solid #9671f6;background:linear-gradient(155deg,#f5f2ff 0%,white 40%,#eaf6ff 100%)}
 .outlook-card #forecast-chart svg{background:transparent}
 #test-score-values{color:#4b2e83}
+
+.chart-surface{position:relative;height:clamp(210px,25vw,292px);padding:8px 6px 2px;background:linear-gradient(155deg,#f4f9ff,#fcfbff 82%);border:1px solid #dce5f4;border-radius:14px;margin-top:12px}
+.chart-surface canvas:focus-visible{outline:2px solid #6c44d9;outline-offset:2px}
+#forecast-chart{max-width:none}.chart-legend{display:flex;flex-wrap:wrap;gap:5px 18px;margin:12px 0 4px;font-size:13px;color:#304462}
+.chart-legend span::before{content:"";display:inline-block;width:18px;border-top:3px solid var(--series);margin:0 6px 3px 0}
+.chart-legend .dashed::before{border-top-style:dashed}
+.chart-reading{display:block;color:#334866;font-size:13px;font-variant-numeric:tabular-nums;min-height:22px}
+@media(max-width:600px){.chart-surface{height:220px}}
