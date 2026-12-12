@@ -37,6 +37,24 @@
             <h2 id="map-title">Peta 3D Indonesia</h2>
             <label for="source">Sumber <select id="source"></select></label>
           </div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi" aria-describedby="map-help">
+            Gunakan filter provinsi untuk membaca harga.
+          </canvas>
+          <div class="map-tools" aria-label="Kontrol peta"><button id="home-view" type="button" aria-label="Lihat seluruh Indonesia" title="Lihat seluruh Indonesia"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
+            <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
+            <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
+            <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
+          </div>
+          <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+        <div class="legend" aria-label="Skala harga">
+            <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
+            <span class="legend-title" id="map-scale-label">Harga di peta</span>
+            <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
+            
+          </div>
           <div class="filters">
             <label for="commodity">Komoditas<select id="commodity"></select></label>
             <label for="province">Provinsi<select id="province"></select></label>
@@ -52,27 +70,7 @@
               <input id="month" type="range" min="0" max="0" value="0" step="1">
             </div>
           </div>
-        </div>
-        <div class="view-controls">
-          <button type="button" id="home-view">Lihat seluruh Indonesia</button>
-        </div>
-        <div class="stage" id="stage">
-          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi" aria-describedby="map-help">
-            Gunakan filter provinsi untuk membaca harga.
-          </canvas>
-          <div class="map-tools" aria-label="Kontrol peta">
-            <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
-            <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
-            <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
-          </div>
-          <div class="tooltip" id="tooltip" hidden></div>
-          </div>
-        <div class="legend" aria-label="Skala harga">
-            <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
-            <span class="legend-title" id="map-scale-label">Harga di peta</span>
-            <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
-            
-          </div>
+
         <section class="map-guide"><h3>Cara membaca peta</h3><div id="map-help"><p>Tinggi pilar menunjukkan harga dari permukaan tanah. Warna membagi rentang harga bulan ini menjadi lima tingkat. Nomor 1–5 menandai harga tertinggi.</p><p>Pilih pilar untuk melihat harga. Seret untuk menggeser, gunakan roda untuk memperbesar, atau putar dengan Shift + seret dan tombol panah.</p><small>Relief pulau diperbesar secara vertikal. PIHPS memakai satu hari pengamatan per bulan.</small></div></section>
       </section>
       <aside>
@@ -99,13 +97,13 @@
         <div><h2 id="analysis-title">Analisis harga historis</h2><p id="analysis-scope"></p></div>
         <label for="analysis-crop">Komoditas WFP<select id="analysis-crop"></select></label>
       </div>
-      <nav class="view-switch" aria-label="Tampilan analisis">
+      <div class="analysis-desk"><nav class="view-switch" aria-label="Tampilan analisis">
         <button type="button" aria-controls="overview" aria-pressed="true">Tren harga</button>
         <button type="button" aria-controls="patterns" aria-pressed="false">Wilayah &amp; musim</button>
         <button type="button" aria-controls="outlook" aria-pressed="false">Ramalan</button>
         <button type="button" aria-controls="findings" aria-pressed="false">Temuan</button>
       </nav>
-      <div id="overview" class="analysis-view">
+      <div class="analysis-content"><div id="overview" class="analysis-view">
         <article class="price-story">
           <div class="price-reading"><h3>Harga median terakhir</h3><strong id="last-price"></strong><p id="last-period"></p><p id="price-change"></p></div>
           <div class="plot"><h3>Tren harga bulanan</h3><div id="trend-chart"></div></div>
@@ -136,12 +134,13 @@
         </div>
       </div>
 
+      </div></div>
     </section>
     <section data-page="tentang-data" hidden id="tentang-data">
     <section class="card">
       <h2>Tentang data</h2>
       <p class="data-intro">PanganWatch membantu pembaca menemukan kesenjangan harga pangan antarprovinsi, mengenali pola musiman, dan menilai ketepatan ramalan.</p>
-      <section class="method-note"><h3>Cakupan tiap sumber pada peta</h3><p>Setiap nilai mewakili satu kombinasi bulan, provinsi, dan komoditas beserta satuannya. Jumlah berikut dihitung dari katalog harga yang tampil pada peta.</p><ul id="source-coverage"></ul></section>
+      <section id="cakupan" class="method-note"><h3>Cakupan tiap sumber pada peta</h3><p>Setiap nilai mewakili satu kombinasi bulan, provinsi, dan komoditas beserta satuannya. Jumlah berikut dihitung dari katalog harga yang tampil pada peta.</p><ul id="source-coverage"></ul></section>
       <p class="data-intro">Validasi enam komoditas menggunakan 347.002 baris WFP dan 35.322 baris Bapanas.</p>
       <section class="validation reveal"><h3>Hasil validasi WFP dan Bapanas</h3>
           <p>Seluruh periode 2021–2025 · WFP dan Bapanas</p>

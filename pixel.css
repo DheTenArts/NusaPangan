@@ -135,48 +135,80 @@ body .data-notes li,body #findings li{line-height:1.7;margin-block:10px}
 
 @media(max-width:480px){#forecast-chart .chart-reading strong{flex-basis:100%;margin-left:0}}
 
-/* Atlas: one map spread, a ranked index and ruled analysis pages. */
-body{background:#f6f8fc;color:#102340}
-body .page-header{background:#101e38;padding-block:12px}
-body .site-nav a{border-radius:3px;padding:8px 14px}
-body .intro,body .analysis-head{background:transparent;box-shadow:none;border:0;border-bottom:2px solid #1a3051;border-radius:0;padding:20px 0;margin:0 0 20px}
-body .intro::after,body .analysis-head::after{content:none}
-body .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,32%);align-items:center;gap:24px}
-body .intro h1,body .analysis-head h2{max-width:none;margin:0;line-height:1.03;font-size:clamp(36px,4vw,58px)}
-body .intro p{margin:6px 0 0;max-width:none;font-size:16px;line-height:1.4}
-.atlas-peak{padding-left:22px;border-left:1px solid #b0bdd1}
-.atlas-peak>span{font:600 14px/1.5 var(--numeric);color:#4b2e83}
-.atlas-peak strong{display:block;font:650 clamp(24px,2.2vw,34px)/1.2 var(--numeric);font-variant-numeric:tabular-nums}
-body .atlas-peak p{font-size:14px;color:#455774}
-body .map-card,body .workspace .card{border-radius:5px;border:1px solid #c6d0df;box-shadow:none}
-body .workspace .ranking{background:#15294b;color:white;padding:22px}
-body .ranking h2,body .ranking #ranking strong,body .ranking #ranking button{color:white}
-body .ranking #ranking-period{color:#cbd9f1}
-body .ranking #ranking button{padding:10px 4px}
-body .ranking #ranking button:is(:hover,[aria-pressed=true]){background:#273c61}
-body .ranking .bar-track{background:#364863}
-body .detail.card{background:#eaf1fa}
-body .map-header{padding:14px 20px 4px}
-body .map-heading{margin-bottom:5px}
-body .view-controls{padding-block:6px}
-body .analysis-head{display:flex;align-items:end;justify-content:space-between;gap:20px}
-body .analysis-head>div{max-width:none}
-body .analysis-grid article,body .analysis-grid .reveal,body .price-story,body #overview>.reveal,body #tentang-data>.card{
- background:white;border-radius:0;border:0;border-top:2px solid #92a6c2;box-shadow:none
+/* A field atlas: a fixed index, a map sheet and a facing price ledger. */
+body{--ink:#162440;--muted:#42526b;--border:#c6cdd9;background:#f6f5f1;color:var(--ink)}
+.page-header.wrap{width:100%;min-height:60px;background:#202542;padding:12px 20px}
+.site-nav a{border-radius:0}.brand-mark{background:#cbc4fd}
+main.wrap{width:min(1440px,calc(100% - 40px));margin-inline:auto}
+body .intro,body .analysis-head{display:flex;align-items:end;justify-content:space-between;gap:24px;background:none;border:0;border-radius:0;padding:28px 0 20px;margin:0}
+.intro::after,.analysis-head::after{display:none}
+body .intro h1,body .analysis-head h2,body #tentang-data h2{max-width:none;font:500 clamp(40px,5vw,78px)/1.04 Georgia,serif;letter-spacing:-.055em;color:#202542}
+body .intro p{font-size:16px;margin:9px 0 0;max-width:none}
+.atlas-peak{max-width:360px;padding:0 0 4px}
+.atlas-peak>span{color:#523a85;font-size:15px}.atlas-peak strong{display:block;font:650 clamp(27px,3vw,42px)/1.14 var(--numeric);letter-spacing:-.035em}
+body .atlas-peak p{font-size:14px;margin:4px 0}
+.workspace{gap:0;border-top:3px solid #202542;align-items:stretch}
+.workspace .map-card,.workspace .card{box-shadow:none;border:0;border-radius:0}
+.workspace .map-card{background:#fff}
+.map-header{background:#e4e7f3;padding:10px 18px}
+body .map-heading{margin:0;display:flex;align-items:center;justify-content:space-between}
+body #map-title{font:400 clamp(27px,3vw,40px)/1.2 var(--pixel);letter-spacing:.04em}
+.stage{height:clamp(350px,50vh,590px)}
+.map-card>.filters{margin:0;padding:20px;gap:16px;background:#eef0f8}
+.legend{background:#202b49}.legend-title{color:#fff}
+body .map-guide{padding:20px}.map-guide #map-help{display:grid;gap:8px}
+body .map-guide #map-help p{margin:0;max-width:76ch}
+.workspace aside{background:#efeaf9;display:flex;flex-direction:column;gap:0}
+.workspace .ranking,.workspace .detail{background:transparent;padding:clamp(18px,2.2vw,32px)}
+.workspace .detail{border-top:1px solid #c4bbd7}
+body .ranking h2,body .detail h2{font:500 28px/1.12 Georgia,serif;letter-spacing:-.025em}
+#ranking{margin-top:16px}
+#ranking li+li{border-top:1px solid #d4cde3}
+#ranking button{padding:14px 3px}
+#ranking button:hover,#ranking button[aria-pressed=true]{background:#e2dbf3}
+.bar-track{background:#cdc5de}
+.analysis-panel,#tentang-data{max-width:none;margin:0 auto 40px}
+body .analysis-head{padding-bottom:22px;border-bottom:3px solid #202542}
+.analysis-desk{display:grid;grid-template-columns:155px minmax(0,1fr);gap:clamp(16px,2.5vw,42px);padding-top:24px}
+.analysis-content{min-width:0}
+body .view-switch{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0;border:0;align-self:start}
+body .view-switch button{text-align:left;font-size:16px;padding:12px;border:0;border-radius:0}
+body .view-switch button[aria-pressed=true]{background:#dfd9f4;color:#362257}
+.analysis-grid article,.analysis-grid .reveal,.price-story,#overview>.reveal,body .analysis-grid article.outlook-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:clamp(12px,2vw,24px) 0}
+.price-story{display:block}.price-reading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}.price-reading h3{width:100%}
+#last-price{margin:0}.plot{margin-top:20px}
+.chart-surface{background:white;border:0;border-bottom:1px solid #c2ccda;border-radius:0}
+#overview>.reveal,.analysis-grid>.reveal{border-top:1px solid #a5afc0}
+#tentang-data>.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:28px 0;display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);gap:18px 5%}
+#tentang-data .card>h2,#tentang-data .card>.data-intro,#tentang-data .sources{grid-column:1/-1}
+#tentang-data .card>.data-intro{margin:0}
+#tentang-data #cakupan{grid-column:1/-1}
+#tentang-data .validation,#tentang-data .method-note{background:transparent;margin:0;padding:20px 0;border:0;border-top:2px solid #a5afc0;border-radius:0;box-shadow:none}
+#tentang-data .validation dl{display:grid;grid-template-columns:1fr;gap:18px}
+#tentang-data .data-notes{display:block}
+@media(min-width:1050px){
+ body{padding-left:174px}
+ .page-header.wrap{position:fixed;inset:0 auto 0 0;width:174px;height:100vh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:28px 14px;gap:45px;z-index:5}
+ body .page-header .brand{font-size:27px}
+ .site-nav{display:grid;gap:4px}.site-nav a{padding:12px 16px}
+ main.wrap{width:calc(100% - 52px)}
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(250px,29%)}
 }
-body .analysis-grid,body .price-story{gap:clamp(20px,3vw,44px)}
-body .chart-surface{background:#fff;border:0;border-radius:0}
-body #tentang-data h2{padding-bottom:18px;border-bottom:2px solid #1a3051}
-body #tentang-data .method-note{background:transparent;border-radius:0;border:0;border-top:1px solid #c6d0df;margin-top:24px;padding:22px 0}
-@media(min-width:900px){body .workspace{grid-template-columns:minmax(0,1fr) minmax(270px,30%)}body .workspace aside{grid-template-columns:1fr}}
-@media(max-width:700px){body .intro{display:block;padding:14px 0}.atlas-peak{margin-top:12px;border:0;border-top:1px solid #cbd7e6;padding:8px 0 0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:1px 10px}.atlas-peak p{grid-column:1/-1}body .analysis-head{display:block}body .workspace .map-header{padding-inline:14px}body .analysis-head label{margin-top:14px}}
-@media(max-width:700px){
- body .page-header.wrap{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px}
- body .site-nav{gap:2px}body .site-nav a{padding:7px;font-size:15px}
- body .map-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between}
- body .map-heading label[for=source]{font-size:15px}
- body .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- body .filters>label:first-child{grid-column:auto}
- body .filters>label{font:600 15px/1.4 var(--numeric)}
- body .period-filter{grid-column:1/-1}
+@media(max-width:760px){
+ main.wrap{width:calc(100% - 24px)}
+ body .page-header.wrap{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px}
+ body .page-header .brand{font-size:26px}.site-nav a{font-size:15px;padding:6px}
+ body .intro,body .analysis-head{display:block;padding:18px 0 12px}
+ .atlas-peak{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px;margin-top:12px}.atlas-peak p{grid-column:1/-1}
+ body .intro h1,body .analysis-head h2,body #tentang-data h2{font-size:40px}
+ .workspace{grid-template-columns:minmax(0,1fr)}.stage{height:320px}
+ .map-card>.filters{padding:14px}.analysis-desk{display:block;padding-top:8px}
+ body .view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 12px}
+ #tentang-data>.card{display:block}#tentang-data .card>section{margin-top:18px}
 }
+body #page-title,body #analysis-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+@media(min-width:1050px){
+ body .page-header .brand,body .page-header .brand>span:last-child{font-size:23px;letter-spacing:0}
+ .page-header .brand-mark{margin-right:5px}
+}
+.map-tools #home-view{display:grid;place-items:center}
