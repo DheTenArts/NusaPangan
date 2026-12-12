@@ -34,7 +34,7 @@
     const svg=node('svg',{viewBox:'0 0 '+chartWidth+' 162',role:'img','aria-label':root.parentElement.querySelector('h3').textContent+' · '+periods[0]+' – '+periods.at(-1)});
     for(let i=0;i<3;i++){
       const v=low+(high-low)*i/2;
-      svg.append(node('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#dadff0'}),node('text',{x:left-7,y:y(v)+4,'text-anchor':'end'},fmt(Math.round(v*10)/10)));
+      svg.append(node('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#dadff0'}),node('text',{x:left-7,y:y(v)+4,'text-anchor':'end'},fmt(id==='forecast-chart'?Math.round(v):Math.round(v*10)/10)));
     }
     for(const i of [0,Math.floor(periods.length/2),periods.length-1]){
       svg.append(node('text',{x:x(i),y:154,'text-anchor':i===0?'start':i===periods.length-1?'end':'middle'},periods[i]));
@@ -51,10 +51,57 @@
       svg.append(node('path',{d:path,fill:'none',stroke:s.forecast?colors[1]:colors[k],'stroke-width':2.4,'stroke-dasharray':k||s.forecast?'6 3':'none'}));
       const label=document.createElement('span');
       label.style.color=s.forecast?colors[1]:colors[k];
+      if(s.forecast) label.classList.add('forecast-key');
       label.textContent=s.name;
       legend.append(label);
     });
     root.replaceChildren(svg,legend);
+  }
+
+  function renderOutlook(crop, a) {
+    const now=new Date(), year=now.getFullYear();
+    const monthKey=(y,m)=>y+'-'+String(m).padStart(2,'0');
+    const current=monthKey(year,now.getMonth()+1);
+    const actual={...Object.fromEntries(a.months.map((m,i)=>[m,a.observed[i]])),...a.recentObserved};
+    const estimates=Object.fromEntries(a.futureMonths.map((m,i)=>[m,a.future[i]]));
+    const months=Array.from({length:24},(_,i)=>monthKey(year+Math.floor(i/12),i%12+1));
+    const observed=months.map(m=>actual[m]??null);
+    const projected=months.map(m=>m>=current && actual[m]==null ? estimates[m]??null : null);
+    byId('forecast-title').textContent=crop+' · Harga dan proyeksi '+year+'–'+(year+1);
+    byId('forecast-context').textContent='Median harga WFP antarprovinsi (Rp/kg). Harga terakhir tercatat pada '+idMonth(a.outlookLast)+'.';
+    const series=[];
+    if(observed.some(Number.isFinite)) series.push({name:'Harga teramati',values:observed});
+    const first=projected.findIndex(Number.isFinite);
+    if(first>=0){
+      const line=projected.slice();
+      if(first>0) line[first-1]=observed[first-1];
+      series.push({name:'Proyeksi SARIMA',values:line,forecast:true});
+    }
+    if(series.length) chart('forecast-chart',months.map(idMonth),series);
+    else byId('forecast-chart').textContent='Belum ada data pada periode ini.';
+    const root=byId('future-values');
+    root.replaceChildren();
+    for(const start of [0,6]){
+      const table=document.createElement('table');
+      const head=table.createTHead().insertRow();
+      for(const title of ['Bulan',year,year+1]){
+        const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);
+      }
+      const body=table.createTBody();
+      for(let i=start;i<start+6;i++){
+        const tr=body.insertRow(), th=document.createElement('th');
+        th.scope='row';th.textContent=idMonth(months[i]).split(' ')[0];tr.append(th);
+        for(const index of [i,i+12]){
+          const td=tr.insertCell(), value=observed[index]??projected[index];
+          const status=observed[index]!=null?'Teramati':projected[index]!=null?'Proyeksi':'Belum ada data';
+          td.dataset.status=status;
+          td.textContent=value==null?'—':fmt(Math.round(value));
+          td.title=idMonth(months[index])+' · '+status;
+          td.setAttribute('aria-label',td.title+(value==null?'':' · '+td.textContent+' rupiah per kg'));
+        }
+      }
+      root.append(table);
+    }
   }
 
   function render() {
@@ -101,31 +148,7 @@
     const monthly=Array.from({length:12},(_,i)=>a.seasonal.filter((_,j)=>Number(a.months[j].slice(5))===i+1));
     chart('season-chart',Array.from({length:12},(_,i)=>idMonth('2020-'+String(i+1).padStart(2,'0')).split(' ')[0]),
       [{name:'Komponen musiman STL, periode 12 bulan',values:monthly.map(values=>values.reduce((x,y)=>x+y)/values.length)}]);
-    const year=new Date().getFullYear();
-    const outlook=a.futureMonths.map((month,i)=>({month,value:a.future[i]}))
-      .filter(({month,value})=>Number(month.slice(0,4))>=year && Number(month.slice(0,4))<=year+1 && Number.isFinite(value));
-    byId('forecast-title').textContent='Ramalan harga '+crop+' · '+year+'–'+(year+1);
-    byId('forecast-context').textContent='Estimasi SARIMA untuk median harga WFP antarprovinsi (Rp/kg). Pengamatan terakhir '+periods[last]+'. Semakin jauh dari bulan tersebut, semakin tidak pasti proyeksinya.';
-    byId('forecast-chart').replaceChildren();
-    const forecastValues=byId('future-values');
-    forecastValues.replaceChildren();
-    if(outlook.length){
-      chart('forecast-chart',outlook.map(row=>idMonth(row.month)),[{name:'Ramalan SARIMA · Rp/kg',values:outlook.map(row=>row.value),forecast:true}]);
-    }
-    for(const target of [year,year+1]){
-      const block=document.createElement('section'), title=document.createElement('h4');
-      title.textContent='Proyeksi '+target;
-      block.append(title);
-      const rows=outlook.filter(row=>row.month.startsWith(String(target)));
-      if(!rows.length) block.append('Proyeksi tahun ini belum tersedia.');
-      for(const row of rows){
-        const cell=document.createElement('div'), amount=document.createElement('strong');
-        amount.textContent='Rp'+fmt(Math.round(row.value));
-        cell.append(idMonth(row.month),amount);
-        block.append(cell);
-      }
-      forecastValues.append(block);
-    }
+    renderOutlook(crop,a);
     byId('test-score-values').textContent='Galat SARIMA '+fmt(a.mape)+'% · Galat pembanding musiman '+fmt(a.baselineMape)+'%';
     byId('forecast-score').textContent='Model SARIMA (0,1,0)(1,0,0)₁₂ pada log harga dilatih hingga '+periods[last-12]+'. MAPE selama 12 bulan berikutnya sebesar '+fmt(a.mape)+'%, dibanding '+fmt(a.baselineMape)+'% bila memakai harga bulan yang sama tahun sebelumnya.';
     list('insights',[

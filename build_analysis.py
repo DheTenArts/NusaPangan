@@ -1,4 +1,6 @@
 """Regenerate offline dashboard analysis from build_data.py output (pandas, sklearn, statsmodels)."""
+from commodities import CROPS
+
 import json
 from datetime import date
 from pathlib import Path
@@ -53,7 +55,21 @@ def outlook(y, last_month, year):
     return dict(futureMonths=months[keep].astype(str).tolist(), future=np.round(estimates[keep], 2).tolist())
 
 
-def analyze(frame):
+def recent_prices(frame):
+    """Aggregate the same retail products and province universe as the historical panel."""
+    raw = pd.read_csv(DATA.parent / "wfp_food_prices_idn.csv").drop_duplicates()
+    raw["month"] = raw.date.str[:7]
+    raw["province"] = raw.admin1.str.strip().str.upper()
+    raw["crop"] = raw.commodity.map(CROPS)
+    mask = ((raw.month > frame.month.max()) & (raw.date <= date.today().isoformat())
+            & raw.province.isin(frame.province) & raw.crop.notna()
+            & (raw.unit == "KG") & (raw.currency == "IDR") & (raw.pricetype == "Retail")
+            & (raw.market != "National Average") & (raw.price > 0))
+    provincial = raw.loc[mask].groupby(["crop", "month", "province"]).price.median()
+    return provincial.groupby(level=["crop", "month"]).median()
+
+
+def analyze(frame, recent):
     panel = frame.pivot(index="month", columns="province", values="wfp_price").dropna(how="all")
     prices = panel.median(axis=1)
     months = pd.PeriodIndex(prices.index, freq="M")
@@ -70,16 +86,23 @@ def analyze(frame):
         return round(float(np.mean(abs(test-p)/test)*100), 2)
     def values(a):
         return np.round(np.asarray(a), 2).tolist()
-    return dict(months=list(panel.index), observed=values(y), coverage=panel.count(axis=1).tolist(),
+    combined = pd.concat([prices, recent]).sort_index()
+    combined.index = pd.PeriodIndex(combined.index, freq="M")
+    monthly = combined.reindex(pd.period_range(months[0], combined.index[-1], freq="M"))
+    return dict(outlookLast=str(combined.index[-1]), recentObserved=recent.round(2).to_dict(),
+                months=list(panel.index), observed=values(y), coverage=panel.count(axis=1).tolist(),
                 trend=values(stl.trend), seasonal=values(stl.seasonal), residual=values(stl.resid),
                 cv=values(cv), ratio=values(ratio), volatility=round(float(np.std(np.diff(np.log(y)),ddof=1)*100),2),
                 predicted=values(predicted), baseline=values(baseline), mape=mape(predicted), baselineMape=mape(baseline),
-                **outlook(y, months[-1], date.today().year), **groups(panel,prices))
+                **outlook(monthly.to_numpy(), combined.index[-1], date.today().year), **groups(panel,prices))
 
 
 if __name__ == "__main__":
     frame = pd.read_csv(DATA/"monthly_comparison.csv")
-    result = {name: analyze(rows) for name, rows in frame.groupby("commodity")}
+    recent = recent_prices(frame)
+    updates = {name: group.droplevel("crop") for name, group in recent.groupby(level="crop")}
+    result = {name: analyze(rows, updates.get(name, pd.Series(dtype=float)))
+              for name, rows in frame.groupby("commodity")}
     raw = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     (DATA/"analysis.json").write_text(raw, encoding="utf-8")
     (DATA/"analysis_data.js").write_text("const historicalAnalysis="+raw+";\n", encoding="utf-8")

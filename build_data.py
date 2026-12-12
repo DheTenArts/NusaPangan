@@ -1,3 +1,5 @@
+from commodities import CROPS
+
 import csv
 import json
 from pathlib import Path
@@ -11,14 +13,6 @@ W = ROOT / "wfp_food_prices_idn.csv"
 B = ROOT / "bapanas_harga_konsumen_provinsi_2021-2025.csv"
 CODES={'ACEH':'11','SUMATERA UTARA':'12','SUMATERA BARAT':'13','RIAU':'14','JAMBI':'15','SUMATERA SELATAN':'16','BENGKULU':'17','LAMPUNG':'18','KEPULAUAN BANGKA BELITUNG':'19','KEPULAUAN RIAU':'21','DKI JAKARTA':'31','JAWA BARAT':'32','JAWA TENGAH':'33','DAERAH ISTIMEWA YOGYAKARTA':'34','JAWA TIMUR':'35','BANTEN':'36','BALI':'51','NUSA TENGGARA BARAT':'52','NUSA TENGGARA TIMUR':'53','KALIMANTAN BARAT':'61','KALIMANTAN TENGAH':'62','KALIMANTAN SELATAN':'63','KALIMANTAN TIMUR':'64','KALIMANTAN UTARA':'65','SULAWESI UTARA':'71','SULAWESI TENGAH':'72','SULAWESI SELATAN':'73','SULAWESI TENGGARA':'74','GORONTALO':'75','SULAWESI BARAT':'76','MALUKU':'81','MALUKU UTARA':'82','PAPUA BARAT':'91','PAPUA':'92'}
 # Internal map codes follow the 34 historical WFP point labels.
-CROPS = {
-    'Rice (medium quality)': 'Beras Medium',
-    'Sugar (local)': 'Gula Pasir Lokal/Curah',
-    'Meat (chicken, broiler)': 'Daging Ayam Ras',
-    'Eggs (broiler)': 'Telur Ayam Ras',
-    'Chili (red, large)': 'Cabai Merah Besar',
-    "Chili (bird's eye, red)": 'Cabai Rawit Merah',
-}
 months = [f'{year}-{month:02}' for year in range(2020, 2026) for month in range(1, 13)]
 counts = Counter()
 wfp = defaultdict(list)

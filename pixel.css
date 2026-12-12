@@ -31,13 +31,15 @@ select,.year-controls button,.view-controls button,.sources a,.download-link,.an
 #cluster-scores{overflow-x:auto}
 
 .legend-scale i{background:linear-gradient(90deg,hsl(197 96% 69%),hsl(231 96% 69%),hsl(265 96% 69%))}
-#future-values{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
-#future-values section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-#future-values h4{grid-column:1/-1;margin:0 0 6px;color:#4b2e83}
-#future-values section div{padding:8px;background:#f5f2ff}
-#future-values section:nth-child(2) div{background:#eaf6ff}
-#future-values strong{font-variant-numeric:tabular-nums}
-
+#future-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0 8px}
+#future-values table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#future-values th,#future-values td{text-align:right;padding:6px 10px;border-bottom:1px solid #e5e6f1}
+#future-values th:first-child{text-align:left}
+#future-values td[data-status="Proyeksi"]{color:#4b2e83;background:#f5f2ff}
+#future-values td[data-status="Teramati"]{color:#0d3e7c;background:#eaf6ff}
+.series-key .forecast-key::before{border-top-style:dashed}
+.outlook-note{max-width:75ch}
+@media(max-width:650px){#future-values{grid-template-columns:1fr;gap:12px}}
 .analysis-grid article.outlook-card{border-top:4px solid #9671f6;background:linear-gradient(155deg,#f5f2ff 0%,white 40%,#eaf6ff 100%)}
 .outlook-card #forecast-chart svg{background:transparent}
 #test-score-values{color:#4b2e83}
