@@ -114,8 +114,16 @@
       'Pada '+periods[last]+', median '+crop+' mencapai Rp'+fmt(a.observed[last])+'/kg. Volatilitas bulanan sepanjang seri sebesar '+fmt(a.volatility)+'%.',
       'Dalam uji 12 bulan, '+(a.mape<a.baselineMape?'SARIMA menghasilkan galat lebih kecil daripada baseline.':a.mape>a.baselineMape?'baseline musiman menghasilkan galat lebih kecil daripada SARIMA.':'kedua metode memiliki MAPE yang sama setelah pembulatan.')
     ]);
+    const peakMonth=a.months[peak];
+    const peakPrices=mapCatalog.WFP[crop+'|kg'][peakMonth];
+    const highest=Math.max(...Object.values(peakPrices));
+    const leaders=mapPoints.filter(point=>peakPrices[point.code]===highest);
+    const location=leaders[0].name+(leaders.length>1?' dan '+(leaders.length-1)+' provinsi lain':'');
+    const peakLink=byId('peak-map');
+    peakLink.textContent='Lihat peta '+periods[peak]+' →';
+    peakLink.onclick=()=>showWfpMonth(crop,peakMonth);
     list('recommendations',[
-      'Bandingkan pasar di provinsi berharga tinggi pada '+periods[peak]+' dan periksa jumlah pengamatannya sebelum menyelidiki distribusi.',
+      'Awali pemeriksaan di '+location+', dengan harga tertinggi Rp'+fmt(highest)+'/kg pada '+periods[peak]+'. Bandingkan catatan pasar setempat sebelum menyimpulkan penyebab selisih.',
       'Untuk perencanaan jangka pendek '+crop+', gunakan '+(a.mape<a.baselineMape?'SARIMA':'baseline musiman')+' sebagai pembanding awal, lalu evaluasi ulang saat data bulan berikutnya tersedia.'
     ]);
     byId('clusters').replaceChildren(...a.groups.map((g,i)=>{

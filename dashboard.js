@@ -65,6 +65,32 @@ function moveYear(direction) {
 function setProvinces() {
   setOptions(province, [['', 'Semua provinsi'], ...availablePoints().map(point => [point.code, point.name])]);
 }
+function showWfpMonth(crop, month) {
+  source.value = 'WFP';
+  setCommodities();
+  commodity.value = crop + '|kg';
+  setMonths();
+  chooseMonth(month);
+  setProvinces();
+  province.value = '';
+  refresh();
+}
+
+for (const [name, productsByUnit] of Object.entries(mapCatalog)) {
+  const months = new Set();
+  let count = 0;
+  for (const series of Object.values(productsByUnit)) {
+    for (const [month, values] of Object.entries(series)) {
+      months.add(month);
+      count += Object.keys(values).length;
+    }
+  }
+  const sorted = [...months].sort();
+  const item = document.createElement('li');
+  item.textContent = name + ' · ' + formatMonth(sorted[0]) + ' – ' + formatMonth(sorted.at(-1))
+    + ' · ' + number.format(count) + ' nilai harga.';
+  $('source-coverage').append(item);
+}
 function referencePrice(series, code) {
   const toIndex = value => Number(value.slice(0, 4)) * 12 + Number(value.slice(5));
   const target = toIndex(activeMonth);

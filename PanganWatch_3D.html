@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PanganWatch — Peta Harga Pangan</title>
+  <title>PanganWatch — Kesenjangan Harga Pangan</title>
   <link rel="stylesheet" href="dashboard.css">
   <script defer src="data/land.js"></script>
   <script defer src="data/points.js"></script>
@@ -24,8 +24,8 @@
   <main class="wrap">
     <div data-page="map-title">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Peta harga pangan<span>.</span></h1>
-      <p>Jelajahi perbedaan harga eceran antarprovinsi dari Januari 2020 hingga Desember 2025.</p>
+      <h1 id="page-title">Kesenjangan harga pangan<span>.</span></h1>
+      <p>Harga acuan nasional bisa menyamarkan mahalnya pangan di daerah. Di provinsi mana harga paling tinggi, dan kapan selisih antarwilayah paling lebar? Gunakan peta untuk membandingkan harga eceran pada bulan yang sama.</p>
     </section>
     <div class="workspace">
       <section class="map-card" aria-labelledby="map-title">
@@ -113,7 +113,7 @@
       <div id="findings" class="analysis-view" hidden>
         <div class="analysis-grid">
           <article><h3>Temuan utama</h3><ul id="insights"></ul></article>
-          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul></article>
+          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul><a class="download-link" id="peak-map" href="#map-title">Lihat bulan puncak di peta</a></article>
         </div>
       </div>
       <div id="patterns" class="analysis-view" hidden>
@@ -137,6 +137,7 @@
     <section class="card">
       <h2>Tentang data</h2>
       <p class="data-intro">PanganWatch membantu pembaca menemukan kesenjangan harga pangan antarprovinsi, mengenali pola musiman, dan menilai ketepatan ramalan.</p>
+      <details class="method-note"><summary>Cakupan tiap sumber pada peta</summary><p>Setiap nilai mewakili satu kombinasi bulan, provinsi, dan komoditas beserta satuannya. Jumlah berikut dihitung dari katalog harga yang tampil pada peta.</p><ul id="source-coverage"></ul></details>
       <p class="data-intro">Validasi enam komoditas menggunakan 347.002 baris WFP dan 35.322 baris Bapanas.</p>
       <details class="validation reveal"><summary>Hasil validasi WFP dan Bapanas</summary>
           <p>Seluruh periode 2021–2025 · WFP dan Bapanas</p>
