@@ -54,15 +54,12 @@ select,.year-controls button,.view-controls button,.sources a,.download-link,.an
 .chart-reading{display:block;color:#334866;font-size:13px;font-variant-numeric:tabular-nums;min-height:22px}
 @media(max-width:600px){.chart-surface{height:220px}}
 
-body{font-family:var(--pixel);font-size:22px;line-height:1.4;letter-spacing:.025em}
-body :is(p,li,small,dt,dd,th,td,button,label,select,output,a){letter-spacing:.025em}
-body :is(p,li,small,dt,th,td,button,label,select,output,a){line-height:1.4}
-body :is(p,li,small,dt,dd,th,td,label,button,select,output){font-family:var(--pixel)}
-body :is(.analysis-grid,.card,.map-guide,.intro,.analysis-head,.price-story,.method-note) p{font-size:22px;line-height:1.45;margin-block:8px 14px;max-width:74ch}
+body{font-family:var(--numeric);font-size:17px;line-height:1.65;letter-spacing:.005em}
+body :is(input,button,select,output){font-family:inherit}
 body :is(h1,h2,h3,h4,.brand,.brand>span:last-child){font-family:var(--pixel);font-weight:400;letter-spacing:.025em;line-height:1.12}
 body :is(.card,.analysis-grid,.price-story,.map-guide,.method-note) :is(h2,h3){font-size:clamp(27px,2.6vw,34px);margin-bottom:12px}
-body :is(.analysis-grid,.map-guide,.method-note,.card) :is(li,small,dt,th,td){font-size:20px}
-body :is(.site-nav a,.view-switch button,select,.filters label,.legend,.sources a,.chart-legend,.chart-reading,#ranking button,#ranking strong,#ranking-period,.download-link){font-family:var(--pixel);font-size:20px}
+body :is(.analysis-grid,.map-guide,.method-note,.card) :is(li,small,dt,th,td){font-size:16px}
+body :is(.site-nav a,.view-switch button,select,.filters label,.legend,.sources a,.chart-legend,.chart-reading,#ranking button,#ranking strong,#ranking-period,.download-link){font-family:var(--numeric);font-size:16px}
 body .page-header .brand{font-size:32px}
 body .analysis-grid{gap:clamp(16px,2.2vw,28px)}
 body :is(.method-note,.map-guide,.reveal){padding:clamp(18px,2.4vw,32px)}
@@ -115,3 +112,25 @@ body #period-label{font-size:clamp(19px,1.6vw,23px);font-weight:600}
 body .map-heading{margin-bottom:18px}
 body .chart-legend{margin-block:15px 9px}
 @media(max-width:440px){body .view-switch{gap:5px 12px}body .view-switch button{font-size:17px}}
+
+body #map-title{font:400 clamp(32px,3vw,42px)/1.16 var(--pixel);letter-spacing:.045em}
+body .view-switch{gap:12px clamp(18px,3vw,44px);margin-block:26px 32px}
+body .view-switch button{font:600 17px/1.45 var(--numeric);letter-spacing:.015em;padding:12px 6px}
+body main :is(h3,h4){font-family:var(--numeric);font-weight:650;letter-spacing:-.012em;line-height:1.28}
+body main :is(.card,.analysis-grid,.price-story,.map-guide,.method-note) h3,body #overview>.reveal>h3{font:650 clamp(22px,2vw,28px)/1.3 var(--numeric);letter-spacing:-.012em}
+body #overview>.reveal>p{font:400 17px/1.65 var(--numeric);max-width:66ch;margin:12px 0 24px}
+#vol-chart{max-width:none;display:grid;gap:17px;margin:24px 0 6px}
+#vol-chart div{margin:0;font:500 18px/1.45 var(--numeric);column-gap:24px;row-gap:8px}
+#vol-chart strong{font-size:18px}#vol-chart i{height:9px;background:#4763ac}
+body #outlook :is(h3,h4,p,span,small,strong,th,td,output){font-family:var(--numeric)}
+body #forecast-chart .chart-reading[data-kind]{border:0;border-radius:6px;padding:16px 20px}
+#forecast-chart .point-status{border:0;border-radius:0;padding:0;font-weight:600}
+#outlook .algorithm{max-width:72ch;margin:28px 0}
+#outlook .algorithm h4{margin:0 0 12px;font-size:20px}
+#outlook .algorithm ol{padding-left:1.5em;margin:0}
+#outlook .algorithm li{line-height:1.65;margin-top:8px}
+#future-values{margin-top:24px}#future-values :is(td,th){padding:10px 12px}
+body .data-notes li,body #findings li{line-height:1.7;margin-block:10px}
+@media(max-width:650px){body .view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}body .view-switch button{text-align:left}}
+
+@media(max-width:480px){#forecast-chart .chart-reading strong{flex-basis:100%;margin-left:0}}

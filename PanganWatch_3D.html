@@ -110,7 +110,7 @@
           <div class="plot"><h3>Tren harga bulanan</h3><div id="trend-chart"></div></div>
         </article>
         <section class="reveal"><h3>Fluktuasi enam komoditas</h3>
-          <p>Volatilitas komoditas terpilih sebesar <strong id="crop-vol"></strong>. Angka dihitung dari perubahan log harga bulanan selama periode tiap seri.</p><div id="vol-chart"></div>
+          <p>Volatilitas komoditas terpilih sebesar <strong id="crop-vol"></strong>. Semakin besar persentasenya, semakin bergejolak harga bulanannya.</p><div id="vol-chart"></div><p class="vol-method">Perhitungan memakai simpangan baku sampel dari perubahan log harga antarbulan, dikalikan 100. Periode mengikuti ketersediaan data tiap komoditas.</p>
         </section>
       </div>
       <div id="findings" class="analysis-view" hidden>
@@ -130,7 +130,7 @@
       </div>
       <div id="outlook" class="analysis-view" hidden>
         <div class="analysis-grid">
-          <article class="wide outlook-card"><h3 id="forecast-title">Ramalan harga bulanan</h3><p id="forecast-context"></p><div id="forecast-chart"></div><p class="outlook-note">SARIMA menghitung proyeksi dari perubahan harga bulanan dan hubungan perubahan itu dengan periode 12 bulan sebelumnya. Ketidakpastian meningkat semakin jauh dari pengamatan terakhir.</p><div id="future-values"></div><small>Angka dalam Rp/kg. Tanda — berarti data belum tersedia.</small></article>
+          <article class="wide outlook-card"><h3 id="forecast-title">Ramalan harga bulanan</h3><p id="forecast-context"></p><div id="forecast-chart"></div><section class="algorithm"><h4>Cara menghitung ramalan</h4><ol><li><strong>Ringkas harga pasar.</strong> Hitung median harga eceran di setiap provinsi, lalu median antarprovinsi untuk setiap bulan.</li><li><strong>Pelajari perubahan bulanan.</strong> SARIMA memakai selisih log harga dan memperkirakan hubungan perubahan itu dengan perubahan 12 bulan sebelumnya.</li><li><strong>Proyeksikan bulan berikutnya.</strong> Model meneruskan perubahan yang diperkirakan dari data terakhir, lalu mengembalikan hasilnya ke rupiah per kilogram. Semakin panjang jangka ramalan, semakin tidak pasti hasilnya.</li></ol></section><div id="future-values"></div><small>Angka dalam Rp/kg. Tanda — berarti data belum tersedia.</small></article>
           <section class="reveal wide"><h3>Evaluasi historis model</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><strong id="test-score-values"></strong><p id="forecast-score"></p></section>
         </div>
       </div>
