@@ -1,4 +1,5 @@
 (() => {
+  Chart.defaults.font.family='Helvetica, Arial, sans-serif';
   const catalog = historicalAnalysis;
   const select = document.getElementById('analysis-crop');
   const byId = id => document.getElementById(id);
@@ -42,7 +43,21 @@
     if(seasonal){key('Di atas tren',blue);key('Di bawah tren',purple);}
     else series.forEach((s,i)=>key(percent?'Koefisien variasi':s.name,ink(s,i),s.forecast||i>0));
     const price=v=>percent?fmt(v)+'%':'Rp'+fmt(Math.round(v))+'/kg';
+    function realPoint(s,i){
+      return Number.isFinite(s.values[i]) && i!==s.joinIndex;
+    }
     function read(i){
+      if(id==='forecast-chart'){
+        const point=series.find(s=>realPoint(s,i));
+        reading.dataset.kind=point ? (point.forecast?'forecast':'observed') : 'missing';
+        const month=document.createElement('span'), status=document.createElement('span'), amount=document.createElement('strong');
+        month.textContent=periods[i];
+        status.className='point-status';
+        status.textContent=point ? (point.forecast?'Proyeksi SARIMA':'Harga teramati') : 'Belum ada pengamatan';
+        amount.textContent=point ? price(point.values[i]) : '—';
+        reading.replaceChildren(month,' ',status,' ',amount);
+        return;
+      }
       reading.textContent=periods[i]+' · '+series.flatMap(s=>Number.isFinite(s.values[i])?[((series.length>1||s.forecast)?s.name+' ':'')+price(s.values[i])]:[]).join('  /  ');
       if(series.every(s=>!Number.isFinite(s.values[i]))) reading.textContent=periods[i]+' · Data belum tersedia';
     }
@@ -66,7 +81,7 @@
       responsive:true,maintainAspectRatio:false,animation:false,locale:'id-ID',
       interaction:{mode:'index',intersect:false},
       layout:{padding:{top:8,right:8}},
-      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0a1f44',padding:12,cornerRadius:9,
+      plugins:{legend:{display:false},tooltip:{filter:item=>realPoint(series[item.datasetIndex],item.dataIndex),backgroundColor:'#0a1f44',padding:12,cornerRadius:9,
         callbacks:{label:item=>item.dataset.label+' · '+price(item.parsed.y)}}},
       scales:{
         x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,maxTicksLimit:seasonal?6:5,color:'#455873'}},
@@ -107,7 +122,7 @@
     if(first>=0){
       const line=projected.slice();
       if(first>0) line[first-1]=observed[first-1];
-      series.push({name:'Proyeksi SARIMA',values:line,forecast:true});
+      series.push({name:'Proyeksi SARIMA',values:line,forecast:true,joinIndex:first>0?first-1:-1});
     }
     if(series.length) chart('forecast-chart',months.map(idMonth),series);
     else byId('forecast-chart').textContent='Belum ada data pada periode ini.';

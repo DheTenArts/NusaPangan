@@ -1,5 +1,7 @@
+@font-face{font-family:"Angka UI";src:local("Helvetica"),local("Arial"),local("Liberation Sans");unicode-range:U+0030-0039; font-weight:100 900}
+:root{--numeric:Helvetica,Arial,"Liberation Sans",sans-serif}
 @font-face{font-family:"Jersey 10";src:url("assets/Jersey10.ttf") format("truetype");font-weight:400;font-display:swap}
-:root{--ink:#0a1f44;--accent:#4b2e83;--muted:#475672;--border:#d8dfee;--paper:#f5f2ff;--pixel:"Jersey 10",system-ui,sans-serif}
+:root{--ink:#0a1f44;--accent:#4b2e83;--muted:#475672;--border:#d8dfee;--paper:#f5f2ff;--pixel:"Angka UI","Jersey 10",system-ui,sans-serif}
 body{min-height:100vh;color:var(--ink);background:linear-gradient(135deg,#eaf6ff 0%,#f5f2ff 62%,#edf3ff 100%);font-family:Inter,system-ui,sans-serif}
 .page-header{width:100%;padding:10px clamp(12px,4vw,66px);height:auto;min-height:62px;background:linear-gradient(105deg,#0a1f44,#0d3e7c 58%,#4b2e83);border:0}
 .brand,.brand>span:last-child{font:650 clamp(21px,2vw,29px)/1 var(--pixel);letter-spacing:-.035em;color:#fff}
@@ -81,3 +83,35 @@ body :is(.analysis-head label,.filters label,.year-controls button,.view-control
 body .tooltip b{font-size:26px}
 body .intro h1,body .analysis-head h2,body #tentang-data h2{letter-spacing:.035em}
 #clusters p span:not(:last-child)::after{content:" ·";color:#75639b}
+
+@font-face{font-family:"Pixelify Sans";src:url("assets/pixelify.ttf") format("truetype");font-weight:400 700;font-display:swap}
+#period-label,#detail-price,#last-price,.chart-reading strong,body #last-period,body #price-change{font-family:var(--numeric);letter-spacing:.025em;font-weight:500}
+.filters .period-heading{flex-wrap:wrap;gap:6px 14px}.filters .year-controls{gap:8px}
+#period-label{font-size:clamp(18px,1.5vw,22px);line-height:1.4;white-space:nowrap}
+.year-controls button{width:34px;height:34px;flex:none}
+#month{margin-block:8px 4px}
+.map-heading{gap:16px;flex-wrap:wrap}
+#map-title{font-size:26px;line-height:1.2}
+.map-heading label[for=source]{font-size:20px;gap:10px}
+#detail-price{font-size:clamp(23px,2vw,30px);line-height:1.35;margin-block:14px}
+#last-price{font-size:clamp(32px,3.4vw,50px);line-height:1.25;margin-block:18px}
+#last-price small{padding-left:8px}
+body .price-reading :is(#last-period,#price-change){font-size:18px;line-height:1.55;margin-block:12px}
+#forecast-chart .chart-reading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;margin:12px 0 18px;border-left:4px solid #1579e6;background:#eaf6ff;border-radius:8px;color:#0a315d}
+#forecast-chart .chart-reading[data-kind=forecast]{border-left:4px dashed #6c44d9;background:#f3eeff;color:#402478}
+#forecast-chart .chart-reading[data-kind=missing]{background:#f2f3f6;border-color:#717986;color:#374050}
+.chart-reading .point-status{padding:2px 10px;border:1px solid currentColor;border-radius:6px}
+#forecast-chart .chart-reading strong{margin-left:auto;font-size:20px}
+@media(max-width:650px){.filters .year-controls{gap:10px}.period-heading{justify-content:space-between}#forecast-chart .chart-reading{gap:8px 12px}}
+
+body .site-nav a,body .view-switch button,body .map-heading h2{font-family:"Angka UI","Pixelify Sans",sans-serif;font-weight:600}
+body #period-label,body #detail-price,body #last-price,body #future-values td,body #future-values thead th,body #heatmap :is(td,th),body #cluster-scores td,body #ranking strong,body .tooltip b,body .chart-reading,body .chart-reading strong,body .validation dd,body #scale-min,body #scale-max{font-family:var(--numeric);font-variant-numeric:tabular-nums;letter-spacing:normal}
+body #heatmap :is(td,th),body #future-values :is(td,th),body #cluster-scores td,body #ranking strong{font-size:16px}
+body .chart-reading{font-size:16px;line-height:1.5}
+body #last-price{letter-spacing:-.025em}
+body .filters .period-heading{align-items:center;row-gap:7px}
+body .year-controls{column-gap:10px}
+body #period-label{font-size:clamp(19px,1.6vw,23px);font-weight:600}
+body .map-heading{margin-bottom:18px}
+body .chart-legend{margin-block:15px 9px}
+@media(max-width:440px){body .view-switch{gap:5px 12px}body .view-switch button{font-size:17px}}
