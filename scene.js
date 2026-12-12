@@ -1,3 +1,11 @@
+// Equal-width price bands within the active commodity, source and month.
+const priceBands = ['#65e8ec','#409ef7','#ab88ff','#ffcc60','#ff784f'];
+function priceTint(value, low, high) {
+  if (!Number.isFinite(value)) return '#929aa9';
+  if (low === high) return priceBands[2];
+  return priceBands[Math.min(4, Math.floor(5*(value-low)/(high-low)))];
+}
+
 function createPriceMap(canvas, onSelect, formatPrice) {
   const ctx = canvas.getContext('2d');
   const tooltip = document.getElementById('tooltip');
@@ -71,15 +79,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         cap.push([x+radius*.88*dx,top,z+radius*.88*dz]);
       }
       const faces=[];
-      const targetHue = entry.value==null ? (from?.hue ?? 205) : 197+68*(lo===hi ? .5 : (entry.value-lo)/(hi-lo));
-      const hue = mix(from?.hue ?? targetHue,targetHue);
-      const targetSat = entry.value==null ? 0 : .96;
-      const saturation = mix(from?.saturation ?? targetSat,targetSat);
+      const color=priceTint(entry.value,lo,hi);
+      const rgbBase=[1,3,5].map((start,index)=>{
+        const channel=parseInt(color.slice(start,start+2),16)/255;
+        return mix(from?.rgbBase[index] ?? channel,channel);
+      });
       function face(points,light){
-        const rgb=[0,8,4].map(offset=>{
-          const k=(offset+hue/30)%12;
-          return light-saturation*Math.min(light,1-light)*Math.max(-1,Math.min(k-3,9-k,1));
-        });
+        const rgb=rgbBase.map(channel=>Math.min(1,channel*light));
         faces.push({points,color:'rgb('+rgb.map(v=>Math.round(v*255)).join(',')+')'});
         for(let i=1;i<points.length-1;i++){
           for(const p of [points[0],points[i],points[i+1]]) mesh.push(...p,...rgb);
@@ -88,12 +94,12 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       profile.forEach(([a,b],i)=>{
         const j=(i+1)%profile.length;
         const dx=profile[j][0]-a,dz=profile[j][1]-b;
-        const light=.69+.085*(.5*dx-.86*dz)/Math.hypot(dx,dz);
+        const light=.93+.09*(.5*dx-.86*dz)/Math.hypot(dx,dz);
         face([body[i],body[j],shoulder[j],shoulder[i]],light);
         face([shoulder[i],shoulder[j],cap[j],cap[i]],light+.12);
       });
-      face(cap,.92);
-      return {entry,x,z,ground,top,faces,height,hue,saturation};
+      face(cap,1.14);
+      return {entry,x,z,ground,top,faces,height,rgbBase};
     });
     pillarBuffer=new Float32Array(mesh);
   }

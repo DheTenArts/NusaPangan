@@ -70,10 +70,10 @@
         <div class="legend" aria-label="Skala harga">
             <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
             <span class="legend-title" id="map-scale-label">Harga di peta</span>
-            <span class="legend-scale"><span id="scale-min">—</span><i></i><span id="scale-max">—</span></span>
+            <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
             
           </div>
-        <section class="map-guide"><h3>Panduan membaca dan menggerakkan peta</h3><p id="map-help">Peta menampilkan seluruh provinsi dalam cakupan sumber. Nomor 1–5 menandai provinsi pada grafik harga tertinggi. Relief pulau menunjukkan elevasi dengan skala vertikal diperbesar. Tinggi pilar dari permukaan tanah menunjukkan harga. PIHPS memakai satu hari pengamatan per bulan. Seret dengan mouse atau satu jari untuk menggeser peta. Tahan Shift sambil menyeret untuk memutar. Gunakan roda mouse untuk zoom. Pilih pilar untuk melihat harga. Tombol panah juga bisa memutar peta.</p></section>
+        <section class="map-guide"><h3>Cara membaca peta</h3><div id="map-help"><p>Tinggi pilar menunjukkan harga dari permukaan tanah. Warna membagi rentang harga bulan ini menjadi lima tingkat. Nomor 1–5 menandai harga tertinggi.</p><p>Pilih pilar untuk melihat harga. Seret untuk menggeser, gunakan roda untuk memperbesar, atau putar dengan Shift + seret dan tombol panah.</p><small>Relief pulau diperbesar secara vertikal. PIHPS memakai satu hari pengamatan per bulan.</small></div></section>
       </section>
       <aside>
         <section class="detail card" aria-labelledby="detail-title">
@@ -123,9 +123,9 @@
         <div class="analysis-grid">
           <article><h3>Kesenjangan antarprovinsi</h3><p><strong id="peak-cv"></strong> tertinggi · <span id="peak-period"></span></p><p>CV lebih tinggi berarti harga antarprovinsi lebih beragam.</p><div id="cv-chart"></div></article>
           <article><h3>Pola musiman</h3><p>Selisih musiman terhadap tren, dalam Rp/kg. Nilai positif berarti di atas tren.</p><div id="season-chart"></div></article>
-          <section class="reveal wide"><h3>Kesenjangan per bulan</h3><p>Warna lebih gelap menunjukkan CV lebih tinggi (%). Tanda — berarti belum ada pengamatan.</p><div id="heatmap" tabindex="0" aria-label="Tabel CV bulanan, dapat digeser"></div></section>
+          <section class="reveal wide"><h3>Kesenjangan per bulan</h3><p><span id="heat-range"></span> Tanda — berarti belum ada pengamatan.</p><div id="heatmap" tabindex="0" aria-label="Tabel CV bulanan, dapat digeser"></div></section>
           <section class="reveal"><h3>Kelompok provinsi</h3><p>Provinsi dikelompokkan berdasarkan rasio harga terhadap median.</p><div id="clusters"></div></section>
-          <section class="reveal"><h3>Metode pengelompokan</h3><p>K-Means memakai rata-rata dan simpangan baku rasio harga yang distandardisasi. Cakupannya minimal 12 bulan per provinsi. Skor silhouette tertinggi menentukan jumlah kelompok. Perubahan inersia menunjukkan pola elbow.</p><div id="cluster-scores"></div></section>
+          <section class="reveal"><h3>Metode pengelompokan</h3><p>K-Means membandingkan tingkat harga dan variasinya terhadap median. Tiap provinsi perlu minimal 12 bulan pengamatan.</p><p>Kedua ukuran distandardisasi. Skor silhouette tertinggi menentukan jumlah kelompok. Kolom inersia menunjukkan seberapa rapat anggotanya.</p><div id="cluster-scores"></div></section>
         </div>
       </div>
       <div id="outlook" class="analysis-view" hidden>

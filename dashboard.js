@@ -106,7 +106,7 @@ setMonths();
 setProvinces();
 const drawMap = createPriceMap($('map'), selectProvince, formatPrice);
 
-function showRanking(leaders, unit) {
+function showRanking(leaders, unit, low, high) {
   const rows = leaders.map(({ point, value }, index) => {
     const row = document.createElement('li');
     const button = document.createElement('button');
@@ -119,6 +119,7 @@ function showRanking(leaders, unit) {
     track.className = 'bar-track';
     track.setAttribute('aria-hidden', 'true');
     bar.style.width = `${100 * value / leaders[0].value}%`;
+    bar.style.background=priceTint(value,low,high);
     track.append(bar);
     button.type = 'button';
     button.setAttribute('aria-pressed', String(point.code === province.value));
@@ -144,6 +145,14 @@ function refresh(periodChanged = false) {
   $('ranking-period').textContent = `${crop} · ${formatMonth(activeMonth)} · ${source.value}`;
   $('scale-min').textContent = values.length ? amount(Math.min(...values)) : '—';
   $('scale-max').textContent = values.length ? amount(Math.max(...values)) : '—';
+  const scale=$('price-bands');
+  const low=Math.min(...values), high=Math.max(...values);
+  const equal=values.length>0 && low===high;
+  $('price-low-label').textContent=equal?'Semua provinsi': 'Rendah';
+  $('price-high-label').hidden=equal;
+  $('scale-max').hidden=equal;
+  scale.style.background=equal ? priceTint(low,low,high) : 'linear-gradient(90deg,'+priceBands.map((c,i)=>c+' '+i*20+'% '+(i+1)*20+'%').join(',')+')';
+  scale.hidden=!values.length;
   $('map-scale-label').textContent = `${source.value} · Rp/${unit}`;
   $('detail-caption').textContent = `${crop} · ${formatMonth(activeMonth)}`;
   const selected = entries.find(entry => entry.point.code === province.value);
@@ -169,7 +178,7 @@ function refresh(periodChanged = false) {
     $('detail-price').classList.remove('empty');
     $('detail-note').textContent = 'Pilih provinsi atau klik pilar untuk melihat detail harga.';
   }
-  showRanking(leaders, unit);
+  showRanking(leaders, unit, Math.min(...values), Math.max(...values));
   leaders.forEach((entry, index) => { entry.rank = index + 1; });
   drawMap(entries, province.value, periodChanged === true);
 }

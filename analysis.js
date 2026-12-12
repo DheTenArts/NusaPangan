@@ -155,7 +155,9 @@
     chart('cv-chart',periods,[{name:'Simpangan baku ÷ rata-rata × 100',values:a.cv}]);
     const heat=byId('heatmap');
     const years=[...new Set(a.months.map(m=>m.slice(0,4)))];
-    const maximum=Math.max(...a.cv);
+    const maximum=Math.max(...a.cv), minimum=Math.min(...a.cv);
+    const tones=['#eaf6ff','#b9deff','#a69bea','#7153bd','#402478'];
+    byId('heat-range').textContent='Terendah '+fmt(minimum)+'% ('+periods[a.cv.indexOf(minimum)]+') · Tertinggi '+fmt(maximum)+'% ('+periods[peak]+'). Semakin gelap, semakin besar kesenjangan.';
     const matrix=document.createElement('table');
     matrix.setAttribute('aria-label','Koefisien variasi harga per tahun dan bulan, dalam persen');
     const header=matrix.createTHead().insertRow();
@@ -170,9 +172,9 @@
         const i=a.months.indexOf(year+'-'+String(m).padStart(2,'0')),td=tr.insertCell();
         td.textContent=i<0?'—':fmt(a.cv[i]);
         if(i<0) continue;
-        const intensity=a.cv[i]/maximum;
-        td.style.backgroundColor='hsl('+(210+44*intensity)+' 62% '+(96-62*intensity)+'%)';
-        td.style.color=intensity>.68?'white':'#0A1F44';
+        const level=maximum===minimum?2:Math.min(4,Math.floor(5*(a.cv[i]-minimum)/(maximum-minimum)));
+        td.style.backgroundColor=tones[level];
+        td.style.color=level>=3?'white':'#0a1f44';
         td.title=periods[i]+' · CV '+fmt(a.cv[i])+'% · rasio maks/min '+fmt(a.ratio[i])+'×';
       }
     });
@@ -203,7 +205,8 @@
     byId('clusters').replaceChildren(...a.groups.map((g,i)=>{
       const box=document.createElement('section'), title=document.createElement('h4'), names=document.createElement('p');
       title.textContent='Kelompok '+(i+1)+' · '+g.provinces.length+' provinsi · '+fmt(g.relative)+'× median';
-      names.textContent=g.provinces.map(name=>name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Dki ','DKI ')).join(', ');
+      const provinces=g.provinces.map(name=>name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Dki ','DKI '));
+      for(const name of provinces){const member=document.createElement('span');member.textContent=name;names.append(member);}
       box.append(title,names);
       return box;
     }));
