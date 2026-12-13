@@ -248,6 +248,12 @@
   select.addEventListener('change',render);
   window.matchMedia('(max-width:600px)').addEventListener('change',render);
   const desktop = matchMedia('(min-width:1024px)');
+  const main = document.querySelector("main");
+  const header = document.querySelector(".page-header");
+  function syncHeader(){
+    header.classList.toggle("is-scrolled", !desktop.matches && main.scrollTop > 0);
+  }
+  main.addEventListener("scroll",syncHeader,{passive:true});
   const links = [...document.querySelectorAll('.rail a')];
   const analysisPanel = document.querySelector('.analysis-panel');
   const dataPanel = byId('tentang-data');
@@ -297,9 +303,10 @@
       section.hidden = mobile && active && section !== document.querySelector(active.hash);
     }
     if(mobile){
-      document.querySelector('main').scrollTop = 0;
+      main.scrollTop = 0;
       active?.scrollIntoView({block:'nearest',inline:'center'});
     }
+    syncHeader();
     if(panel && desktop.matches){
       requestAnimationFrame(()=>{
         if(key === 'overview' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
