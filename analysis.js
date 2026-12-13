@@ -248,14 +248,12 @@
   select.addEventListener('change',render);
   window.matchMedia('(max-width:600px)').addEventListener('change',render);
   const desktop = matchMedia('(min-width:1024px)');
-  function navigate(){
-    const key = location.hash.slice(1) || 'map-title';
-    const target = document.getElementById(key);
-    const panel = target?.closest('.analysis-panel,#tentang-data');
-    for(const section of document.querySelectorAll('.analysis-panel,#tentang-data')){
-      section.hidden = desktop.matches && section !== panel;
-    }
-    document.querySelectorAll('.rail a').forEach(link=>{
+  const links = [...document.querySelectorAll('.rail a')];
+  const analysisPanel = document.querySelector('.analysis-panel');
+  const dataPanel = byId('tentang-data');
+  const sections = links.map(link => document.querySelector(link.hash));
+  function markActive(key){
+    links.forEach(link=>{
       const active = link.hash === '#'+key || (key === 'analysis-title' && link.hash === '#overview') || (key === 'tentang-data' && link.hash === '#cakupan');
       if(active){
         link.setAttribute('aria-current','location');
@@ -265,6 +263,32 @@
         link.removeAttribute('aria-current');
       }
     });
+  }
+  function syncScrolledSection(){
+    const panel = desktop.matches && [analysisPanel,dataPanel].find(item=>!item.hidden);
+    if(desktop.matches && !panel) return;
+    const candidates = panel ? sections.filter(section=>panel.contains(section)) : sections;
+    const boundary = panel ? panel.getBoundingClientRect().top + 32 : 42;
+    const scroller = panel || document.scrollingElement;
+    const atEnd = scroller.scrollTop > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+    const current = atEnd ? candidates.at(-1) : candidates.filter(section=>section.getBoundingClientRect().top <= boundary).at(-1) || candidates[0];
+    markActive(current.id);
+    if(location.hash !== '#'+current.id) history.replaceState(history.state,'','#'+current.id);
+  }
+  let scrollFrame = 0;
+  function onScroll(){
+    if(scrollFrame) return;
+    scrollFrame = requestAnimationFrame(()=>{ scrollFrame=0; syncScrolledSection(); });
+  }
+  for(const container of [analysisPanel,dataPanel,window]) container.addEventListener('scroll',onScroll,{passive:true});
+  function navigate(){
+    const key = location.hash.slice(1) || 'map-title';
+    const target = document.getElementById(key);
+    const panel = target?.closest('.analysis-panel,#tentang-data');
+    for(const section of document.querySelectorAll('.analysis-panel,#tentang-data')){
+      section.hidden = desktop.matches && section !== panel;
+    }
+    markActive(key);
     if(panel && desktop.matches){
       requestAnimationFrame(()=>{
         if(key === 'overview' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
