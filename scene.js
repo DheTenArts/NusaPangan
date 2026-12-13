@@ -224,9 +224,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     const sea = ctx.createRadialGradient(width * .48, height * .46, 5, width * .48, height * .46, width * .63);
-    sea.addColorStop(0, '#544a3e');
-    sea.addColorStop(.58, '#3a332d');
-    sea.addColorStop(1, '#241f1c');
+    sea.addColorStop(0, '#455853');
+    sea.addColorStop(.58, '#334640');
+    sea.addColorStop(1, '#253932');
     ctx.fillStyle = sea;
     ctx.fillRect(0, 0, width, height);
 
