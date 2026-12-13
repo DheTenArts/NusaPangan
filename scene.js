@@ -14,6 +14,11 @@ function createPriceMap(canvas, onSelect, formatPrice) {
   const terrain = LAND.filter(ring => ring.length >= 3).map(ring =>
     ring.map(([lon, lat]) => [lon - 117.6, 0, (-lat - 2.3) * 1.13])
   );
+  // Limit path complexity during drags, especially on devices without WebGL.
+  const previewTerrain = terrain.map(ring => {
+    const step = Math.ceil(ring.length / 100);
+    return step === 1 ? ring : ring.filter((_, index) => index % step === 0);
+  });
   // Perspective extrema of the land plane lie on its convex hull.
   const sorted = terrain.flat().sort((a, b) => a[0] - b[0] || a[2] - b[2]);
   function halfHull(points) {
@@ -51,7 +56,17 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     return ground;
   }
   const hills = relief.filter(({points}) => points.some(p => p[1]>.44));
-  let dragFrame;
+  const pointers = new Map();
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  let manualView = false;
+  let pendingDraw = 0;
+  function scheduleDraw() {
+    if (pendingDraw) return;
+    pendingDraw = requestAnimationFrame(() => {
+      pendingDraw = 0;
+      draw();
+    });
+  }
   let columns = [];
   let pillarBuffer = new Float32Array();
   let transition;
@@ -132,9 +147,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       tooltip.hidden = true;
       draw();
     }
-    if (visible && !document.hidden) {
+    if (visible && !document.hidden && !manualView && !gesture && !reducedMotion.matches) {
       timer = setTimeout(() => {
-        if (gesture) return;
+        if (gesture || manualView) return;
         hovered = undefined;
         tooltip.hidden = true;
         touring = true;
@@ -145,37 +160,37 @@ function createPriceMap(canvas, onSelect, formatPrice) {
   }
   function rotate(now) {
     const elapsed = now - lastFrame;
-    if (elapsed >= (renderTerrain ? 15 : 40)) {
+    if (elapsed >= (renderTerrain ? 32 : 65)) {
       // Sweep across the archipelago while keeping its long axis in view.
       const target = home.yaw + .39 * Math.sin((now - tourStart) / 7800);
       const delta = target - camera.yaw;
       camera.yaw += Math.atan2(Math.sin(delta), Math.cos(delta)) *
         (1 - Math.exp(-Math.min(elapsed, 150) / 950));
-      const settle = Math.exp(-Math.min(elapsed, 150) / 1100);
-      camera.panX *= settle;
-      camera.panY *= settle;
       lastFrame = now;
       activeRank = leaderCount ? 1 + Math.floor((now - tourStart) / 4000) % leaderCount : undefined;
       draw();
     }
     frame = requestAnimationFrame(rotate);
   }
-  for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'keydown', 'click']) {
-    canvas.parentElement.addEventListener(type, idle, true);
-  }
+  reducedMotion.addEventListener('change', idle);
   new IntersectionObserver(([entry]) => {
     if (visible === entry.isIntersecting) return;
     visible = entry.isIntersecting;
     idle();
+    if (visible) scheduleDraw();
   }).observe(canvas);
-  document.addEventListener('visibilitychange', idle);
+  document.addEventListener('visibilitychange', () => {
+    idle();
+    if (!document.hidden) scheduleDraw();
+  });
 
   function draw() {
-    if (!width || !height) return;
+    if (!width || !height || !visible || document.hidden) return;
     if (transition) {
       const t = Math.min(1, (performance.now()-transition.start)/300);
       buildPillars(entries, t*t*(3-2*t));
       if (t===1) transition=undefined;
+      else if (!touring) scheduleDraw();
     }
     const cosYaw = Math.cos(camera.yaw);
     const sinYaw = Math.sin(camera.yaw);
@@ -275,13 +290,23 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     // Concentric shoreline strokes evoke the engraved coasts of printed atlases.
+    const moving = gesture?.moved;
+    const rings = moving ? previewTerrain : terrain;
     const coast = new Path2D();
-    for (const ring of terrain) {
-      coast.addPath(path(ring.map(([x,,z])=>project([x,-.56,z]))));
+    for (const ring of rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const [x,,z] = ring[i];
+        const point = project([x, -.56, z]);
+        if (i === 0) coast.moveTo(point.x, point.y);
+        else coast.lineTo(point.x, point.y);
+      }
+      coast.closePath();
     }
     ctx.save();
     ctx.lineJoin='round';
-    for(const [width,ink] of [[12,'#416b6618'],[9,'#b7d4c8'],[6,'#416b6633'],[3,'#bdd9cc']]){
+    const strokes = moving ? [[4,'#bdd9cc']] :
+      [[12,'#416b6618'],[9,'#b7d4c8'],[6,'#416b6633'],[3,'#bdd9cc']];
+    for (const [width, ink] of strokes) {
       ctx.lineWidth=width; ctx.strokeStyle=ink; ctx.stroke(coast);
     }
     ctx.restore();
@@ -294,7 +319,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       const rim = new Path2D();
       const facesInSun = new Path2D();
       const landTops = [];
-      for (const ring of terrain) {
+      for (const ring of rings) {
         const tops = ring.map(([x, , z]) => project([x, surface, z]));
         const bottoms = ring.map(([x, , z]) => project([x, shore, z]));
         const winding = tops.reduce((area, point, i) => {
@@ -330,7 +355,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         ctx.stroke(shape);
       }
 
-          const slopes = hills.map(({points,css}) => {
+      const slopes = moving ? [] : hills.map(({points,css}) => {
         const projected = points.map(project);
         return {projected,css,depth:projected.reduce((sum,p)=>sum+p.depth,0)};
       });
@@ -421,7 +446,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     hitAreas = labelHits.concat(polygons.reverse());
   }
 
-  function showTooltip(entry, x, y) {
+  function setTooltipContent(entry) {
     if (shownEntry !== entry) {
       const title = document.createElement('strong');
       const price = document.createElement('b');
@@ -433,14 +458,16 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       shownEntry = entry;
     }
     tooltip.hidden = false;
+  }
+  function showTooltip(entry, x, y) {
+    setTooltipContent(entry);
     tooltip.style.left = `${canvas.offsetLeft + Math.max(8, Math.min(x + 12, width - tooltip.offsetWidth - 8))}px`;
     tooltip.style.top = `${Math.max(8, y - tooltip.offsetHeight - 10)}px`;
   }
   function showTourBubble(entry, x, y) {
-    showTooltip(entry, x, y);
+    setTooltipContent(entry);
     const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
     const gap = 28;
-    const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
     const roomRight = width - x > w + gap + 8;
     const roomLeft = x > w + gap + 8;
     let left, top, baseX, baseY, tipX = x, tipY = y;
@@ -487,12 +514,24 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     const face = hitAreas.find(item => ctx.isPointInPath(item.shape, x * ratio, y * ratio));
     return { x, y, entry: face?.entry };
   }
+  function panTo(x, y) {
+    camera.panX = clamp(x, -width * .4, width * .4);
+    camera.panY = clamp(y, -height * .4, height * .4);
+  }
+  function zoomBy(factor) {
+    const previous = camera.zoom;
+    camera.zoom = clamp(previous * factor, .75, 2.6);
+    return camera.zoom / previous;
+  }
   function adjustZoom(factor) {
-    camera.zoom = Math.max(.75, Math.min(2.6, camera.zoom * factor));
+    manualView = true;
+    idle();
+    zoomBy(factor);
     hideTooltip();
-    draw();
+    scheduleDraw();
   }
   function reset() {
+    manualView = false;
     idle();
     Object.assign(camera, home);
     hideTooltip();
@@ -502,72 +541,100 @@ function createPriceMap(canvas, onSelect, formatPrice) {
   new ResizeObserver(() => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (!width || !height) return;
+    panTo(camera.panX, camera.panY);
+    // Cap the backing store on large, high-density displays.
+    ratio = Math.min(window.devicePixelRatio || 1, renderTerrain ? 2 : 1.5, Math.sqrt(1800000 / (width * height)));
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     draw();
   }).observe(canvas);
 
+  function pointerPosition(event) {
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  function pinch(a, b) {
+    const bounds = canvas.getBoundingClientRect();
+    return {
+      x: (a.x + b.x) / 2 - bounds.left - width / 2,
+      y: (a.y + b.y) / 2 - bounds.top - height / 2,
+      distance: Math.max(8, Math.hypot(a.x - b.x, a.y - b.y))
+    };
+  }
+
   canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, orbit: event.shiftKey, moved: false };
+    if (event.button !== 0 || pointers.size >= 2) return;
+    idle();
     canvas.setPointerCapture(event.pointerId);
-    hideTooltip();
-  });
-  canvas.addEventListener('pointermove', event => {
-    if (!event.isPrimary) return;
-    if (gesture) {
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      gesture.moved ||= Math.hypot(dx, dy) > (event.pointerType === 'touch' ? 5 : 2);
-      if (gesture.moved) {
-        if (!gesture.orbit) {
-          camera.panX = Math.max(-width*.4, Math.min(width*.4, camera.panX + dx));
-          camera.panY = Math.max(-height*.4, Math.min(height*.4, camera.panY + dy));
-        } else {
-          camera.yaw = camera.yaw + dx * Math.PI / Math.max(width*.75, 300);
-          camera.tilt = Math.max(.38, Math.min(1.17, camera.tilt + dy * .003));
-        }
-        gesture.x = event.clientX;
-        gesture.y = event.clientY;
-        if (!dragFrame) dragFrame = requestAnimationFrame(() => { dragFrame = 0; draw(); });
-      }
-      return;
-    }
-    const { x, y, entry } = hit(event);
-    if (!entry) {
+    pointers.set(event.pointerId, pointerPosition(event));
+    if (pointers.size === 1) {
+      gesture = { orbit: event.pointerType !== 'mouse' || event.shiftKey, moved: false };
       hideTooltip();
+    } else {
+      gesture.moved = true;
+      gesture.pinch = pinch(...pointers.values());
+    }
+  });
+
+  canvas.addEventListener('pointermove', event => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) {
+      if (!gesture && event.pointerType === 'mouse') hover(event);
       return;
     }
+
+    const dx = event.clientX - previous.x;
+    const dy = event.clientY - previous.y;
+    if (!gesture.moved && Math.hypot(dx, dy) < (event.pointerType === 'touch' ? 5 : 2)) return;
+    gesture.moved = true;
+    manualView = true;
+    pointers.set(event.pointerId, pointerPosition(event));
+
+    if (pointers.size === 2) {
+      // Keep the same map point under the moving midpoint of both fingers.
+      const start = gesture.pinch;
+      const end = pinch(...pointers.values());
+      const scale = zoomBy(end.distance / start.distance);
+      panTo(end.x + (camera.panX - start.x) * scale, end.y + (camera.panY - start.y) * scale);
+      gesture.pinch = end;
+    } else if (gesture.orbit) {
+      camera.yaw += dx * Math.PI / Math.max(width * .75, 300);
+      camera.tilt = clamp(camera.tilt + dy / Math.max(220, height * .7), .38, 1.17);
+    } else {
+      panTo(camera.panX + dx, camera.panY + dy);
+    }
+    scheduleDraw();
+  });
+
+  function hover(event) {
+    idle();
+    const { x, y, entry } = hit(event);
+    if (!entry) return hideTooltip();
     if (hovered !== entry.point.code) {
       hovered = entry.point.code;
-      draw();
+      scheduleDraw();
     }
     showTooltip(entry, x, y);
-  });
-  canvas.addEventListener('pointerup', event => {
-    if (gesture?.id !== event.pointerId) return;
+  }
+
+  function endPointer(event) {
+    if (!pointers.delete(event.pointerId) || pointers.size) return;
     const { moved } = gesture;
     gesture = undefined;
-    if (moved) {
-      cancelAnimationFrame(dragFrame);
-      dragFrame = 0;
-      draw();
-    } else {
-      const { entry, x, y } = hit(event);
-      if (entry) {
-        onSelect(entry.point.code);
-        showTooltip(entry, x, y);
-      }
-    }
-  });
-  canvas.addEventListener('lostpointercapture', event => {
-    if (gesture?.id !== event.pointerId) return;
-    gesture = undefined;
-    draw();
     idle();
-  });
+    if (moved) return scheduleDraw();
+    if (event.type !== 'pointerup') return;
+    const { entry, x, y } = hit(event);
+    if (entry) {
+      onSelect(entry.point.code);
+      showTooltip(entry, x, y);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    canvas.addEventListener(type, endPointer);
+  }
   canvas.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'touch') hideTooltip();
   });
@@ -580,12 +647,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       default: return;
     }
     event.preventDefault();
+    manualView = true;
+    idle();
     hideTooltip();
-    draw();
+    scheduleDraw();
   });
   canvas.addEventListener('wheel', event => {
     event.preventDefault();
-    idle();
     const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1);
     adjustZoom(Math.exp(-Math.max(-200, Math.min(200, pixels)) * .0018));
   }, { passive: false });
@@ -598,7 +666,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     if (!periodChanged) idle(!hasRenderedData);
     else if (!touring && !gesture) idle(true);
     hasRenderedData = true;
-    transition = periodChanged && !reducedMotion.matches && visible && !document.hidden
+    transition = periodChanged && !gesture && !reducedMotion.matches && visible && !document.hidden
       ? {start:performance.now(), from:new Map(columns.map(c=>[c.entry.point.code,c]))}
       : undefined;
     entries = nextEntries;
