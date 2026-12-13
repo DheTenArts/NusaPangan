@@ -4,7 +4,7 @@
 body{min-height:100vh;color:var(--ink);background:linear-gradient(135deg,#eaf6ff 0%,#f5f2ff 62%,#edf3ff 100%);font-family:Inter,system-ui,sans-serif}
 .page-header{width:100%;padding:10px clamp(12px,4vw,66px);height:auto;min-height:62px;background:linear-gradient(105deg,#0a1f44,#0d3e7c 58%,#4b2e83);border:0}
 .brand,.brand>span:last-child{font:650 clamp(21px,2vw,29px)/1 var(--display);letter-spacing:-.035em;color:#fff}
-.brand-mark{background:#ddd0ff}.brand-mark i{background:#4b2e83}
+
 .site-nav a{color:#eaf6ff}.site-nav a[aria-current=page],.site-nav a:hover,.site-nav a:focus-visible{background:#ddd0ff;color:#0a1f44}
 .intro,.analysis-head{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#eaf6ff,#ddd0ff);border:1px solid #c6c5ee;border-radius:18px;margin:24px 0;padding:clamp(20px,3vw,38px)}
 .intro h1,.intro p,.analysis-head>div{max-width:63%}.intro h1,.analysis-head h2,#tentang-data h2{font:650 clamp(32px,3.4vw,50px)/1.08 var(--display);letter-spacing:-.03em;color:#0a1f44}
@@ -135,7 +135,7 @@ body .data-notes li,body #findings li{line-height:1.7;margin-block:10px}
 /* A field atlas: a fixed index, a map sheet and a facing price ledger. */
 body{--ink:#162440;--muted:#42526b;--border:#c6cdd9;background:#f6f5f1;color:var(--ink)}
 .page-header.wrap{width:100%;min-height:60px;background:#202542;padding:12px 20px}
-.site-nav a{border-radius:0}.brand-mark{background:#cbc4fd}
+.site-nav a{border-radius:0}
 main.wrap{width:min(1440px,calc(100% - 40px));margin-inline:auto}
 body .intro,body .analysis-head{display:flex;align-items:end;justify-content:space-between;gap:24px;background:none;border:0;border-radius:0;padding:28px 0 20px;margin:0}
 .intro::after,.analysis-head::after{display:none}
@@ -247,7 +247,7 @@ body #ranking button{border-radius:0}
 body #ranking button:is(:hover,[aria-pressed=true]){background:#e1dcc6}
 body .bar-track{background:#d7d2bb}
 body .chart-surface{background:#fffdf7}
-body .brand-mark{background:#e1d4ac}body .brand-mark i{background:#345752}
+
 body .view-switch button[aria-pressed=true]{background:#dce8df;color:#193d3c}
 body .map-card select,body .analysis-head select{color:#183d3c;border-color:#93aaa0}
 body #month{accent-color:#296b64}
