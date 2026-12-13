@@ -286,3 +286,22 @@ body .workspace .stage{height:clamp(355px,54vh,620px)}
  body .workspace .stage{height:clamp(290px,45vh,380px)}
  body .workspace aside{border-inline-start:0}
 }
+/* A dark monitoring room keeps the selected price and terrain in one field of view. */
+body:has([data-page="map-title"]:not([hidden])){background:#211e1b}
+body:has([data-page="map-title"]:not([hidden])) .page-header.wrap{background:#211e1b;border-color:#514940}
+body:has([data-page="map-title"]:not([hidden])) .page-header :is(.brand,.brand span,.site-nav a){color:#efe7d9}
+body:has([data-page="map-title"]:not([hidden])) .page-header .site-nav a[aria-current=page]{background:#57493b;color:white}
+body .intro #page-title{font:500 clamp(32px,4vw,58px)/1.08 Helvetica,Arial,sans-serif;color:#fff5e6}
+body .intro p,body .atlas-peak>span{color:#d6c8b7}
+body .atlas-peak strong{color:#ffd59b}
+body .workspace{border:1px solid #65584b;border-radius:12px;overflow:hidden;background:#302b26}
+body .workspace .map-header,body .workspace .filters,body .workspace .legend{background:#302b26;color:#f8f0e3;border-color:#695b4b}
+body .workspace .filters label,body .workspace #period-label{color:#ece2d2}
+body .workspace :is(.filters,.map-heading) select{background:#443c34;color:#fff4e4;border-color:#746655}
+body .workspace aside,body .workspace .ranking,body .workspace .detail{background:#37312b;color:#f7eee1;border-color:#615448}
+body .workspace aside :is(h2,h3,p,strong,button,#detail-price){color:#faf1e4}
+body .workspace #ranking-period,body .workspace #detail-caption{color:#d3c6b7}
+body .workspace #ranking button:is(:hover,[aria-pressed=true]){background:#504639}
+body .workspace #ranking li+li{border-color:#63574c}
+body .workspace .bar-track{background:#5c5348}
+@media(min-width:1050px){body .workspace{grid-template-columns:minmax(0,1fr) minmax(295px,26%)}body .workspace .stage{height:clamp(420px,59vh,700px)}}

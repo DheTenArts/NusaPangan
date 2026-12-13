@@ -224,9 +224,9 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     const sea = ctx.createRadialGradient(width * .48, height * .46, 5, width * .48, height * .46, width * .63);
-    sea.addColorStop(0, '#394642');
-    sea.addColorStop(.58, '#303b39');
-    sea.addColorStop(1, '#252e2e');
+    sea.addColorStop(0, '#544a3e');
+    sea.addColorStop(.58, '#3a332d');
+    sea.addColorStop(1, '#241f1c');
     ctx.fillStyle = sea;
     ctx.fillRect(0, 0, width, height);
 
@@ -267,7 +267,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.font = 'italic 15px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#c5cec1';
+    ctx.fillStyle = '#dfcfbc';
     for (const [name, lon, lat] of [['Samudra Hindia', 104, -9], ['Laut Banda', 129, -5.5]]) {
       const pos = project([lon - 117.6, -.3, (-lat - 2.3) * 1.13]);
       const margin = ctx.measureText(name).width / 2 + 6;
