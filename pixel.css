@@ -263,3 +263,26 @@ body :focus-visible{outline:2px solid #b45628;outline-offset:2px}
  main.wrap{width:min(1480px,calc(100% - 72px))}
  .workspace{grid-template-columns:minmax(0,1fr) minmax(275px,27%)}
 }
+
+/* Monitoring desk: settings precede the map in both reading and tab order. */
+body .workspace .map-header{background:#263331;color:#f4f2e9;border:0;padding:12px 20px}
+body .workspace #map-title{color:#faf6e9;font-size:clamp(24px,2.4vw,33px)}
+body .workspace .map-heading label{color:#e6e8df}
+body .workspace .filters{background:#f5f4ec;border-bottom:1px solid #a8b5a8;padding:12px 20px;gap:10px 16px}
+.workspace .period-heading{min-height:30px}
+@container(min-width:760px){
+ .map-card>.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(270px,1.1fr);align-items:end}
+ .map-card .period-filter{grid-column:auto;border:0;padding:0}
+}
+body .stage .map-tools{top:12px;right:12px;display:flex;gap:1px;border-radius:7px;overflow:hidden;box-shadow:0 2px 8px #12201c40}
+body .stage .map-tools button{width:40px;height:40px;border:0;border-radius:0;background:#fcfbf3;color:#213d36;box-shadow:none}
+body .stage .map-tools button:is(:hover,:focus-visible){background:#d5e4d8;outline-offset:-3px}
+body .workspace aside{background:#fbfaf4;border-inline-start:1px solid #b3bcb1}
+body .workspace .ranking{background:#fbfaf4}
+body .workspace .detail{border-top:1px solid #abb9ad;background:#e8ede4}
+body .workspace .stage{height:clamp(355px,54vh,620px)}
+@media(max-width:760px){
+ body .workspace .filters,body .workspace .map-header{padding:10px 12px}
+ body .workspace .stage{height:clamp(290px,45vh,380px)}
+ body .workspace aside{border-inline-start:0}
+}

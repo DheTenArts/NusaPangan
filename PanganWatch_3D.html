@@ -38,24 +38,7 @@
             <label for="source">Sumber <select id="source"></select></label>
           </div>
         </div>
-        <div class="stage" id="stage">
-          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi. Gunakan tombol panah untuk memutar peta." aria-describedby="map-scale-label">
-            Pilih provinsi untuk membaca harga. Gunakan tombol panah untuk memutar peta.
-          </canvas>
-          <div class="map-tools" aria-label="Kontrol peta"><button id="home-view" type="button" aria-label="Lihat seluruh Indonesia" title="Lihat seluruh Indonesia"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
-            <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
-            <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
-            <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
-          </div>
-          <div class="tooltip" id="tooltip" hidden></div>
-          </div>
-        <div class="legend" aria-label="Skala harga">
-            <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
-            <span class="legend-title" id="map-scale-label">Harga di peta</span>
-            <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
-            
-          </div>
-          <div class="filters">
+        <div class="filters">
             <label for="commodity">Komoditas<select id="commodity"></select></label>
             <label for="province">Provinsi<select id="province"></select></label>
             <div class="period-filter">
@@ -70,9 +53,24 @@
               <input id="month" type="range" min="0" max="0" value="0" step="1">
             </div>
           </div>
-
-        
-      </section>
+        <div class="stage" id="stage">
+          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi. Gunakan tombol panah untuk memutar peta." aria-describedby="map-scale-label">
+            Pilih provinsi untuk membaca harga. Gunakan tombol panah untuk memutar peta.
+          </canvas>
+          <div class="map-tools" role="group" aria-label="Kontrol peta"><button id="home-view" type="button" aria-label="Lihat seluruh Indonesia" title="Lihat seluruh Indonesia"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
+            <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
+            <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
+            <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
+          </div>
+          <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+        <div class="legend" aria-label="Skala harga">
+            <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
+            <span class="legend-title" id="map-scale-label">Harga di peta</span>
+            <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
+            
+          </div>
+</section>
       <aside>
         <section class="card ranking">
           <h2>5 provinsi dengan harga tertinggi</h2>

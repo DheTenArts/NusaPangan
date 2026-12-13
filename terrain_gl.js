@@ -31,7 +31,7 @@ function createIslandRelief() {
     const light=(.80*y-.48*x-.36*z)/(Math.hypot(x,y,z)||1);
     const high=Math.min(1,(point[1]-.36)/1.7);
     const shade=.77+.29*light;
-    colors.set(point,[(.84+.14*high)*shade,(.78+.13*high)*shade,(.57+.15*high)*shade]);
+    colors.set(point,[(.78+.16*high)*shade,(.74+.15*high)*shade,(.64+.18*high)*shade]);
   });
   for (const tri of triangles) {
     tri.colors=tri.points.map(p=>colors.get(p));

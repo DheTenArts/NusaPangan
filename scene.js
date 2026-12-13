@@ -224,13 +224,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     const sea = ctx.createRadialGradient(width * .48, height * .46, 5, width * .48, height * .46, width * .63);
-    sea.addColorStop(0, '#c2ddce');
-    sea.addColorStop(.58, '#a9ccc5');
-    sea.addColorStop(1, '#81adae');
+    sea.addColorStop(0, '#394642');
+    sea.addColorStop(.58, '#303b39');
+    sea.addColorStop(1, '#252e2e');
     ctx.fillStyle = sea;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = '#315b591a';
+    ctx.strokeStyle = '#d3d9c51c';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let grid = -45; grid <= 45; grid += 5) {
@@ -260,14 +260,14 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         ctx.quadraticCurveTo(b.x,b.y,c.x,c.y);
       }
     }
-    ctx.strokeStyle = 'rgba(53,91,87,.25)';
+    ctx.strokeStyle = 'rgba(192,201,181,.18)';
     ctx.stroke();
 
     // Labels use sea coordinates so they follow the camera with the islands.
     ctx.font = 'italic 15px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#355755';
+    ctx.fillStyle = '#c5cec1';
     for (const [name, lon, lat] of [['Samudra Hindia', 104, -9], ['Laut Banda', 129, -5.5]]) {
       const pos = project([lon - 117.6, -.3, (-lat - 2.3) * 1.13]);
       const margin = ctx.measureText(name).width / 2 + 6;
