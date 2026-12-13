@@ -244,28 +244,6 @@
     row.append(label,value,bar);bars.append(row);
     select.add(new Option(name,name));
   }
-  const switches=[...document.querySelectorAll('.view-switch button')];
-  for(const button of switches) button.addEventListener('click',()=>{
-    for(const item of switches){
-      const active=item===button;
-      item.setAttribute('aria-pressed',String(active));
-      byId(item.getAttribute('aria-controls')).hidden=!active;
-    }
-  });
-  const pageLinks = document.querySelectorAll('.site-nav a');
-  const pages = [...document.querySelectorAll('[data-page]')];
-  function showPage() {
-    const requested = location.hash.slice(1);
-    const page = pages.find(item=>item.dataset.page===requested) || pages[0];
-    for(const item of pages) item.hidden=item!==page;
-    for(const link of pageLinks){
-      if(link.hash.slice(1)===page.dataset.page) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
-    }
-    window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',showPage);
-  showPage();
   select.value='Beras Medium';
   select.addEventListener('change',render);
   window.matchMedia('(max-width:600px)').addEventListener('change',render);

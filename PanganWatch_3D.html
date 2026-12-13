@@ -21,8 +21,8 @@
 </head>
 <body>
   <header class="page-header wrap">
-    <a class="brand" href="./PanganWatch_3D.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Pangan<span>Watch</span></a>
-    <nav class="site-nav" aria-label="Bagian dashboard"><a href="#map-title">Peta</a><a href="#analysis-title">Analisis</a><a href="#tentang-data">Data</a></nav>
+    <a class="brand" href="#page-title"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Pangan<span>Watch</span></a>
+    <nav class="site-nav" aria-label="Bagian dashboard"><a href="#map-title">Peta</a><a href="#analysis-title">Analisis</a><a href="#tentang-data">Tentang data</a></nav>
   </header>
   <main class="wrap">
     <div data-page="map-title">
@@ -90,16 +90,16 @@
       </aside>
     </div>
     </div>
-    <section data-page="analysis-title" hidden class="analysis-panel" aria-labelledby="analysis-title">
+    <section data-page="analysis-title" class="analysis-panel" aria-labelledby="analysis-title">
       <div class="analysis-head">
         <div><h2 id="analysis-title">Analisis harga historis</h2><p id="analysis-scope"></p></div>
         <label for="analysis-crop">Komoditas WFP<select id="analysis-crop"></select></label>
       </div>
       <div class="analysis-desk"><nav class="view-switch" aria-label="Tampilan analisis">
-        <button type="button" aria-controls="overview" aria-pressed="true">Tren harga</button>
-        <button type="button" aria-controls="patterns" aria-pressed="false">Wilayah &amp; musim</button>
-        <button type="button" aria-controls="outlook" aria-pressed="false">Ramalan</button>
-        <button type="button" aria-controls="findings" aria-pressed="false">Temuan</button>
+        <a href="#overview">Tren harga</a>
+        <a href="#patterns">Wilayah &amp; musim</a>
+        <a href="#outlook">Ramalan</a>
+        <a href="#findings">Temuan</a>
       </nav>
       <div class="analysis-content"><div id="overview" class="analysis-view">
         <article class="price-story">
@@ -110,13 +110,7 @@
           <p>Volatilitas komoditas terpilih sebesar <strong id="crop-vol"></strong>. Semakin besar persentasenya, semakin bergejolak harga bulanannya.</p><div id="vol-chart"></div><p class="vol-method">Perhitungan memakai simpangan baku sampel dari perubahan log harga antarbulan, dikalikan 100. Periode mengikuti ketersediaan data tiap komoditas.</p>
         </section>
       </div>
-      <div id="findings" class="analysis-view" hidden>
-        <div class="analysis-grid">
-          <article><h3>Temuan utama</h3><ul id="insights"></ul></article>
-          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul><a class="download-link" id="peak-map" href="#map-title">Lihat bulan puncak di peta</a></article>
-        </div>
-      </div>
-      <div id="patterns" class="analysis-view" hidden>
+      <div id="patterns" class="analysis-view">
         <div class="analysis-grid">
           <article><h3>Kesenjangan antarprovinsi</h3><p><strong id="peak-cv"></strong> tertinggi · <span id="peak-period"></span></p><p>CV lebih tinggi berarti harga antarprovinsi lebih beragam.</p><div id="cv-chart"></div></article>
           <article><h3>Pola musiman</h3><p>Selisih musiman terhadap tren, dalam Rp/kg. Nilai positif berarti di atas tren.</p><div id="season-chart"></div></article>
@@ -125,16 +119,22 @@
           <section class="reveal"><h3>Metode pengelompokan</h3><p>K-Means membandingkan tingkat harga dan variasinya terhadap median. Tiap provinsi perlu minimal 12 bulan pengamatan.</p><p>Kedua ukuran distandardisasi. Skor silhouette tertinggi menentukan jumlah kelompok. Kolom inersia menunjukkan seberapa rapat anggotanya.</p><div id="cluster-scores"></div></section>
         </div>
       </div>
-      <div id="outlook" class="analysis-view" hidden>
+      <div id="outlook" class="analysis-view">
         <div class="analysis-grid">
           <article class="wide outlook-card"><h3 id="forecast-title">Ramalan harga bulanan</h3><p id="forecast-context"></p><div id="forecast-chart"></div><section class="algorithm"><h4>Cara menghitung ramalan</h4><ol><li><strong>Ringkas harga pasar.</strong> Hitung median harga eceran di setiap provinsi, lalu median antarprovinsi untuk setiap bulan.</li><li><strong>Pelajari perubahan bulanan.</strong> SARIMA memakai selisih log harga dan memperkirakan hubungan perubahan itu dengan perubahan 12 bulan sebelumnya.</li><li><strong>Proyeksikan bulan berikutnya.</strong> Model meneruskan perubahan yang diperkirakan dari data terakhir, lalu mengembalikan hasilnya ke rupiah per kilogram. Semakin panjang jangka ramalan, semakin tidak pasti hasilnya.</li></ol></section><div id="future-values"></div><small>Angka dalam Rp/kg. Tanda — berarti data belum tersedia.</small></article>
           <section class="reveal wide"><h3>Evaluasi historis model</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><strong id="test-score-values"></strong><p id="forecast-score"></p></section>
         </div>
       </div>
 
+      <div id="findings" class="analysis-view">
+        <div class="analysis-grid">
+          <article><h3>Temuan utama</h3><ul id="insights"></ul></article>
+          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul><a class="download-link" id="peak-map" href="#map-title">Lihat bulan puncak di peta</a></article>
+        </div>
+      </div>
       </div></div>
     </section>
-    <section data-page="tentang-data" hidden id="tentang-data">
+    <section data-page="tentang-data" id="tentang-data">
     <section class="card">
       <h2>Tentang data</h2>
       <p class="data-intro">PanganWatch membantu pembaca menemukan kesenjangan harga pangan antarprovinsi, mengenali pola musiman, dan menilai ketepatan ramalan.</p>

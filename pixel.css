@@ -305,3 +305,12 @@ body .workspace #ranking button:is(:hover,[aria-pressed=true]){background:#50463
 body .workspace #ranking li+li{border-color:#63574c}
 body .workspace .bar-track{background:#5c5348}
 @media(min-width:1050px){body .workspace{grid-template-columns:minmax(0,1fr) minmax(295px,26%)}body .workspace .stage{height:clamp(420px,59vh,700px)}}
+
+/* The price map leads into a light, continuous reading surface. */
+body .analysis-panel,body #tentang-data{background:#f6f5ef;padding:clamp(18px,3vw,44px);margin:0;color:#193d3a}
+body .analysis-panel{margin-top:24px}
+body .analysis-head{padding-top:0}
+.analysis-content>.analysis-view+.analysis-view{margin-top:36px;padding-top:24px;border-top:1px solid #aab6ac}
+.view-switch a{color:#254b44;font:600 16px/1.4 Helvetica,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:8px}
+@media(min-width:761px){body .view-switch{position:sticky;top:12px}}
+body #tentang-data{border-top:1px solid #bbc4bb}
