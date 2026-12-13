@@ -412,3 +412,13 @@ body .workspace .filters select{height:36px;padding:5px 8px;font-size:13.5px}
  body .workspace .filters>label:nth-of-type(3),body .workspace .filters .period-filter,body .workspace .filters .map-tools{grid-column:1/-1}
  body .workspace .filters .map-tools{justify-self:start}
 }
+@media(max-width:1023px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:0}
+ body .page-header.wrap,body .rail{flex:none}
+ body main.wrap{flex:1;min-height:0;width:100%;margin:0;overflow:auto;padding:0 10px 12px}
+ body .analysis-desk{display:block}
+ body .analysis-desk .view-switch{display:none}
+ body .analysis-content>.analysis-view+.analysis-view{margin-top:0;padding-top:0;border:0}
+ body .analysis-panel,body #tentang-data{margin:0}
+ body .workspace .stage{height:clamp(230px,40dvh,420px)}
+}

@@ -265,7 +265,8 @@
     });
   }
   function syncScrolledSection(){
-    const panel = desktop.matches && [analysisPanel,dataPanel].find(item=>!item.hidden);
+    if(!desktop.matches) return;
+    const panel = [analysisPanel,dataPanel].find(item=>!item.hidden);
     if(desktop.matches && !panel) return;
     const candidates = panel ? sections.filter(section=>panel.contains(section)) : sections;
     const boundary = panel ? panel.getBoundingClientRect().top + 32 : 42;
@@ -286,9 +287,19 @@
     const target = document.getElementById(key);
     const panel = target?.closest('.analysis-panel,#tentang-data');
     for(const section of document.querySelectorAll('.analysis-panel,#tentang-data')){
-      section.hidden = desktop.matches && section !== panel;
+      section.hidden = section !== panel;
     }
-    markActive(key);
+    const mobile = !desktop.matches;
+    document.querySelector('.workspace').hidden = mobile && !!panel;
+    markActive(panel ? key : 'map-title');
+    const active = links.find(link=>link.hasAttribute('aria-current'));
+    for(const section of document.querySelectorAll('.analysis-view,#cakupan,#metode')){
+      section.hidden = mobile && active && section !== document.querySelector(active.hash);
+    }
+    if(mobile){
+      document.querySelector('main').scrollTop = 0;
+      active?.scrollIntoView({block:'nearest',inline:'center'});
+    }
     if(panel && desktop.matches){
       requestAnimationFrame(()=>{
         if(key === 'overview' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
