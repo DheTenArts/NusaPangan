@@ -241,3 +241,8 @@ body { min-height:100vh; background:#f6f6f2; }
   .view-switch button {font-size:13px;}
   .plot svg {font-size:16px;}
 }
+.hud-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.hud-stats dt,.hub span{font-size:12px;color:#bad1c7}.hud-stats dd{margin:0;font-size:15px;font-weight:600}
+.hub{margin:8px auto;text-align:center;border:1px solid #70998b;border-radius:50%;width:125px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse,#365b50,transparent 75%)}
+.hub strong{font-size:18px}.mast-sub{font:11px/1.4 monospace;letter-spacing:.12em}
+.mast-status{margin-left:auto;display:flex;align-items:center;gap:18px}.rail a,.rail summary{display:block;padding:8px 10px;color:inherit;cursor:pointer;text-decoration:none}.rail details a{padding-left:24px;font-size:14px}.rail a[aria-current]{box-shadow:inset 3px 0 #98e0c1;background:#39564b}

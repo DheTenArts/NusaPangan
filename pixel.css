@@ -314,3 +314,44 @@ body .analysis-head{padding-top:0}
 .view-switch a{color:#254b44;font:600 16px/1.4 Helvetica,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:8px}
 @media(min-width:761px){body .view-switch{position:sticky;top:12px}}
 body #tentang-data{border-top:1px solid #bbc4bb}
+body{--glass:rgba(26,48,43,.93);--edge:#637e70;--rail:154px;--hud:clamp(235px,20vw,315px)}
+body .page-header.wrap{background:#152923;color:#eef5e9;gap:16px}
+body .mast-status .atlas-peak{padding:0;display:block;max-width:32vw}
+body .mast-status .atlas-peak strong{font:600 20px/1.1 Helvetica,Arial,sans-serif}
+body .mast-status .atlas-peak p,body .mast-status .atlas-peak>span{font-size:12px;color:#d9e6d8;margin:0}
+.rail,.hud-card{background:var(--glass);color:#edf5eb;padding:10px}
+body .workspace aside>section{background:var(--glass);color:#edf5eb;padding:14px;border:1px solid var(--edge);border-radius:10px}
+body .workspace aside h2{font:600 17px/1.3 Helvetica,Arial,sans-serif;margin:0;color:#eef6ef}
+.hud-card a{display:block;background:#c3e7ce;color:#16382a;text-align:center;border-radius:5px;padding:7px}
+body .workspace .legend{background:transparent;padding:5px 0;gap:4px;font-size:12px}
+body .workspace #ranking button{min-height:0;padding:6px 0;font-size:14px}
+.bar-track i{mask-image:repeating-linear-gradient(90deg,black 0 8px,transparent 8px 10px)}
+body .map-card .filters .map-tools{position:static;display:flex;align-items:center;gap:3px}
+body .workspace .filters{align-items:end}
+@media(min-width:1024px){
+ body{height:100dvh;overflow:hidden;padding:0}
+ body .page-header.wrap{position:fixed;inset:0 0 auto;width:100%;height:70px;min-height:0;display:flex;flex-direction:row;align-items:center;padding:6px 22px;z-index:8;background:#182b25!important}
+ body main.wrap{width:100%;margin:0}
+ body .rail{position:fixed;z-index:7;top:84px;left:12px;width:var(--rail);max-height:calc(100dvh - 106px);overflow:auto;border:1px solid var(--edge);border-radius:9px;backdrop-filter:blur(14px)}
+ body .intro{display:none}
+ body .workspace{display:block;position:fixed;inset:70px 0 0;border:0;border-radius:0;background:#40392f}
+ body .workspace .map-card{position:absolute;inset:0;container-type:normal;background:transparent;overflow:visible}
+ body .workspace .stage{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse,#544a3e,#241f1c)}
+ body #map{position:absolute;left:calc(var(--rail) + 16px);top:0;width:calc(100% - var(--rail) - var(--hud) - 38px);height:calc(100% - 100px)}
+ body .workspace .map-header{position:absolute;left:calc(var(--rail) + 36px);top:18px;z-index:2;background:transparent;border:0;padding:0;pointer-events:none}
+ body .workspace aside{position:absolute;right:12px;top:14px;bottom:14px;width:var(--hud);background:transparent;border:0;overflow:auto;gap:8px;scrollbar-width:thin}
+ body .workspace aside>section,body .workspace .filters{backdrop-filter:blur(14px)}
+ body .workspace .filters{position:absolute;left:14px;right:calc(var(--hud) + 24px);bottom:12px;z-index:3;border:1px solid var(--edge);border-radius:14px;background:var(--glass);padding:10px;display:grid;grid-template-columns:.65fr 1fr 1fr minmax(195px,1.2fr) auto;gap:8px}
+ body .workspace .filters label{font-size:13px}.workspace .filters #period-label{font-size:16px}
+ body .workspace .filters .period-filter{grid-column:auto;border:0;padding:0}
+ body .analysis-panel,body #tentang-data{position:fixed;z-index:5;inset:82px 14px 12px calc(var(--rail) + 24px);overflow:auto;margin:0;border:1px solid var(--edge);border-radius:12px}
+}
+@media(max-width:1023px){
+ body .page-header.wrap{position:static;display:flex;flex-wrap:wrap;width:100%;height:auto;padding:10px;align-items:center}
+ .mast-sub{display:none}.mast-status{flex-wrap:wrap;gap:6px}.mast-status #hud-context{font-size:13px}
+ .rail{display:flex;flex-wrap:wrap;align-items:start;font-size:14px}.rail details:not([open]){align-self:start}
+ body .intro{display:none} body .workspace{display:flex;flex-direction:column}
+ body .workspace .map-card{display:flex;flex-direction:column}.map-header{order:0}.stage{order:1}.filters{order:2}
+ body .workspace aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:6px}
+ body .workspace .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

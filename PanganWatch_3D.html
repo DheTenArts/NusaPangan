@@ -21,24 +21,24 @@
 </head>
 <body>
   <header class="page-header wrap">
-    <a class="brand" href="#page-title"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Pangan<span>Watch</span></a>
-    <nav class="site-nav" aria-label="Bagian dashboard"><a href="#map-title">Peta</a><a href="#analysis-title">Analisis</a><a href="#tentang-data">Tentang data</a></nav>
+    <a class="brand" href="#map-title"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Pangan<span>Watch</span></a>
+    <span class="mast-sub">ATLAS HARGA PANGAN NUSANTARA</span><div class="mast-status"><span id="hud-context"></span><div class="atlas-peak"><span>Harga tertinggi</span><strong id="atlas-price">—</strong><p id="atlas-location"></p></div></div>
   </header>
-  <main class="wrap">
+  <nav class="rail" aria-label="Navigasi kokpit"><a href="#map-title"><b aria-hidden="true">◎</b> Peta 3D</a><details open><summary>▥ Analisis historis</summary><a href="#overview">Tren harga</a><a href="#patterns">Wilayah &amp; musim</a><a href="#outlook">Ramalan</a><a href="#findings">Temuan</a></details><details open><summary>▤ Tentang data</summary><a href="#cakupan">Cakupan &amp; validasi</a><a href="#metode">Metodologi &amp; sumber</a></details></nav><main class="wrap">
     <div data-page="map-title">
     <section class="intro" aria-labelledby="page-title">
       <div class="atlas-title"><h1 id="page-title">Atlas harga pangan</h1><p>Jelajahi harga eceran antarprovinsi.</p></div>
-      <div class="atlas-peak"><span>Harga tertinggi</span><strong id="atlas-price">—</strong><p id="atlas-location"></p></div>
+      
     </section>
     <div class="workspace">
       <section class="map-card" aria-labelledby="map-title">
         <div class="map-header">
           <div class="map-heading">
             <h2 id="map-title">Peta 3D Indonesia</h2>
-            <label for="source">Sumber <select id="source"></select></label>
+            
           </div>
         </div>
-        <div class="filters">
+        <div class="filters"><label for="source">Sumber <select id="source"></select></label>
             <label for="commodity">Komoditas<select id="commodity"></select></label>
             <label for="province">Provinsi<select id="province"></select></label>
             <div class="period-filter">
@@ -52,30 +52,30 @@
               </div>
               <input id="month" type="range" min="0" max="0" value="0" step="1">
             </div>
-          </div>
-        <div class="stage" id="stage">
-          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi. Gunakan tombol panah untuk memutar peta." aria-describedby="map-scale-label">
-            Pilih provinsi untuk membaca harga. Gunakan tombol panah untuk memutar peta.
-          </canvas>
           <div class="map-tools" role="group" aria-label="Kontrol peta"><button id="home-view" type="button" aria-label="Lihat seluruh Indonesia" title="Lihat seluruh Indonesia"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
             <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
             <button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button>
             <button type="button" id="reset-view" aria-label="Atur ulang sudut peta" title="Atur ulang sudut peta">↺</button>
-          </div>
+          </div></div>
+        <div class="stage" id="stage">
+          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi. Gunakan tombol panah untuk memutar peta." aria-describedby="map-scale-label">
+            Pilih provinsi untuk membaca harga. Gunakan tombol panah untuk memutar peta.
+          </canvas>
+          
           <div class="tooltip" id="tooltip" hidden></div>
           </div>
-        <div class="legend" aria-label="Skala harga">
+        
+</section>
+      <aside><section class="hud-card"><h2>Ringkasan nasional</h2><div class="hub"><span>Median provinsi</span><strong id="hud-median"></strong></div><dl class="hud-stats"><div><dt>Tertinggi</dt><dd id="hud-high"></dd></div><div><dt>Terendah</dt><dd id="hud-low"></dd></div><div><dt>Periode</dt><dd id="hud-date"></dd></div><div><dt>Cakupan</dt><dd id="hud-coverage"></dd></div></dl></section>
+        <section class="card ranking">
+          <h2>5 provinsi dengan harga tertinggi</h2>
+          <p id="ranking-period"></p>
+          <ol id="ranking" aria-label="Grafik harga lima provinsi tertinggi"></ol><div class="legend" aria-label="Skala harga">
             <span class="legend-missing"><i></i>Tanpa harga bulan ini</span>
             <span class="legend-title" id="map-scale-label">Harga di peta</span>
             <span class="legend-scale"><span id="price-low-label">Rendah</span> <span id="scale-min">—</span><i id="price-bands"></i><span id="price-high-label">Tinggi</span> <span id="scale-max">—</span></span>
             
           </div>
-</section>
-      <aside>
-        <section class="card ranking">
-          <h2>5 provinsi dengan harga tertinggi</h2>
-          <p id="ranking-period"></p>
-          <ol id="ranking" aria-label="Grafik harga lima provinsi tertinggi"></ol>
         </section>
         <section class="detail card" aria-labelledby="detail-title">
           <h2 id="detail-title">Harga provinsi</h2>
@@ -83,11 +83,11 @@
             <p class="detail-caption" id="detail-caption"></p>
             <h3 id="detail-name"></h3>
             <p class="metric" id="detail-price"></p>
-            <p class="detail-note" id="detail-note"></p>
+            <meter id="hud-meter" aria-label="Harga provinsi relatif terhadap harga tertinggi"></meter><p class="detail-note" id="detail-note"></p>
           </div>
         </section>
 
-      </aside>
+      <section class="hud-card"><h2>Status pengamatan</h2><dl class="hud-stats"><div><dt>Sumber</dt><dd id="hud-source"></dd></div><div><dt>Tanpa harga</dt><dd id="hud-status"></dd></div></dl><a href="#outlook">Buka ramalan harga ↗</a></section></aside>
     </div>
     </div>
     <section data-page="analysis-title" class="analysis-panel" aria-labelledby="analysis-title">
@@ -148,7 +148,7 @@
             <div><dt>Selisih absolut rata-rata</dt><dd id="absolute-difference"></dd></div>
           </dl>
         </section>
-      <section class="method-note"><h3>Pengolahan dan keterbatasan data</h3>
+      <section class="method-note" id="metode"><h3>Pengolahan dan keterbatasan data</h3>
       <p>Setiap catatan memuat bulan, provinsi, komoditas, satuan, sumber, dan harga. Tanggal diseragamkan per bulan, provinsi dipadankan ke kode, dan duplikat identik diperiksa. Perhitungan mengecualikan harga kosong. Harga eceran WFP dalam IDR/kg diringkas menggunakan median per provinsi. Terdapat 14.688 kombinasi bulan, komoditas, dan provinsi, termasuk yang tanpa observasi.</p>
       <h3 class="limits-title">Keterbatasan data</h3>
       <ul class="data-notes">

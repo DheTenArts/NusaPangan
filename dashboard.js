@@ -161,6 +161,19 @@ function refresh(periodChanged = false) {
   $('map-scale-label').textContent = `${source.value} · Rp/${unit}`;
   $('detail-caption').textContent = `${crop} · ${formatMonth(activeMonth)}`;
   const selected = entries.find(entry => entry.point.code === province.value);
+  const ordered = [...values].sort((a,b)=>a-b);
+  const middle = Math.floor(ordered.length/2);
+  const median = ordered.length % 2 ? ordered[middle] : (ordered[middle-1]+ordered[middle])/2;
+  $('hud-median').textContent = ordered.length ? formatPrice(median,unit) : '—';
+  $('hud-context').textContent = source.value+' · '+formatMonth(activeMonth);
+  $('hud-date').textContent = formatMonth(activeMonth);
+  $('hud-high').textContent = peak ? formatPrice(peak.value,unit) : '—';
+  $('hud-low').textContent = ordered.length ? formatPrice(ordered[0],unit) : '—';
+  $('hud-coverage').textContent = values.length+' / '+entries.length;
+  $('hud-source').textContent = source.value;
+  $('hud-status').textContent = (entries.length-values.length)+' provinsi';
+  $('hud-meter').hidden = selected?.value == null || !peak?.value;
+  if (!$('hud-meter').hidden) $('hud-meter').value = selected.value/peak.value;
   if (selected) {
     const reference = selected.value == null ? referencePrice(series, selected.point.code) : null;
     const comparison = source.value === 'WFP' && unit === 'kg'

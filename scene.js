@@ -433,7 +433,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       shownEntry = entry;
     }
     tooltip.hidden = false;
-    tooltip.style.left = `${Math.max(8, Math.min(x + 12, width - tooltip.offsetWidth - 8))}px`;
+    tooltip.style.left = `${canvas.offsetLeft + Math.max(8, Math.min(x + 12, width - tooltip.offsetWidth - 8))}px`;
     tooltip.style.top = `${Math.max(8, y - tooltip.offsetHeight - 10)}px`;
   }
   function showTourBubble(entry, x, y) {
@@ -459,7 +459,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       baseY = above ? top + h : top;
       tipY += above ? -10 : 10;
     }
-    tooltip.style.left = left + 'px';
+    tooltip.style.left = (canvas.offsetLeft + left) + 'px';
     tooltip.style.top = top + 'px';
     ctx.beginPath();
     ctx.moveTo(baseX - (side ? 0 : 7), baseY - (side ? 7 : 0));

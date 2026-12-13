@@ -247,5 +247,22 @@
   select.value='Beras Medium';
   select.addEventListener('change',render);
   window.matchMedia('(max-width:600px)').addEventListener('change',render);
+  const desktop = matchMedia('(min-width:1024px)');
+  function navigate(){
+    const key = location.hash.slice(1) || 'map-title';
+    const target = document.getElementById(key);
+    const panel = target?.closest('.analysis-panel,#tentang-data');
+    for(const section of document.querySelectorAll('.analysis-panel,#tentang-data')){
+      section.hidden = desktop.matches && section !== panel;
+    }
+    document.querySelectorAll('.rail a').forEach(link=>{
+      if(link.hash === '#'+key) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    if(panel && desktop.matches) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange',navigate);
+  desktop.addEventListener('change',navigate);
+  navigate();
   render();
 })();
