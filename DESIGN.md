@@ -1,4 +1,4 @@
-# PanganWatch · Atlas harga pangan
+# NusaPangan · Atlas harga pangan
 
 Peta adalah ruang kerja utama. Tempatkan harga tertinggi dan konteks datanya di atas peta. Di desktop, pasangkan peta dengan daftar lima provinsi di sebelah kanan. Di ponsel, tampilkan peta sebelum filter dan peringkat.
 

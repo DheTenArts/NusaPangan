@@ -1,4 +1,4 @@
-# PanganWatch
+# NusaPangan
 
 Dashboard interaktif harga pangan Indonesia pada periode 2020–2025. Peta menampilkan data WFP, Bapanas, dan PIHPS. Panel analisis historis membandingkan enam komoditas WFP.
 

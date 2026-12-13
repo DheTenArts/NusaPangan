@@ -1,4 +1,4 @@
-# PanganWatch
+# NusaPangan
 
 Dashboard ini membantu pembaca membandingkan harga pangan eceran antarprovinsi Indonesia. Pada kunjungan pertama, pembaca perlu menemukan peta dan harga tertinggi untuk sumber, komoditas, serta bulan aktif.
 
