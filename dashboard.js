@@ -214,3 +214,10 @@ $('pairs').textContent = number.format(summary.pairs);
 $('mean-difference').textContent = formatPrice(summary.mean_difference, 'kg');
 $('absolute-difference').textContent = formatPrice(summary.mean_absolute_difference, 'kg');
 refresh();
+
+const commandDock = document.querySelector('.workspace .filters');
+if (commandDock) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--dock-height', `${commandDock.offsetHeight + 16}px`);
+  }).observe(commandDock);
+}

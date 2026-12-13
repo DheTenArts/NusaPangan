@@ -256,13 +256,27 @@
       section.hidden = desktop.matches && section !== panel;
     }
     document.querySelectorAll('.rail a').forEach(link=>{
-      if(link.hash === '#'+key) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
+      const active = link.hash === '#'+key || (key === 'analysis-title' && link.hash === '#overview') || (key === 'tentang-data' && link.hash === '#cakupan');
+      if(active){
+        link.setAttribute('aria-current','location');
+        const group = link.closest('details');
+        if(group) group.open = true;
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
-    if(panel && desktop.matches) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    if(panel && desktop.matches){
+      requestAnimationFrame(()=>{
+        if(key === 'overview' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
+          panel.scrollTop = 0;
+        } else {
+          target?.scrollIntoView({block:'start'});
+        }
+      });
+    }
   }
   window.addEventListener('hashchange',navigate);
   desktop.addEventListener('change',navigate);
-  navigate();
   render();
+  navigate();
 })();
