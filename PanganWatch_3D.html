@@ -39,8 +39,8 @@
           </div>
         </div>
         <div class="stage" id="stage">
-          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi" aria-describedby="map-help">
-            Gunakan filter provinsi untuk membaca harga.
+          <canvas id="map" tabindex="0" aria-label="Peta harga pangan tiga dimensi. Gunakan tombol panah untuk memutar peta." aria-describedby="map-scale-label">
+            Pilih provinsi untuk membaca harga. Gunakan tombol panah untuk memutar peta.
           </canvas>
           <div class="map-tools" aria-label="Kontrol peta"><button id="home-view" type="button" aria-label="Lihat seluruh Indonesia" title="Lihat seluruh Indonesia"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
             <button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button>
@@ -71,7 +71,7 @@
             </div>
           </div>
 
-        <section class="map-guide"><h3>Membaca peta</h3><div id="map-help"><dl><div><dt>Pilar</dt><dd>Semakin tinggi pilar, semakin mahal harganya. Warna menunjukkan lima tingkat harga untuk bulan aktif.</dd></div><div><dt>Peringkat</dt><dd>Nomor 1–5 menandai lima provinsi dengan harga tertinggi. Pilih pilar untuk melihat harga provinsi.</dd></div><div><dt>Navigasi</dt><dd>Seret untuk menggeser. Gunakan roda untuk zoom, atau putar dengan Shift + seret dan tombol panah.</dd></div></dl><small>Relief pulau diperbesar secara vertikal. PIHPS memakai satu hari pengamatan per bulan.</small></div></section>
+        
       </section>
       <aside>
         <section class="card ranking">
@@ -157,7 +157,7 @@
         <li>WFP mencakup pasar eceran yang memiliki pengamatan. Jumlah pasar dan pengamatan dapat berbeda antarprovinsi dan bulan.</li>
         <li>Harga WFP adalah median pengamatan pasar per provinsi, komoditas, dan bulan. Bapanas menyediakan rata-rata harga konsumen bulanan mulai Januari 2021.</li>
         <li>Peringkat memakai harga pada bulan aktif dari sumber yang dipilih. Jika harga bulan itu kosong, panel provinsi menampilkan observasi terdekat dari seri yang sama bila tersedia. Tanggalnya ditampilkan dan nilai itu tidak masuk peta atau peringkat bulan aktif.</li>
-        <li>WFP dan PIHPS memakai cakupan 34 provinsi. Mulai Januari 2024, seri Bapanas menampilkan 38 provinsi; titik Papua mengikuti seri Bapanas pada periode itu. Daratan adalah bentuk geografis prototipe. Validasi historis mengecualikan wilayah Papua karena perubahan cakupan.</li>
+        <li>WFP dan PIHPS memakai cakupan 34 provinsi. Mulai Januari 2024, seri Bapanas menampilkan 38 provinsi; titik Papua mengikuti seri Bapanas pada periode itu. Daratan adalah bentuk geografis prototipe dengan relief yang diperbesar secara vertikal. PIHPS memakai satu hari pengamatan per bulan. Validasi historis mengecualikan wilayah Papua karena perubahan cakupan.</li>
       </ul>
       </section>
       <div class="sources"><a href="data/analysis.json" download>Unduh hasil analisis · JSON ↓</a><a href="https://registry.opendata.aws/terrain-tiles/">Elevasi · Terrain Tiles ↗</a><a href="https://data.humdata.org/dataset/wfp-food-prices-for-indonesia">WFP melalui HDX ↗</a><a href="https://data.badanpangan.go.id/datasetpublications/5up/rata-rata-harga-pangan-bulanan-konsumen-provinsi">Data Bapanas ↗</a><a href="https://refnusa.dev/data/harga-pangan/">PIHPS melalui Refnusa ↗</a></div>

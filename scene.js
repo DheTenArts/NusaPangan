@@ -1,5 +1,5 @@
 // Equal-width price bands within the active commodity, source and month.
-const priceBands = ['#65e8ec','#409ef7','#ab88ff','#ffcc60','#ff784f'];
+const priceBands = ['#397e99','#55ad9a','#e7bb56','#e77b37','#b93435'];
 function priceTint(value, low, high) {
   if (!Number.isFinite(value)) return '#929aa9';
   if (low === high) return priceBands[2];
@@ -224,13 +224,13 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     }
 
     const sea = ctx.createRadialGradient(width * .48, height * .46, 5, width * .48, height * .46, width * .63);
-    sea.addColorStop(0, '#244a79');
-    sea.addColorStop(.58, '#172d57');
-    sea.addColorStop(1, '#0a1f44');
+    sea.addColorStop(0, '#c2ddce');
+    sea.addColorStop(.58, '#a9ccc5');
+    sea.addColorStop(1, '#81adae');
     ctx.fillStyle = sea;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = '#b9deff12';
+    ctx.strokeStyle = '#315b591a';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let grid = -45; grid <= 45; grid += 5) {
@@ -260,19 +260,31 @@ function createPriceMap(canvas, onSelect, formatPrice) {
         ctx.quadraticCurveTo(b.x,b.y,c.x,c.y);
       }
     }
-    ctx.strokeStyle = 'rgba(185,222,255,.20)';
+    ctx.strokeStyle = 'rgba(53,91,87,.25)';
     ctx.stroke();
 
     // Labels use sea coordinates so they follow the camera with the islands.
-    ctx.font = 'italic 12px system-ui';
+    ctx.font = 'italic 15px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#b9deff';
+    ctx.fillStyle = '#355755';
     for (const [name, lon, lat] of [['Samudra Hindia', 104, -9], ['Laut Banda', 129, -5.5]]) {
       const pos = project([lon - 117.6, -.3, (-lat - 2.3) * 1.13]);
       const margin = ctx.measureText(name).width / 2 + 6;
       if (pos.x > margin && pos.x < width - margin) ctx.fillText(name, pos.x, pos.y);
     }
+
+    // Concentric shoreline strokes evoke the engraved coasts of printed atlases.
+    const coast = new Path2D();
+    for (const ring of terrain) {
+      coast.addPath(path(ring.map(([x,,z])=>project([x,-.56,z]))));
+    }
+    ctx.save();
+    ctx.lineJoin='round';
+    for(const [width,ink] of [[12,'#416b6618'],[9,'#b7d4c8'],[6,'#416b6633'],[3,'#bdd9cc']]){
+      ctx.lineWidth=width; ctx.strokeStyle=ink; ctx.stroke(coast);
+    }
+    ctx.restore();
 
     const surface = .36;
     const accelerated = renderTerrain?.(ctx,width,height,ratio,[cosYaw,sinYaw,cosTilt,sinTilt],
@@ -305,14 +317,14 @@ function createPriceMap(canvas, onSelect, formatPrice) {
           face.closePath();
         }
       }
-      fill(rim, '#394675');
-      fill(facesInSun, '#607ba3');
+      fill(rim, '#586652');
+      fill(facesInSun, '#939775');
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#ddd0ff';
+      ctx.strokeStyle = '#f4dfac';
       ctx.lineWidth = .7;
       const grass = ctx.createLinearGradient(0, height * .25, width, height * .7);
-      grass.addColorStop(0, '#9eb6cd');
-      grass.addColorStop(1, '#829ac6');
+      grass.addColorStop(0, '#e5d9aa');
+      grass.addColorStop(1, '#c9bb8b');
       for (const shape of landTops) {
         fill(shape, grass);
         ctx.stroke(shape);
@@ -337,8 +349,8 @@ function createPriceMap(canvas, onSelect, formatPrice) {
           ring.push(project([x+Math.cos(angle)*(1+pulse),ground,z+Math.sin(angle)*(1+pulse)]));
         }
         const halo=path(ring);
-        fill(halo,'rgba(221,208,255,.18)');
-        ctx.strokeStyle='#ddd0ff';
+        fill(halo,'rgba(245,221,166,.24)');
+        ctx.strokeStyle='#f4dfac';
         ctx.lineWidth=1.5;
         ctx.stroke(halo);
       }
@@ -372,7 +384,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
       const badge = new Path2D();
       badge.arc(x, top, 10, 0, Math.PI * 2);
       fill(badge, activeRank === entry.rank ? '#bca6ff' : '#eaf6ff');
-      ctx.fillStyle = '#0a1f44';
+      ctx.fillStyle = '#163b40';
       ctx.fillText(String(entry.rank), x, top);
       labelHits.push({shape:badge, entry});
       if (activeRank === entry.rank) tourAnchor = { entry, x, top };
@@ -384,7 +396,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.translate(32, height - 32);
     ctx.beginPath();
     ctx.arc(0, 0, 24, 0, Math.PI * 2);
-    ctx.fillStyle = '#0a1f44';
+    ctx.fillStyle = '#163b40';
     ctx.fill();
     ctx.strokeStyle = '#b9deff';
     ctx.lineWidth = 1;
@@ -397,7 +409,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.lineTo(0, 4);
     ctx.lineTo(-4, 7);
     ctx.closePath();
-    ctx.fillStyle = '#ddd0ff';
+    ctx.fillStyle = '#f4dfac';
     ctx.fill();
     ctx.restore();
     ctx.font = 'bold 9px system-ui';
@@ -453,7 +465,7 @@ function createPriceMap(canvas, onSelect, formatPrice) {
     ctx.moveTo(baseX - (side ? 0 : 7), baseY - (side ? 7 : 0));
     ctx.lineTo(tipX, tipY);
     ctx.lineTo(baseX + (side ? 0 : 7), baseY + (side ? 7 : 0));
-    ctx.fillStyle = '#182c55';
+    ctx.fillStyle = '#193d3c';
     ctx.fill();
     ctx.strokeStyle = '#bca6ff';
     ctx.lineWidth = 1.4;

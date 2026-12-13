@@ -1,15 +1,13 @@
 @font-face{font-family:"Angka UI";src:local("Helvetica"),local("Arial"),local("Liberation Sans");unicode-range:U+0030-0039; font-weight:100 900}
 :root{--numeric:Helvetica,Arial,"Liberation Sans",sans-serif}
-@font-face{font-family:"Jersey 10";src:url("assets/Jersey10.ttf") format("truetype");font-weight:400;font-display:swap}
-:root{--ink:#0a1f44;--accent:#4b2e83;--muted:#475672;--border:#d8dfee;--paper:#f5f2ff;--pixel:"Angka UI","Jersey 10",system-ui,sans-serif}
+:root{--ink:#0a1f44;--accent:#4b2e83;--muted:#475672;--border:#d8dfee;--paper:#f5f2ff;--display:Georgia,"Times New Roman",serif}
 body{min-height:100vh;color:var(--ink);background:linear-gradient(135deg,#eaf6ff 0%,#f5f2ff 62%,#edf3ff 100%);font-family:Inter,system-ui,sans-serif}
 .page-header{width:100%;padding:10px clamp(12px,4vw,66px);height:auto;min-height:62px;background:linear-gradient(105deg,#0a1f44,#0d3e7c 58%,#4b2e83);border:0}
-.brand,.brand>span:last-child{font:650 clamp(21px,2vw,29px)/1 var(--pixel);letter-spacing:-.035em;color:#fff}
+.brand,.brand>span:last-child{font:650 clamp(21px,2vw,29px)/1 var(--display);letter-spacing:-.035em;color:#fff}
 .brand-mark{background:#ddd0ff}.brand-mark i{background:#4b2e83}
 .site-nav a{color:#eaf6ff}.site-nav a[aria-current=page],.site-nav a:hover,.site-nav a:focus-visible{background:#ddd0ff;color:#0a1f44}
 .intro,.analysis-head{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#eaf6ff,#ddd0ff);border:1px solid #c6c5ee;border-radius:18px;margin:24px 0;padding:clamp(20px,3vw,38px)}
-.intro::after,.analysis-head::after{content:"";position:absolute;inset:0 0 0 auto;width:36%;pointer-events:none;z-index:-1;background:linear-gradient(120deg,#bca6ff,#5baff9),url("assets/sawah.png") right bottom/cover no-repeat;background-blend-mode:color;image-rendering:pixelated;mask-image:linear-gradient(to right,transparent,#000 19%)}
-.intro h1,.intro p,.analysis-head>div{max-width:63%}.intro h1,.analysis-head h2,#tentang-data h2{font:650 clamp(32px,3.4vw,50px)/1.08 var(--pixel);letter-spacing:-.03em;color:#0a1f44}
+.intro h1,.intro p,.analysis-head>div{max-width:63%}.intro h1,.analysis-head h2,#tentang-data h2{font:650 clamp(32px,3.4vw,50px)/1.08 var(--display);letter-spacing:-.03em;color:#0a1f44}
 .intro p,#analysis-scope{color:#394c70}.intro h1 span{color:#6c44d9}
 .analysis-panel{margin-top:24px}.analysis-head{display:block}.analysis-head label{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#0d3e7c;min-width:0}.analysis-head select{width:auto}
 .card,.map-card,.price-story,.analysis-grid article,.reveal,#tentang-data .card{border:1px solid var(--border);background:white;border-radius:16px;box-shadow:0 5px 18px #0a1f4409}
@@ -56,7 +54,7 @@ select,.year-controls button,.view-controls button,.sources a,.download-link,.an
 
 body{font-family:var(--numeric);font-size:17px;line-height:1.65;letter-spacing:.005em}
 body :is(input,button,select,output){font-family:inherit}
-body :is(h1,h2,h3,h4,.brand,.brand>span:last-child){font-family:var(--pixel);font-weight:400;letter-spacing:.025em;line-height:1.12}
+body :is(h1,h2,h3,h4,.brand,.brand>span:last-child){font-family:var(--display);font-weight:400;letter-spacing:.025em;line-height:1.12}
 body :is(.card,.analysis-grid,.price-story,.map-guide,.method-note) :is(h2,h3){font-size:clamp(27px,2.6vw,34px);margin-bottom:12px}
 body :is(.analysis-grid,.map-guide,.method-note,.card) :is(li,small,dt,th,td){font-size:16px}
 body :is(.site-nav a,.view-switch button,select,.filters label,.legend,.sources a,.chart-legend,.chart-reading,#ranking button,#ranking strong,#ranking-period,.download-link){font-family:var(--numeric);font-size:16px}
@@ -81,7 +79,6 @@ body .tooltip b{font-size:26px}
 body .intro h1,body .analysis-head h2,body #tentang-data h2{letter-spacing:.035em}
 #clusters p span:not(:last-child)::after{content:" ·";color:#75639b}
 
-@font-face{font-family:"Pixelify Sans";src:url("assets/pixelify.ttf") format("truetype");font-weight:400 700;font-display:swap}
 #period-label,#detail-price,#last-price,.chart-reading strong,body #last-period,body #price-change{font-family:var(--numeric);letter-spacing:.025em;font-weight:500}
 .filters .period-heading{flex-wrap:wrap;gap:6px 14px}.filters .year-controls{gap:8px}
 #period-label{font-size:clamp(18px,1.5vw,22px);line-height:1.4;white-space:nowrap}
@@ -101,7 +98,7 @@ body .price-reading :is(#last-period,#price-change){font-size:18px;line-height:1
 #forecast-chart .chart-reading strong{margin-left:auto;font-size:20px}
 @media(max-width:650px){.filters .year-controls{gap:10px}.period-heading{justify-content:space-between}#forecast-chart .chart-reading{gap:8px 12px}}
 
-body .site-nav a,body .view-switch button,body .map-heading h2{font-family:"Angka UI","Pixelify Sans",sans-serif;font-weight:600}
+body .site-nav a,body .view-switch button,body .map-heading h2{font-family:var(--numeric);font-weight:600}
 body #period-label,body #detail-price,body #last-price,body #future-values td,body #future-values thead th,body #heatmap :is(td,th),body #cluster-scores td,body #ranking strong,body .tooltip b,body .chart-reading,body .chart-reading strong,body .validation dd,body #scale-min,body #scale-max{font-family:var(--numeric);font-variant-numeric:tabular-nums;letter-spacing:normal}
 body #heatmap :is(td,th),body #future-values :is(td,th),body #cluster-scores td,body #ranking strong{font-size:16px}
 body .chart-reading{font-size:16px;line-height:1.5}
@@ -113,7 +110,7 @@ body .map-heading{margin-bottom:18px}
 body .chart-legend{margin-block:15px 9px}
 @media(max-width:440px){body .view-switch{gap:5px 12px}body .view-switch button{font-size:17px}}
 
-body #map-title{font:400 clamp(32px,3vw,42px)/1.16 var(--pixel);letter-spacing:.045em}
+body #map-title{font:400 clamp(32px,3vw,42px)/1.16 var(--display);letter-spacing:.045em}
 body .view-switch{gap:12px clamp(18px,3vw,44px);margin-block:26px 32px}
 body .view-switch button{font:600 17px/1.45 var(--numeric);letter-spacing:.015em;padding:12px 6px}
 body main :is(h3,h4){font-family:var(--numeric);font-weight:650;letter-spacing:-.012em;line-height:1.28}
@@ -152,7 +149,7 @@ body .atlas-peak p{font-size:14px;margin:4px 0}
 .workspace .map-card{background:#fff}
 .map-header{background:#e4e7f3;padding:10px 18px}
 body .map-heading{margin:0;display:flex;align-items:center;justify-content:space-between}
-body #map-title{font:400 clamp(27px,3vw,40px)/1.2 var(--pixel);letter-spacing:.04em}
+body #map-title{font:400 clamp(27px,3vw,40px)/1.2 var(--display);letter-spacing:.04em}
 .stage{height:clamp(350px,50vh,590px)}
 .map-card>.filters{margin:0;padding:20px;gap:16px;background:#eef0f8}
 .legend{background:#202b49}.legend-title{color:#fff}
@@ -229,3 +226,40 @@ body #page-title,body #analysis-title{font-family:var(--numeric);font-weight:650
 body .workspace .ranking #ranking button{min-height:50px;align-items:baseline}
 body .workspace .detail{background:#e5edf8}
 body .workspace .ranking{background:#f7f5fb}
+
+/* Nautical chart: warm chart stock, sea-green ink and engraved coastline. */
+body{background:#f7f4e9;--ink:#173d3c;--muted:#405957;--border:#b9c7b9}
+.page-header.wrap{background:#183d3c}.page-header .site-nav a[aria-current=page]{background:#e4d9b3;color:#183d3c}
+body .brand,body .brand>span:last-child{font-family:Georgia,serif;font-style:italic;letter-spacing:-.04em}
+body #page-title,body #analysis-title,body #tentang-data h2{font:500 clamp(38px,4.6vw,68px)/1.04 Georgia,serif;letter-spacing:-.045em;color:#173d3c}
+body #map-title{font:italic 500 clamp(26px,2.7vw,38px)/1.14 Georgia,serif;letter-spacing:-.025em;color:#173d3c}
+body .map-header{background:#ebe7d4}.workspace{border-color:#315852}
+body .workspace .ranking{background:#f1eddd}.workspace .ranking h2,.workspace .detail h2{color:#163c3a}
+body .workspace .detail,.map-card>.filters{background:#e4ede4}
+body .legend,.map-tools button{background:#244847;color:#fff}
+body .tooltip{background:#193d3c;color:#fff;border-color:#e1d4a6}body .tooltip b{color:#ffe1a4}
+body .atlas-peak>span{color:#805027}
+
+body .workspace .map-header{border-top:3px double #75877a}
+body .legend{gap:10px 20px;padding:13px 20px}
+body .workspace .ranking h2{font:500 clamp(22px,2.2vw,32px)/1.15 Georgia,serif}
+body #ranking button{border-radius:0}
+body #ranking button:is(:hover,[aria-pressed=true]){background:#e1dcc6}
+body .bar-track{background:#d7d2bb}
+body .chart-surface{background:#fffdf7}
+body .brand-mark{background:#e1d4ac}body .brand-mark i{background:#345752}
+body .view-switch button[aria-pressed=true]{background:#dce8df;color:#193d3c}
+body .map-card select,body .analysis-head select{color:#183d3c;border-color:#93aaa0}
+body #month{accent-color:#296b64}
+body :focus-visible{outline:2px solid #b45628;outline-offset:2px}
+/* The masthead leaves the whole spread available for the archipelago. */
+@media(min-width:1050px){
+ body{padding-left:0}
+ body .page-header.wrap{position:static;inset:auto;width:min(1480px,calc(100% - 72px));height:auto;min-height:64px;margin-inline:auto;padding:12px 0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;background:transparent;border-bottom:1px solid #9eafa1}
+ body .page-header .brand,body .page-header .brand>span:last-child{font-size:28px;color:#183d3c}
+ .page-header .site-nav{display:flex;gap:18px}
+ body .page-header .site-nav a{color:#315852;padding:7px 12px}
+ body .page-header .site-nav a[aria-current=page]{background:#e6dfc5;color:#163c36}
+ main.wrap{width:min(1480px,calc(100% - 72px))}
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(275px,27%)}
+}
