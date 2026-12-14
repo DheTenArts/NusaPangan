@@ -14,7 +14,7 @@ Di provinsi mana harga cabai rawit merah paling tinggi? Kapan selisih harga anta
 ## Menjelajahi dashboard
 
 1. Di **Peta 3D**, pilih sumber data, komoditas, dan bulan. Ketuk atau klik penanda provinsi untuk melihat harga dan satuannya.
-2. Buka **Temuan** untuk melihat bulan dengan kesenjangan harga terbesar. Pilih tautan ke peta untuk memeriksa provinsi dengan harga tertinggi pada bulan tersebut.
+2. Buka **Temuan & saran** untuk membaca masalah, pertanyaan analisis, temuan utama, dan rekomendasi per komoditas. Semua kalimat dihitung ulang dari data saat komoditas diganti.
 3. Buka **Tentang data** untuk memeriksa cakupan sumber, cara pengolahan, dan keterbatasan perbandingan.
 
 | Kontrol peta | Layar sentuh | Desktop |
@@ -70,3 +70,7 @@ python3 build_site.py
 ```
 
 </details>
+
+## AI & Coding Dashboard Challenge 2026
+
+[Paket pengumpulan versi 14 Desember 2026](pengumpulan/README.md) · [Demo](pengumpulan/DEMO.mp4) · [Tampilan](pengumpulan/TAMPILAN.md)

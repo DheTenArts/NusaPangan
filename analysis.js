@@ -5,14 +5,97 @@
   const byId = id => document.getElementById(id);
   const fmt = value => value.toLocaleString('id-ID', {maximumFractionDigits:2});
   const idMonth = key => new Date(key+'-01T00:00:00Z').toLocaleDateString('id-ID', {month:'short',year:'numeric',timeZone:'UTC'});
-  const colors = ['#0D3E7C','#6C44D9','#1579E6'];
+  const colors = ['#1F5F74','#B93435','#3F8FA8'];
+  const rp = value => 'Rp'+Math.round(value).toLocaleString('id-ID');
+  const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const STORABLE = new Set(['Beras Medium','Gula Pasir Lokal/Curah']);
+  const median = values => {
+    const s=[...values].sort((x,y)=>x-y), m=s.length>>1;
+    return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+  };
+  const names = codes => codes.map(c=>mapPoints.find(p=>p.code===c).name);
+  const joinId = items => items.length<2 ? items.join('') : items.slice(0,-1).join(', ')+' dan '+items.at(-1);
 
+  // Each item is [lead, body]: the lead is the plain-language answer, the body the evidence.
   function list(id, lines) {
-    byId(id).replaceChildren(...lines.map(line => {
-      const li=document.createElement('li');
-      li.textContent=line;
+    byId(id).replaceChildren(...lines.map(([lead, body]) => {
+      const li=document.createElement('li'), strong=document.createElement('strong');
+      strong.textContent=lead;
+      li.append(strong,' '+body);
       return li;
     }));
+  }
+
+  // Province-level evidence from the same WFP monthly panel shown on the map.
+  function provinceStats(crop, a) {
+    const table=mapCatalog.WFP[crop+'|kg'];
+    const months=a.months.filter(m=>table[m] && Object.keys(table[m]).length>=5);
+    const stats={};
+    for(const m of months){
+      const row=table[m], mid=median(Object.values(row));
+      const ranked=Object.entries(row).sort((x,y)=>y[1]-x[1]);
+      ranked.forEach(([code,price],i)=>{
+        const s=stats[code] ??= {code,n:0,top5:0,rel:0};
+        s.n++; s.rel+=price/mid; if(i<5) s.top5++;
+      });
+    }
+    const all=Object.values(stats).filter(s=>s.n>=24).map(s=>({...s,rel:s.rel/s.n}));
+    return {
+      months:months.length,
+      frequent:[...all].sort((x,y)=>y.top5-x.top5).slice(0,3),
+      cheapest:[...all].sort((x,y)=>x.rel-y.rel).slice(0,3)
+    };
+  }
+
+  function seasonality(a) {
+    const byMonth=Array.from({length:12},(_,i)=>{
+      const v=a.seasonal.filter((_,j)=>Number(a.months[j].slice(5))===i+1);
+      return v.reduce((x,y)=>x+y,0)/v.length;
+    });
+    const peak=byMonth.indexOf(Math.max(...byMonth)), low=byMonth.indexOf(Math.min(...byMonth));
+    const mean=a.observed.reduce((x,y)=>x+y,0)/a.observed.length;
+    return {peak,low,swing:byMonth[peak]-byMonth[low],pct:100*(byMonth[peak]-byMonth[low])/mean};
+  }
+
+  function story(crop, a, periods) {
+    const last=periods.length-1;
+    // Compare 12-month averages so one spike month at either end cannot drive the headline.
+    const avg=v=>v.reduce((x,y)=>x+y,0)/v.length;
+    const head=avg(a.observed.slice(0,12)), tail=avg(a.observed.slice(-12));
+    const change=100*(tail/head-1);
+    const p=provinceStats(crop,a), s=seasonality(a);
+    const rank=Object.values(catalog).filter(x=>x.volatility>a.volatility).length+1;
+    const peakCv=a.cv.indexOf(Math.max(...a.cv));
+    const top=p.frequent[0], topNames=names(p.frequent.map(x=>x.code)), cheapNames=names(p.cheapest.map(x=>x.code));
+    const cheapPct=Math.round(100*(1-p.cheapest.reduce((x,y)=>x+y.rel,0)/p.cheapest.length));
+    const seasonal=s.pct>=5;
+    const before=MONTHS[(s.peak+11)%12];
+    const insights=[
+      [(change>=0?'Naik ':'Turun ')+Math.abs(Math.round(change))+'% dibanding rata-rata 2020.',
+        'Rata-rata median '+crop+' antarprovinsi 12 bulan pertama ('+periods[0]+'–'+periods[11]+') '+rp(head)+'/kg, sedangkan 12 bulan terakhir ('+periods[last-11]+'–'+periods[last]+') '+rp(tail)+'/kg.'],
+      [top.top5/p.months>=0.6?'Ada provinsi yang berulang kali masuk lima termahal.':'Provinsi termahal berganti-ganti.',
+        topNames[0]+' masuk 5 provinsi termahal pada '+top.top5+' dari '+p.months+' bulan, disusul '+joinId(topNames.slice(1))+'. Pada '+periods[peakCv]+', harga di provinsi termahal mencapai '+fmt(Math.round(a.ratio[peakCv]*10)/10)+'× provinsi termurah.'],
+      seasonal
+        ? ['Harga biasanya memuncak di '+MONTHS[s.peak]+'.',
+          'Rata-rata pola musimannya: tertinggi '+MONTHS[s.peak]+', terendah '+MONTHS[s.low]+', dengan selisih sekitar '+rp(s.swing)+'/kg (±'+Math.round(s.pct)+'% harga rata-rata). Gejolak bulanan '+crop+' terbesar ke-'+rank+' dari 6 komoditas.']
+        : ['Selisih musiman relatif kecil.',
+          'Selisih musiman hanya sekitar '+rp(s.swing)+'/kg (±'+fmt(Math.round(s.pct*10)/10)+'% harga rata-rata). Kenaikan '+crop+' lebih banyak datang dari tren jangka panjang. Gejolak bulanannya terbesar ke-'+rank+' dari 6 komoditas.']
+    ];
+    const household = !seasonal
+      ? ['Periksa harga setempat.', 'Pola musiman yang kecil memberi sedikit petunjuk untuk memilih bulan belanja. Bandingkan harga pasar terdekat.']
+      : ['Belanja di bulan yang tepat.', STORABLE.has(crop)
+      ? 'Untuk rumah tangga: '+crop.toLowerCase()+' tahan disimpan, jadi stok secukupnya bisa dibeli sekitar '+MONTHS[s.low]+' saat harga biasanya paling rendah.'
+      : crop.startsWith('Cabai')
+        ? 'Untuk rumah tangga dan warung: saat harga rendah ('+MONTHS[s.low]+'), cabai bisa dibekukan atau dikeringkan untuk dipakai ketika harga naik di '+MONTHS[s.peak]+'.'
+        : 'Untuk rumah tangga: siapkan sumber protein pengganti di bulan '+MONTHS[s.peak]+', saat harga biasanya paling tinggi.'];
+    const recs=[
+      seasonal
+        ? ['Periksa pasokan mulai '+before+'.', 'Pemda dan Bapanas dapat mengecek stok '+crop+' sebulan sebelum puncak '+MONTHS[s.peak]+', dengan prioritas '+joinId(topNames)+'.']
+        : ['Awasi harga sepanjang tahun di '+joinId(topNames)+'.', 'Selisih musiman kecil. Periksa biaya distribusi dan jumlah pemasok di provinsi tersebut.'],
+      ['Pelajari kenapa '+joinId(cheapNames)+' lebih murah.', 'Rata-rata harganya '+cheapPct+'% di bawah median provinsi teramati. Penyebabnya bisa kedekatan dengan sentra produksi, jalur impor, atau ongkos kirim yang rendah. Daerah yang surplus dapat dijajaki sebagai mitra kerja sama antardaerah bagi provinsi yang langganan mahal.'],
+      household
+    ];
+    return {insights,recs};
   }
 
   function chart(id, periods, series) {
@@ -31,7 +114,7 @@
     legend.className='chart-legend';
     reading.className='chart-reading';
     root.replaceChildren(surface,legend,reading);
-    const blue='#1579e6', purple='#6c44d9';
+    const blue='#2E7D92', purple='#C8662F';
     const ink=(s,i)=>s.forecast||i?purple:blue;
     function key(name,color,dashed=false){
       const label=document.createElement('span');
@@ -69,8 +152,8 @@
         const {ctx,chartArea}=context.chart;
         if(!chartArea) return 'transparent';
         const gradient=ctx.createLinearGradient(0,chartArea.top,0,chartArea.bottom);
-        gradient.addColorStop(0,s.forecast?'#9671f63d':'#5baff956');
-        gradient.addColorStop(1,'#eaf6ff08');
+        gradient.addColorStop(0,s.forecast?'#b934352e':'#2e7d9240');
+        gradient.addColorStop(1,'#ffffff00');
         return gradient;
       },
       fill:!seasonal&&(i===0||s.forecast),pointRadius:id==='forecast-chart'?2.5:0,
@@ -81,12 +164,12 @@
       responsive:true,maintainAspectRatio:false,animation:false,locale:'id-ID',
       interaction:{mode:'index',intersect:false},
       layout:{padding:{top:8,right:8}},
-      plugins:{legend:{display:false},tooltip:{filter:item=>realPoint(series[item.datasetIndex],item.dataIndex),backgroundColor:'#0a1f44',padding:12,cornerRadius:9,
+      plugins:{legend:{display:false},tooltip:{filter:item=>realPoint(series[item.datasetIndex],item.dataIndex),backgroundColor:'#1d2b24',padding:12,cornerRadius:9,
         callbacks:{label:item=>item.dataset.label+' · '+price(item.parsed.y)}}},
       scales:{
-        x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,maxTicksLimit:seasonal?6:5,color:'#455873'}},
-        y:{beginAtZero:seasonal,grace:'5%',border:{display:false},grid:{color:ctx=>ctx.tick.value===0?'#829ac6':'#dfe7f2'},
-          title:{display:true,text:unit,color:'#455873'},ticks:{maxTicksLimit:5,color:'#455873',callback:v=>fmt(v)}}
+        x:{grid:{display:false},border:{display:false},ticks:{maxRotation:0,maxTicksLimit:seasonal?6:5,color:'#4a5751'}},
+        y:{beginAtZero:seasonal,grace:'5%',border:{display:false},grid:{color:ctx=>ctx.tick.value===0?'#7d8b84':'#e3e6e1'},
+          title:{display:true,text:unit,color:'#4a5751'},ticks:{maxTicksLimit:5,color:'#4a5751',callback:v=>fmt(v)}}
       },
       onHover:(event,items)=>{if(items.length) read(items[0].index);}
     }});
@@ -171,7 +254,7 @@
     const heat=byId('heatmap');
     const years=[...new Set(a.months.map(m=>m.slice(0,4)))];
     const maximum=Math.max(...a.cv), minimum=Math.min(...a.cv);
-    const tones=['#eaf6ff','#b9deff','#a69bea','#7153bd','#402478'];
+    const tones=['#f3efe2','#f0d58f','#e7a35a','#c45a35','#8e2626'];
     byId('heat-range').textContent='Terendah '+fmt(minimum)+'% ('+periods[a.cv.indexOf(minimum)]+') · Tertinggi '+fmt(maximum)+'% ('+periods[peak]+'). Semakin gelap, semakin besar kesenjangan.';
     const matrix=document.createElement('table');
     matrix.setAttribute('aria-label','Koefisien variasi harga per tahun dan bulan, dalam persen');
@@ -188,8 +271,8 @@
         td.textContent=i<0?'—':fmt(a.cv[i]);
         if(i<0) continue;
         const level=maximum===minimum?2:Math.min(4,Math.floor(5*(a.cv[i]-minimum)/(maximum-minimum)));
-        td.style.backgroundColor=tones[level];
-        td.style.color=level>=3?'white':'#0a1f44';
+        td.style.backgroundColor=tones[level]; td.style.color=level>=3?'#fff':'#1d2b24';
+        td.style.color=level>=3?'white':'#1d2b24';
         td.title=periods[i]+' · CV '+fmt(a.cv[i])+'% · rasio maks/min '+fmt(a.ratio[i])+'×';
       }
     });
@@ -200,23 +283,13 @@
     renderOutlook(crop,a);
     byId('test-score-values').textContent='Galat SARIMA '+fmt(a.mape)+'% · Galat pembanding musiman '+fmt(a.baselineMape)+'%';
     byId('forecast-score').textContent='Model SARIMA (0,1,0)(1,0,0)₁₂ pada log harga dilatih hingga '+periods[last-12]+'. MAPE selama 12 bulan berikutnya sebesar '+fmt(a.mape)+'%, dibanding '+fmt(a.baselineMape)+'% bila memakai harga bulan yang sama tahun sebelumnya.';
-    list('insights',[
-      'Disparitas tertinggi terjadi pada '+periods[peak]+'. CV mencapai '+fmt(a.cv[peak])+'% dan harga termahal '+fmt(a.ratio[peak])+' kali harga termurah di antara '+a.coverage[peak]+' provinsi teramati.',
-      'Pada '+periods[last]+', median '+crop+' mencapai Rp'+fmt(a.observed[last])+'/kg. Volatilitas bulanan sepanjang seri sebesar '+fmt(a.volatility)+'%.',
-      'Dalam uji 12 bulan, '+(a.mape<a.baselineMape?'SARIMA menghasilkan galat lebih kecil daripada baseline.':a.mape>a.baselineMape?'baseline musiman menghasilkan galat lebih kecil daripada SARIMA.':'kedua metode memiliki MAPE yang sama setelah pembulatan.')
-    ]);
-    const peakMonth=a.months[peak];
-    const peakPrices=mapCatalog.WFP[crop+'|kg'][peakMonth];
-    const highest=Math.max(...Object.values(peakPrices));
-    const leaders=mapPoints.filter(point=>peakPrices[point.code]===highest);
-    const location=leaders[0].name+(leaders.length>1?' dan '+(leaders.length-1)+' provinsi lain':'');
+    const {insights,recs}=story(crop,a,periods);
+    list('insights',insights);
+    list('recommendations',recs);
+    byId('story-crop').textContent=crop;
     const peakLink=byId('peak-map');
-    peakLink.textContent='Lihat peta '+periods[peak]+' →';
-    peakLink.onclick=()=>showWfpMonth(crop,peakMonth);
-    list('recommendations',[
-      'Awali pemeriksaan di '+location+', dengan harga tertinggi Rp'+fmt(highest)+'/kg pada '+periods[peak]+'. Bandingkan catatan pasar setempat sebelum menyimpulkan penyebab selisih.',
-      'Untuk perencanaan jangka pendek '+crop+', gunakan '+(a.mape<a.baselineMape?'SARIMA':'baseline musiman')+' sebagai pembanding awal, lalu evaluasi ulang saat data bulan berikutnya tersedia.'
-    ]);
+    peakLink.textContent='Lihat bulan paling timpang di peta ('+periods[peak]+') →';
+    peakLink.onclick=()=>showWfpMonth(crop,a.months[peak]);
     byId('clusters').replaceChildren(...a.groups.map((g,i)=>{
       const box=document.createElement('section'), title=document.createElement('h4'), names=document.createElement('p');
       title.textContent='Kelompok '+(i+1)+' · '+g.provinces.length+' provinsi · '+fmt(g.relative)+'× median';
@@ -260,7 +333,7 @@
   const sections = links.map(link => document.querySelector(link.hash));
   function markActive(key){
     links.forEach(link=>{
-      const active = link.hash === '#'+key || (key === 'analysis-title' && link.hash === '#overview') || (key === 'tentang-data' && link.hash === '#cakupan');
+      const active = link.hash === '#'+key || (key === 'analysis-title' && link.hash === '#ringkasan') || (key === 'tentang-data' && link.hash === '#cakupan');
       if(active){
         link.setAttribute('aria-current','location');
         const group = link.closest('details');
@@ -309,7 +382,7 @@
     syncHeader();
     if(panel && desktop.matches){
       requestAnimationFrame(()=>{
-        if(key === 'overview' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
+        if(key === 'ringkasan' || key === 'analysis-title' || key === 'cakupan' || key === 'tentang-data'){
           panel.scrollTop = 0;
         } else {
           target?.scrollIntoView({block:'start'});

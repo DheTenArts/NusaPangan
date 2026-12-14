@@ -5,8 +5,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/nusapangan.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NusaPangan — Kesenjangan Harga Pangan</title>
-  <link rel="stylesheet" href="dashboard.css">
-  <link rel="stylesheet" href="pixel.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="nusa.css">
   <script defer src="data/land.js"></script>
   <script defer src="data/points.js"></script>
   <script defer src="data/prices.js"></script>
@@ -20,45 +22,26 @@
   <script defer src="analysis.js"></script>
 </head>
 <body>
-  <header class="page-header wrap">
-    <a class="brand" href="#map-title"><img class="brand-mark" src="assets/nusapangan.svg" width="34" height="34" alt="">Nusa<span>Pangan</span></a>
-    <span class="mast-sub">ATLAS HARGA PANGAN NUSANTARA</span><div class="mast-status"><span id="hud-context"></span><div class="peak-reveal"><div class="atlas-peak"><span>Harga tertinggi</span><strong id="atlas-price">—</strong><p id="atlas-location"></p></div></div></div>
-  </header>
-  <nav class="rail" aria-label="Navigasi kokpit">
-    <div class="rail-head">Navigasi</div>
-    <a class="rail-link" href="#map-title">
-      <svg class="rail-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2.5 8h11M8 2a9 9 0 0 1 2.4 6A9 9 0 0 1 8 14a9 9 0 0 1-2.4-6A9 9 0 0 1 8 2z"/></svg>
-      <span>Peta 3D</span>
-    </a>
-    <details class="rail-group" open>
-      <summary>
-        <svg class="rail-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11"/><path d="M4.5 11V7.5M8 11V4M11.5 11V6"/></svg>
-        <span>Analisis historis</span>
-        <svg class="rail-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>
-      </summary>
-      <div class="rail-sub">
-        <a href="#overview">Tren harga</a>
-        <a href="#patterns">Wilayah &amp; musim</a>
-        <a href="#outlook">Ramalan</a>
-        <a href="#findings">Temuan</a>
+  <header class="page-header">
+    <a class="brand" href="#map-title"><img class="brand-mark" src="assets/nusapangan.svg" width="32" height="32" alt="">NusaPangan</a>
+    <nav class="rail" aria-label="Halaman">
+      <a href="#map-title">Peta</a>
+      <a href="#ringkasan">Temuan &amp; saran</a>
+      <a href="#overview">Tren harga</a>
+      <a href="#patterns">Wilayah &amp; musim</a>
+      <a href="#outlook">Ramalan</a>
+      <a href="#cakupan">Tentang data</a>
+      <a href="#metode">Metode</a>
+    </nav>
+    <div class="mast-status" aria-live="polite">
+      <div class="atlas-peak">
+        <span>Termahal pada bulan pilihan</span>
+        <strong id="atlas-price">—</strong>
+        <p id="atlas-location"></p>
       </div>
-    </details>
-    <details class="rail-group" open>
-      <summary>
-        <svg class="rail-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4"/><path d="M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>
-        <span>Tentang data</span>
-        <svg class="rail-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>
-      </summary>
-      <div class="rail-sub">
-        <a href="#cakupan">Cakupan &amp; validasi</a>
-        <a href="#metode">Metodologi &amp; sumber</a>
-      </div>
-    </details>
-    <div class="rail-foot">
-      <span>Periode data</span>
-      <strong>2020–2025 · 3 sumber</strong>
+      <span id="hud-context" hidden></span>
     </div>
-  </nav><main class="wrap">
+  </header><main>
     <div data-page="map-title">
     <section class="intro" aria-labelledby="page-title">
       <div class="atlas-title"><h1 id="page-title">Atlas harga pangan</h1><p>Jelajahi harga eceran antarprovinsi.</p></div>
@@ -69,6 +52,7 @@
         <div class="map-header">
           <div class="map-heading">
             <h2 id="map-title">Peta 3D Indonesia</h2>
+            <p class="map-howto">Makin tinggi dan makin merah pilarnya, makin mahal harganya. Klik pilar untuk melihat harga provinsi.</p>
             
           </div>
         </div>
@@ -130,12 +114,35 @@
         <label for="analysis-crop">Komoditas WFP<select id="analysis-crop"></select></label>
       </div>
       <div class="analysis-desk"><nav class="view-switch" aria-label="Tampilan analisis">
+        <a href="#ringkasan">Temuan &amp; saran</a>
         <a href="#overview">Tren harga</a>
         <a href="#patterns">Wilayah &amp; musim</a>
         <a href="#outlook">Ramalan</a>
-        <a href="#findings">Temuan</a>
       </nav>
-      <div class="analysis-content"><div id="overview" class="analysis-view">
+      <div class="analysis-content"><div id="ringkasan" class="analysis-view">
+        <section class="brief">
+          <div class="brief-problem">
+            <h3>Masalahnya</h3>
+            <p>Beras, gula, telur, ayam, dan cabai yang sama bisa dijual dengan harga sangat berbeda antarprovinsi, lalu naik-turun mengikuti musim. Untuk menentukan daerah yang perlu diperiksa lebih dulu, petugas perlu membedakan lonjakan sesaat dari selisih yang berulang.</p>
+          </div>
+          <div class="brief-questions">
+            <h3>Pertanyaan yang kami jawab</h3>
+            <ol>
+              <li>Provinsi mana yang paling sering membayar paling mahal, dan apakah itu menetap?</li>
+              <li>Pada bulan apa harga biasanya naik, sehingga intervensi bisa disiapkan lebih awal?</li>
+              <li>Provinsi mana yang harganya paling rendah, dan apa yang bisa dipelajari darinya?</li>
+              <li>Ke mana arah harga dalam 12 bulan ke depan?</li>
+            </ol>
+          </div>
+          <p class="brief-data">Data: <strong>WFP melalui HDX</strong> (347.002 baris), <strong>Badan Pangan Nasional</strong> (35.322 baris), dan <strong>PIHPS</strong> · Panel historis WFP 2020–2025 · hingga 34 provinsi · 6 komoditas dengan periode berbeda · variabel bulan, provinsi, komoditas, satuan, harga. <a href="#cakupan">Cara pengolahan dan batasan data →</a></p>
+        </section>
+        <div class="analysis-grid">
+          <article><h3>Temuan utama · <span id="story-crop"></span></h3><ul id="insights" class="story-list"></ul></article>
+          <article><h3>Rekomendasi</h3><ul id="recommendations" class="story-list"></ul><a class="download-link" id="peak-map" href="#map-title">Lihat di peta</a></article>
+        </div>
+        <p class="brief-note">Ganti komoditas di kanan atas: temuan dan rekomendasi dihitung ulang dari data komoditas tersebut.</p>
+      </div>
+      <div id="overview" class="analysis-view">
         <article class="price-story">
           <div class="price-reading"><h3>Harga median terakhir</h3><strong id="last-price"></strong><p id="last-period"></p><p id="price-change"></p></div>
           <div class="plot"><h3>Tren harga bulanan</h3><div id="trend-chart"></div></div>
@@ -160,12 +167,6 @@
         </div>
       </div>
 
-      <div id="findings" class="analysis-view">
-        <div class="analysis-grid">
-          <article><h3>Temuan utama</h3><ul id="insights"></ul></article>
-          <article><h3>Rekomendasi</h3><ul id="recommendations"></ul><a class="download-link" id="peak-map" href="#map-title">Lihat bulan puncak di peta</a></article>
-        </div>
-      </div>
       </div></div>
     </section>
     <section data-page="tentang-data" id="tentang-data">

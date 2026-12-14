@@ -5,7 +5,7 @@ from shutil import copyfile
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
 ASSETS = (
-    "NusaPangan_3D.html", "pixel.css", "assets/nusapangan.svg", "assets/chart.umd.js", "assets/Chart-LICENSE.md", "dashboard.css", "dashboard.js", "scene.js", "terrain_gl.js",
+    "NusaPangan_3D.html", "assets/nusapangan.svg", "assets/chart.umd.js", "assets/Chart-LICENSE.md", "nusa.css", "dashboard.js", "scene.js", "terrain_gl.js",
     "relief_idn.js", "analysis.js", "data/points.js", "data/land.js", "data/prices.js",
     "data/map_prices.js", "data/analysis_data.js", "data/analysis.json",
 )
