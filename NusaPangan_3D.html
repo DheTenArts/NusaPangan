@@ -162,7 +162,21 @@
       </div>
       <div id="outlook" class="analysis-view">
         <div class="analysis-grid">
-          <article class="wide outlook-card"><h3 id="forecast-title">Ramalan harga bulanan</h3><p id="forecast-context"></p><div id="forecast-chart"></div><section class="algorithm"><h4>Cara menghitung ramalan</h4><ol><li><strong>Ringkas harga pasar.</strong> Hitung median harga eceran di setiap provinsi, lalu median antarprovinsi untuk setiap bulan.</li><li><strong>Pelajari perubahan bulanan.</strong> SARIMA memakai selisih log harga dan memperkirakan hubungan perubahan itu dengan perubahan 12 bulan sebelumnya.</li><li><strong>Proyeksikan bulan berikutnya.</strong> Model meneruskan perubahan yang diperkirakan dari data terakhir, lalu mengembalikan hasilnya ke rupiah per kilogram. Semakin panjang jangka ramalan, semakin tidak pasti hasilnya.</li></ol></section><div id="future-values"></div><small>Angka dalam Rp/kg. Tanda — berarti data belum tersedia.</small></article>
+          <article class="wide outlook-card"><h3 id="forecast-title">Ramalan harga bulanan</h3><p id="forecast-context"></p><div id="forecast-chart"></div>
+            <h4 id="monthly-title"></h4>
+            <div class="price-key">
+              <span>Harga tercatat</span><span class="estimate">≈ Proyeksi SARIMA</span><span>— Data belum tersedia</span>
+            </div>
+            <div id="future-values"></div>
+            <details class="algorithm">
+              <summary>Cara menghitung ramalan</summary>
+              <ol>
+                <li>Kami mengambil nilai tengah harga eceran di tiap provinsi, lalu nilai tengah antarprovinsi setiap bulan.</li>
+                <li>Model SARIMA membandingkan perubahan log harga bulan ini dengan perubahan 12 bulan sebelumnya untuk mengenali pola musiman.</li>
+                <li>Model memperkirakan perubahan berikutnya dan mengubah hasilnya kembali ke rupiah per kilogram. Semakin jauh bulan yang diperkirakan, semakin besar ketidakpastiannya.</li>
+              </ol>
+            </details>
+          </article>
           <section class="reveal wide"><h3>Evaluasi historis model</h3><p>Perbandingan harga teramati dan dua metode pada 12 bulan terakhir.</p><strong id="test-score-values"></strong><p id="forecast-score"></p></section>
         </div>
       </div>

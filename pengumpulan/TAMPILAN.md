@@ -29,3 +29,7 @@ PNG 1440 × 900 piksel, build produksi lokal, 14 Desember 2026.
 ## 7. Metode menjelaskan penanganan data kosong dan batas perbandingan.
 
 ![Metode menjelaskan penanganan data kosong dan batas perbandingan.](gambar/07-metode.png)
+
+## 8. Bandingkan harga beras medium pada bulan yang sama di dua tahun.
+
+![Tabel beras medium dalam rupiah per kilogram. Tanda ≈ membedakan proyeksi dari harga tercatat.](gambar/08-tabel.png)

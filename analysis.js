@@ -209,10 +209,12 @@
     }
     if(series.length) chart('forecast-chart',months.map(idMonth),series);
     else byId('forecast-chart').textContent='Belum ada data pada periode ini.';
+    byId('monthly-title').textContent='Harga bulanan '+crop+' (Rp/kg)';
     const root=byId('future-values');
     root.replaceChildren();
     for(const start of [0,6]){
       const table=document.createElement('table');
+      table.createCaption().textContent=start===0?'Januari – Juni':'Juli – Desember';
       const head=table.createTHead().insertRow();
       for(const title of ['Bulan',year,year+1]){
         const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);
