@@ -20,7 +20,7 @@
 
 - [x] Cocokkan judul, tim, kampus dan satu subtema dengan formulir pendaftaran. Isi identitas di salinan dokumen dan ganti NamaTim serta NamaKampus di nama berkas.
 
-- [x] Periksa [AI Assistance Disclosure](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/AI_DISCLOSURE.md) bersama seluruh anggota. Lengkapi alat yang dipakai sebelum sesi pembimbingan. Tabel juga ada di halaman 3 ringkasan.
+- [x] Periksa [AI Assistance Disclosure (PDF)](AI_DISCLOSURE.pdf) dan [versi Word](AI_DISCLOSURE.docx) bersama seluruh anggota. Lengkapi alat yang dipakai sebelum sesi pembimbingan. Tabel juga ada di halaman 3 ringkasan.
 
 - [x] Finalkan PDF dari salinan yang telah diisi, hilangkan tanda draf, periksa tiga halaman dan uji tautan dari peramban tanpa login.
 
