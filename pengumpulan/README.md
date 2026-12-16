@@ -4,13 +4,13 @@
 
 ## Enam komponen pengumpulan
 
-1. [Dashboard](https://nusapangan.vercel.app/) dan [PDF utama](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/DASHBOARD_NamaTim_NamaKampus.pdf) · [Markdown](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/DASHBOARD_NamaTim_NamaKampus.md).
+1. [Dashboard](https://nusapangan.vercel.app/) dan [PDF utama](DASHBOARD_BoCon_PoliteknikWilmarBisnisIndonesia.pdf) · [Versi Word](DASHBOARD_BoCon_PoliteknikWilmarBisnisIndonesia.docx).
 
-2. [Ringkasan proyek PDF](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/RINGKASAN_NamaTim_NamaKampus.pdf) · [Markdown](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/RINGKASAN_NamaTim_NamaKampus.md). A4, Times New Roman 12 pt, spasi 1,5, maksimal tiga halaman.
+2. [Ringkasan proyek PDF](RINGKASAN_BoCon_PoliteknikWilmarBisnisIndonesia.pdf) · [Versi Word](RINGKASAN_BoCon_PoliteknikWilmarBisnisIndonesia.docx). A4, Times New Roman 12 pt, spasi 1,5, maksimal tiga halaman.
 
 3. [Dataset dan sumber](https://github.com/DheTenArts/NusaPangan/blob/main/pengumpulan/DATASET.md).
 
-4. [Video demo MP4](https://github.com/DheTenArts/NusaPangan/blob/main/pengumpulan/DEMO.mp4) · [Unduh video](https://raw.githubusercontent.com/DheTenArts/NusaPangan/main/pengumpulan/DEMO.mp4).
+4. [Video demo MP4](https://drive.google.com/file/d/1WlnL_Rp-7Q7bX6kQkxFIVqbT_iOz_rHa/view?usp=sharing).
 
 5. [Source code](https://github.com/DheTenArts/NusaPangan/tree/main) · [Unduh ZIP](https://github.com/DheTenArts/NusaPangan/archive/refs/heads/main.zip).
 
@@ -28,5 +28,5 @@
 
 - [x] Periksa keenam komponen sebelum pengiriman pertama. Pertahankan akses hingga pengumuman pemenang.
 
-[Audit rubrik](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/AUDIT.md) · [Tangkapan layar](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/TAMPILAN.md) · [Presentasi dan demo final](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/PRESENTASI.md)
+[Audit rubrik](AUDIT.md) · [Tangkapan layar](TAMPILAN.md) · [Presentasi dan demo final](PRESENTASI.md)
 
