@@ -14,7 +14,7 @@
 
 5. [Source code](https://github.com/DheTenArts/NusaPangan/tree/main) · [Unduh ZIP](https://github.com/DheTenArts/NusaPangan/archive/refs/heads/main.zip).
 
-6. [Templat orisinalitas PDF](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/ORISINALITAS_NamaTim_NamaKampus.pdf) · [Markdown](file:///home/dheten/Projects/Kodingan/PanganCex/Pengumpulan-final/Pengumpulan/ORISINALITAS_NamaTim_NamaKampus.md). Cetak dan tanda tangani secara terpisah.
+6. [Surat Pernyataan Orisinalitas Karya bertanda tangan (PDF)](ORISINALITAS_BoCon_PoliteknikWilmarBisnisIndonesia.pdf) · [Versi Word](ORISINALITAS_BoCon_PoliteknikWilmarBisnisIndonesia.docx)
 
 ## Sebelum mengirim
 
